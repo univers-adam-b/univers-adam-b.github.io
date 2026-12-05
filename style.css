@@ -26,7 +26,7 @@ button{font-family:inherit}
 .nav a.on{box-shadow:inset 0 -3px 0 var(--yellow)}
 .stars-link{background:var(--yellow)!important;color:var(--night)!important}
 .menu-btn{display:none;margin-left:auto;background:none;border:2px solid rgba(255,255,255,.4);color:#fff;font-size:1.4rem;border-radius:12px;padding:2px 12px}
-@media (max-width:1320px){
+@media (max-width:1440px){
   .menu-btn{display:block}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--night);padding:10px;flex-direction:column}
   body.menu-open .nav{display:flex}
@@ -231,3 +231,59 @@ a.card:hover,button.card:hover{transform:translateY(-4px) rotate(-.4deg)}
 .confetti{position:fixed;top:-20px;font-size:1.6rem;z-index:300;pointer-events:none;animation:fall 2.2s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 @media print{.top,.foot,.jumps,.btn{display:none}}
+.choice .lettre{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#e1e5fb;font-size:.85rem;margin-right:6px;color:var(--night)}
+.choice.good .lettre{background:var(--green);color:#fff}.choice.bad .lettre{background:var(--red);color:#fff}
+.hintbox{display:none;margin-top:10px;background:#fef9c3;border-radius:14px;padding:10px 14px;font-weight:700}
+.hintbox.show{display:block;animation:pop .3s}
+.fb-title{font-family:"Baloo 2",Nunito,sans-serif;font-size:1.35rem}
+.fb-answer{font-size:1.1rem;margin-top:4px}
+.pourquoi{background:#fff;border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:600;line-height:1.55}
+.revoir{border-top:2px dashed #e1e5fb;padding:8px 0}
+/* langues */
+.langs{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.langcard{display:flex;gap:14px;align-items:center}
+.langcard img{width:70px;flex:0 0 70px}
+.langcard h2{margin:0}
+.natif{margin:0!important;font-weight:800;color:var(--night)!important}
+.wordgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.word{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:#fff;border-radius:20px;padding:14px 8px;box-shadow:var(--shadow);cursor:pointer;font-family:inherit;transition:transform .15s}
+.word:hover{transform:translateY(-3px)}
+.word .e{font-size:2.6rem}
+.tw{font-size:1.35rem;font-family:"Baloo 2",Nunito,sans-serif;color:var(--night)}
+.py{color:var(--purple);font-weight:800;font-size:.95rem}
+.word .spk,.phrase .spk{position:absolute;right:10px;top:8px;font-size:1rem;opacity:.6}
+.word.playing,.phrase.playing{outline:4px solid var(--yellow);transform:scale(1.03)}
+.phrases{display:grid;gap:10px}
+.phrase{position:relative;display:flex;gap:14px;align-items:center;text-align:left;border:0;background:#fff;border-radius:18px;padding:12px 40px 12px 14px;box-shadow:var(--shadow);cursor:pointer;font-family:inherit;font-size:1rem}
+.phrase .e{font-size:2.2rem}
+.rep-word{font-family:"Baloo 2",Nunito,sans-serif;font-size:clamp(2rem,6vw,3rem);color:var(--night);line-height:1.1}
+/* poésie */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.compare>div{background:#fff;border-radius:18px;padding:12px 16px}
+.compare li{margin:5px 0}
+@media (max-width:700px){.compare{grid-template-columns:1fr}}
+.poems{display:grid;gap:18px}
+.poem h2{margin-bottom:0}
+.auteur{margin:2px 0 12px}
+.texte{background:#fff;border-radius:16px;padding:12px 18px;border-left:6px solid var(--pink)}
+.poem .v{margin:0;line-height:1.75}
+.poem .v.gap{height:14px}
+.poem .v.prose{margin:6px 0;line-height:1.6}
+.morale{margin-top:12px;background:#dcfce7;border-radius:14px;padding:10px 14px;font-weight:700}
+.cache{display:inline-block;background:#fde68a;border-radius:8px;padding:0 6px;cursor:pointer;font-weight:800;letter-spacing:1px}
+.cache.vu{background:#bbf7d0;letter-spacing:0}
+details summary{cursor:pointer}
+/* quiz chapitre */
+.n-badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--night);color:#fff;margin-right:6px}
+.consigne-box{background:#eef4ff;border-radius:16px;padding:10px 16px;font-weight:700;font-size:1.08rem}
+.consigne-box p{margin:4px 0}
+.items{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:12px}
+.item{display:flex;align-items:center;gap:8px;background:#f8f9ff;border:2px solid #e1e5fb;border-radius:14px;padding:8px 10px;font-size:1.05rem}
+.item .lab{font-weight:800;color:var(--purple)}
+.item .it-t{flex:1}
+.item input{width:110px;border:2px solid #c7d2fe;border-radius:10px;padding:6px 8px;font:inherit;font-weight:700}
+.essai{width:100%;min-height:90px;border:2px solid #d7dbf5;border-radius:14px;padding:10px;font:inherit;margin-top:12px}
+.reps{padding:0;list-style:none;font-size:1.08rem}
+.reps li{margin:4px 0}
+.choice:disabled{color:var(--ink);opacity:1;cursor:default}
+.choice:disabled:not(.good):not(.bad){opacity:.55}

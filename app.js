@@ -100,6 +100,7 @@ function viewHome() {
       <div class="card c-green"><div class="big-emo">🤝</div><b>Les accompagnantes</b><small>elles prennent le temps avec nous</small></div>
       <div class="card c-orange"><div class="big-emo">📋</div><b>La secrétaire</b><small>elle s'occupe de tout le monde</small></div>
       <div class="card c-purple"><div class="big-emo">⭐</div><b>La directrice</b><small>elle veille sur toute l'école</small></div>
+      <a class="card c-teal" href="#/langues" style="text-decoration:none;color:inherit"><div class="big-emo">🗣️🌍</div><b>Ma maîtresse parle 5 langues !</b><small>et ça me donne envie d'apprendre les langues du monde</small></a>
     </div>
   </section>
 
@@ -119,10 +120,11 @@ function viewHome() {
     <div class="section-title"><span class="emo">💛</span><h2>Ce que j'aime</h2></div>
     <div class="grid">
       <a class="card c-blue" href="#/jeux"><div class="big-emo">📐</div><h3>Les maths</h3><p>Tables, calcul mental, problèmes… et un Grand Prix des tables !</p></a>
-      <a class="card c-pink" href="#/poesie"><div class="big-emo">📜</div><h3>Les poésies</h3><p>Des fables de La Fontaine à apprendre et à remettre dans l'ordre.</p></a>
+      <a class="card c-pink" href="#/poesie"><div class="big-emo">📜</div><h3>Les poésies</h3><p>Des poésies pour le CE2, le CM1 et le CM2, et des fables de La Fontaine, Florian et Ésope.</p></a>
       <a class="card c-purple" href="#/astro"><div class="big-emo">🔭</div><h3>L'astronomie</h3><p>La Lune, les planètes, les étoiles… avec des quiz par niveau.</p></a>
       <a class="card c-green" href="#/geo"><div class="big-emo">🌍</div><h3>La géographie</h3><p>Cartes, drapeaux, capitales, régions de France.</p></a>
       <a class="card c-orange" href="#/garage"><div class="big-emo">🏎️</div><h3>Les voitures</h3><p>Ma collection de voitures miniatures au 1:18.</p></a>
+      <a class="card c-teal" href="#/langues"><div class="big-emo">🗣️</div><h3>Les langues</h3><p>Anglais, espagnol, italien, portugais et chinois, avec de vraies voix.</p></a>
     </div>
   </section>
 
@@ -131,7 +133,7 @@ function viewHome() {
     <div class="grid">
       <div class="card c-yellow"><div class="big-emo">🍝</div><h3>La cantine</h3><p>On mange tous ensemble avec les copains, et mon moment préféré, c'est le dessert !</p></div>
       <div class="card c-red"><div class="big-emo">🥋</div><h3>Le taekwondo</h3><p>Je découvre cet art martial venu de Corée : on apprend les coups de pied, la concentration et le respect.</p></div>
-      <div class="card c-blue"><div class="big-emo">🇬🇧</div><h3>L'anglais</h3><p>Le samedi matin, j'ai un cours d'anglais. Hello! See you soon! Et ici, on joue au memory en anglais.</p></div>
+      <a class="card c-blue" href="#/langues"><div class="big-emo">🇬🇧</div><h3>L'anglais</h3><p>Le samedi matin, j'ai un cours d'anglais. Hello! See you soon! Ici, j'apprends aussi l'espagnol, l'italien, le portugais et le chinois.</p></a>
       <div class="card c-purple"><div class="big-emo">🔭</div><h3>Le ciel</h3><p>J'ai eu mon premier télescope à 5 ans, et j'ai vu Saturne à l'Observatoire de Marseille !</p></div>
     </div>
   </section>
@@ -189,12 +191,13 @@ function viewChapter(id) {
   <div class="jumps">
     <a class="btn sm" href="javascript:void(0)" data-jump="j-cours">📘 Le cours</a>
     ${c.retiens.length ? `<a class="btn sm y" href="javascript:void(0)" data-jump="j-retiens">⭐ Je retiens</a>` : ""}
-    ${hasEx ? `<a class="btn sm g" href="javascript:void(0)" data-jump="j-ex">✏️ Les activités</a>` : ""}
+    ${hasEx ? `<a class="btn sm g" href="javascript:void(0)" data-jump="j-ex">✏️ Les activités</a><a class="btn sm r" href="#/qchap/${c.id}">🎯 Mode quiz</a>` : ""}
     <a class="btn sm w" href="pdf/${c.pdf}" target="_blank" rel="noopener">📄 Le PDF à imprimer</a>
   </div>
   <section id="j-cours" class="section"><h2>📘 Le cours</h2><div class="pages">${coursePages.map(p => fig(p, "Cours")).join("")}</div></section>
   ${c.retiens.length ? `<section id="j-retiens" class="section"><div class="retiens"><h2>📌 Je retiens</h2><ul>${c.retiens.map(r => `<li>${esc(r)}</li>`).join("")}</ul>${c.astucePlume ? `<div class="bubble plume"><b>L'astuce de Plume :</b> ${esc(c.astucePlume)}</div>` : ""}</div></section>` : ""}
   ${hasEx ? `<section id="j-ex" class="section"><h2>✏️ Je m'entraîne</h2>
+    <div class="card c-red highlight" style="margin-bottom:14px"><div style="font-size:3rem">🎯</div><div><h3 style="margin:0">Le mode quiz : le plus pratique !</h3><p>Les activités arrivent une par une, avec des cases pour écrire tes réponses, puis la correction expliquée.</p><a class="btn r" href="#/qchap/${c.id}">▶️ Commencer le quiz du chapitre</a></div></div>
     <p>1️⃣ Regarde les activités sur les pages ci-dessous. 2️⃣ Écris ta réponse sur ton cahier ou dans « Mon essai ». 3️⃣ Clique sur <b>Voir le corrigé</b> pour vérifier. 4️⃣ Si tu avais juste, gagne ta ⭐ !</p>
     <div class="pages">${exPages.map(p => fig(p, "Activités")).join("")}</div>
     ${c.corrige.map(e => exBlock(c, e, st[e.n])).join("")}
@@ -233,42 +236,59 @@ function bindChapter(id) {
 
 /* ---------------- moteur de quiz ---------------- */
 function runQuiz(root, opt) {
-  // opt: {key, title, questions:[{q,c,a,e,img,html}], n, back}
+  // opt: {key, title, questions:[{q,c,a,e,h,img,html,big,audio}], n, back, onShow}
   let qs = shuffle(opt.questions).slice(0, opt.n || opt.questions.length).map(q => {
     const order = shuffle(q.c.map((t, i) => i)); return Object.assign({}, q, { c: order.map(i => q.c[i]), a: order.indexOf(q.a) });
   });
-  let i = 0, score = 0;
+  let i = 0, score = 0; const missed = [];
   function show() {
     if (i >= qs.length) return end();
     const q = qs[i];
+    const two = q.c.length === 4 && q.c.every(x => x.length < 16);
     root.innerHTML = `<div class="quiz"><div class="qbox">
-      <div class="qtop"><span>${esc(opt.title)}</span><span>Question ${i + 1}/${qs.length} · ⭐ ${score}</span></div>
+      <div class="qtop"><span>${esc(opt.title)}</span><span>Question ${i + 1} sur ${qs.length} · ⭐ ${score}</span></div>
       <div class="bar"><i style="width:${i / qs.length * 100}%"></i></div>
-      ${q.img ? `<img class="qimg" src="${q.img}" alt="">` : ""}
+      ${q.img ? `<img class="qimg" src="${q.img}" alt="" data-zoom="${q.img}">` : ""}
       ${q.big ? `<div class="big-calc">${q.big}</div>` : ""}
+      ${q.audio ? `<div class="center"><button class="btn y" id="qplay">🔊 Écouter</button></div>` : ""}
       <div class="qq">${q.html || esc(q.q)}</div>
-      <div class="choices ${q.c.length === 2 || q.c.every(x => x.length < 14) && q.c.length === 4 ? "two" : ""}">${q.c.map((t, k) => `<button class="choice" data-k="${k}">${esc(t)}</button>`).join("")}</div>
+      <p class="muted" style="margin:-6px 0 10px">👉 Clique sur la bonne réponse.</p>
+      <div class="choices ${two ? "two" : ""}">${q.c.map((t, k) => `<button class="choice" data-k="${k}"><span class="lettre">${"ABCD"[k]}</span> ${esc(t)}</button>`).join("")}</div>
+      ${q.h ? `<div class="row mt"><button class="btn w sm" id="hint">💡 Un indice</button></div><div class="hintbox" id="hintbox">💡 ${esc(q.h)}</div>` : ""}
       <div class="feedback"></div>
     </div></div>`;
     root.querySelectorAll(".choice").forEach(b => b.onclick = () => answer(+b.dataset.k, b));
+    const h = root.querySelector("#hint"); if (h) h.onclick = () => { root.querySelector("#hintbox").classList.add("show"); h.remove(); };
+    if (q.audio) { const pl = () => playAudio(q.audio.src, q.audio.text, q.audio.lang); root.querySelector("#qplay").onclick = pl; pl(); }
   }
   function answer(k, b) {
     const q = qs[i]; root.querySelectorAll(".choice").forEach(x => x.disabled = true);
-    const fb = root.querySelector(".feedback");
-    if (k === q.a) { score++; b.classList.add("good"); fb.className = "feedback show good"; fb.innerHTML = pick(["Bravo ! 🎉", "Super ! ⭐", "Exact ! 🚀", "Génial ! 🌟", "Bien joué ! 👏"]) + (q.e ? " " + esc(q.e) : ""); }
-    else { b.classList.add("bad"); root.querySelectorAll(".choice")[q.a].classList.add("good"); fb.className = "feedback show bad"; fb.innerHTML = `Pas tout à fait… La bonne réponse : <b>${esc(q.c[q.a])}</b>. ${q.e ? esc(q.e) : ""}`; }
+    const hb = root.querySelector("#hint"); if (hb) hb.remove();
+    const fb = root.querySelector(".feedback"), good = q.c[q.a];
+    if (k === q.a) {
+      score++; b.classList.add("good"); fb.className = "feedback show good";
+      fb.innerHTML = `<div class="fb-title">✅ ${pick(["Bravo, c'est juste !", "Super, bonne réponse !", "Exact, bien joué !", "Génial, c'est ça !"])}</div>`;
+    } else {
+      b.classList.add("bad"); root.querySelectorAll(".choice")[q.a].classList.add("good"); fb.className = "feedback show bad";
+      fb.innerHTML = `<div class="fb-title">❌ Ce n'est pas ça… mais ce n'est pas grave !</div><div class="fb-answer">✅ La bonne réponse est : <b>${esc(good)}</b></div>`;
+      missed.push(q);
+    }
+    if (q.e) fb.insertAdjacentHTML("beforeend", `<div class="pourquoi"><b>📖 Pourquoi ?</b><br>${esc(q.e)}</div>`);
+    if (q.after) q.after();
     fb.insertAdjacentHTML("beforeend", `<div class="row mt"><button class="btn">${i + 1 < qs.length ? "Question suivante ➡️" : "Voir mon score 🏁"}</button></div>`);
-    fb.querySelector(".btn").onclick = () => { i++; show(); };
-    fb.querySelector(".btn").focus();
+    const nb = fb.querySelector(".btn"); nb.onclick = () => { i++; show(); };
+    fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   function end() {
     if (opt.key) saveQuiz(opt.key, score, qs.length);
     const p = score / qs.length, medal = p === 1 ? "🏆" : p >= .7 ? "🥇" : p >= .4 ? "🥈" : "💪";
     if (p >= .7) confetti();
-    root.innerHTML = `<div class="quiz"><div class="qbox result"><div class="medal">${medal}</div><h2>${score} / ${qs.length}</h2>
-      <p>${p === 1 ? "Parfait ! Tu es un champion !" : p >= .7 ? "Très bien ! Encore un effort pour le sans-faute." : p >= .4 ? "C'est bien parti ! Rejoue pour faire mieux." : "Relis le cours et retente ta chance : tu vas y arriver !"}</p>
-      <p>${"⭐".repeat(p >= 1 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0) || "☆"}</p>
-      <div class="row" style="justify-content:center"><button class="btn g" id="again">🔁 Rejouer</button><a class="btn w" href="${opt.back || "#/jeux"}">⬅️ Retour</a></div></div></div>`;
+    root.innerHTML = `<div class="quiz"><div class="qbox result"><div class="medal">${medal}</div><h2>${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${qs.length}</h2>
+      <p>${p === 1 ? "Parfait ! Tu es un champion !" : p >= .7 ? "Très bien ! Encore un effort pour le sans-faute." : p >= .4 ? "C'est bien parti ! Relis les corrections et rejoue pour faire mieux." : "Relis les corrections ci-dessous, puis retente ta chance : tu vas y arriver !"}</p>
+      <p style="font-size:2rem">${"⭐".repeat(p >= 1 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0) || "☆"}</p>
+      <div class="row" style="justify-content:center"><button class="btn g" id="again">🔁 Rejouer</button><a class="btn w" href="${opt.back || "#/jeux"}">⬅️ Retour</a></div></div>
+      ${missed.length ? `<div class="qbox mt"><h3>📝 Je revois mes erreurs</h3>${missed.map(q => `<div class="revoir"><p><b>❓ ${q.html ? q.html : esc(q.q || "")}</b></p><p>✅ La bonne réponse : <b>${esc(q.c[q.a])}</b></p>${q.e ? `<p class="muted">📖 ${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}
+      </div>`;
     root.querySelector("#again").onclick = () => runQuiz(root, opt);
   }
   show();
@@ -402,7 +422,7 @@ function runMemory(root, theme) {
 
 /* Poésie : remettre dans l'ordre */
 function runOrder(root, pi) {
-  const p = C.poems[pi], start = rnd(0, Math.max(0, p.vers.length - 6)), part = p.vers.slice(start, start + 6);
+  const p = C.poems[pi], V = p.vers.filter(v => v.trim()), start = rnd(0, Math.max(0, V.length - 6)), part = V.slice(start, start + 6);
   let built = [];
   function draw() {
     const mix = root._mix || (root._mix = shuffle(part.map((v, i) => i)));
@@ -431,8 +451,7 @@ const GAMES = {
   homophones: { t: "🔤 a/à, et/est, son/sont, on/ont", d: "Choisis le bon mot pour compléter la phrase.", c: "c-pink", cat: "Français" },
   conjugaison: { t: "⏰ Conjugaison", d: "Présent, futur, imparfait, passé composé.", c: "c-purple", cat: "Français" },
   grammaire: { t: "🧱 Grammaire et vocabulaire", d: "Verbe, sujet, nom, adjectif, synonymes…", c: "c-teal", cat: "Français" },
-  memory: { t: "🧠 Memory en anglais", d: "Associe l'image et le mot anglais.", c: "c-red", cat: "Anglais" },
-  "vocab-anglais": { t: "🇬🇧 Quiz de vocabulaire", d: "Comment dit-on… en anglais ?", c: "c-blue", cat: "Anglais" },
+  "devine-langue": { t: "🌍 Devine la langue !", d: "Écoute une voix : est-ce de l'anglais, de l'espagnol, du chinois… ?", c: "c-teal", cat: "Langues" },
   drapeaux: { t: "🚩 Quiz des drapeaux", d: "À quel pays est ce drapeau ?", c: "c-red", cat: "Géographie" },
   capitales: { t: "🏙️ Quiz des capitales", d: "Quelle est la capitale de… ?", c: "c-yellow", cat: "Géographie" },
   continents: { t: "🌍 Continents, océans et France", d: "Les grands repères du monde et de la France.", c: "c-green", cat: "Géographie" },
@@ -441,13 +460,18 @@ const GAMES = {
   "astro-2": { t: "🪐 Astronomie niveau 2", d: "Explorateur : système solaire, étoiles, galaxies.", c: "c-night", cat: "Astronomie" },
   "astro-3": { t: "🌌 Astronomie niveau 3", d: "Expert : vie des étoiles, trous noirs, Big Bang.", c: "c-night", cat: "Astronomie" },
   "garage-quiz": { t: "🚗 D'où vient cette voiture ?", d: "Retrouve le pays de chaque voiture de mon garage.", c: "c-orange", cat: "Voitures" },
-  poesie: { t: "📜 Remets la poésie dans l'ordre", d: "Reconstruis les vers des fables.", c: "c-pink", cat: "Poésie" }
+  poesie: { t: "📜 Remets la poésie dans l'ordre", d: "Reconstruis les vers des poésies et des fables.", c: "c-pink", cat: "Poésie" },
+  auteurs: { t: "✍️ Qui a écrit ce texte ?", d: "Retrouve l'auteur de chaque poésie et de chaque fable.", c: "c-yellow", cat: "Poésie" },
+  morales: { t: "🦉 Quelle est la morale ?", d: "Retrouve la leçon de chaque fable.", c: "c-green", cat: "Poésie" },
+  "poesie-fable": { t: "📚 Poésie ou fable ?", d: "Sauras-tu reconnaître une fable ?", c: "c-purple", cat: "Poésie" }
 };
 function gameCard(k) { const g = GAMES[k], s = quizStars(k); return `<a class="card ${g.c}" href="#/jeu/${k}"><h3>${g.t}</h3><p>${g.d}</p>${s ? `<span class="pill y">${"⭐".repeat(s)}</span>` : ""}</a>`; }
 function viewJeux() {
   const cats = [...new Set(Object.values(GAMES).map(g => g.cat))];
   return `<h1>🎮 Jeux &amp; quiz</h1><p class="muted">Chaque jeu te donne des étoiles : ⭐ pour 40 %, ⭐⭐ pour 70 %, ⭐⭐⭐ pour un sans-faute !</p>
-  ${cats.map(cat => `<div class="section"><h2>${{ Maths: "📐", "Français": "📖", Anglais: "🇬🇧", "Géographie": "🌍", Astronomie: "🔭", Voitures: "🏎️", "Poésie": "📜" }[cat]} ${cat}</h2><div class="grid">${Object.keys(GAMES).filter(k => GAMES[k].cat === cat).map(gameCard).join("")}</div></div>`).join("")}`;
+  <div class="grid"><a class="card c-red" href="#/cours"><div class="big-emo">🎯</div><h3>Le quiz de chaque chapitre</h3><p>Dans chaque cours (CE2, CM1, CM2), le bouton « Mode quiz » te pose les activités une par une, avec la correction expliquée.</p></a>
+  <a class="card c-teal" href="#/langues"><div class="big-emo">🎤</div><h3>Je répète en 5 langues</h3><p>Écoute une vraie voix, répète au micro, et le site te dit si tu as bien prononcé !</p></a></div>
+  ${cats.map(cat => `<div class="section"><h2>${{ Maths: "📐", "Français": "📖", Langues: "🗣️", "Géographie": "🌍", Astronomie: "🔭", Voitures: "🏎️", "Poésie": "📜" }[cat]} ${cat}</h2><div class="grid">${Object.keys(GAMES).filter(k => GAMES[k].cat === cat).map(gameCard).join("")}</div></div>`).join("")}`;
 }
 function flagQ(list, mode) {
   return list.map(f => {
@@ -480,12 +504,7 @@ function startGame(k, root) {
     case "homophones": runQuiz(root, { key: k, title: GAMES[k].t, n: 12, back, questions: C.homophones.map(h => ({ html: esc(h[0]).replace(/___/g, '<span class="pill y">___</span>'), c: h[2], a: h[2].indexOf(h[1]) })) }); break;
     case "conjugaison": runQuiz(root, { key: k, title: GAMES[k].t, questions: C.conjugaison, n: 12, back }); break;
     case "grammaire": runQuiz(root, { key: k, title: GAMES[k].t, questions: C.grammaire, back }); break;
-    case "memory":
-      root.innerHTML = `<div class="quiz"><div class="qbox center"><h2>🧠 Memory en anglais</h2><p>Choisis un thème :</p><div class="row" style="justify-content:center">${Object.keys(C.english).map(t => `<button class="btn" data-th="${t}">${C.english[t][0][0]} ${t}</button>`).join("")}</div></div></div>`;
-      root.querySelectorAll("[data-th]").forEach(b => b.onclick = () => runMemory(root, b.dataset.th)); break;
-    case "vocab-anglais": {
-      const all = Object.values(C.english).flat();
-      runQuiz(root, { key: k, title: GAMES[k].t, n: 12, back, questions: all.map(w => ({ big: w[0], q: `Comment dit-on « ${w[2]} » en anglais ?`, c: [w[1], ...shuffle(all.filter(x => x !== w)).slice(0, 3).map(x => x[1])], a: 0 })) }); break; }
+    case "devine-langue": guessLanguage(root); break;
     case "drapeaux": pickZone("🚩 Quiz des drapeaux", (l, z) => runQuiz(root, { key: k, title: "Drapeaux · " + z, questions: flagQ(l, "flag"), n: 10, back })); break;
     case "capitales": pickZone("🏙️ Quiz des capitales", (l, z) => runQuiz(root, { key: k, title: "Capitales · " + z, questions: flagQ(l, "cap"), n: 10, back })); break;
     case "continents": runQuiz(root, { key: k, title: GAMES[k].t, questions: C.continents, n: 12, back }); break;
@@ -493,8 +512,14 @@ function startGame(k, root) {
     case "astro-1": case "astro-2": case "astro-3": { const l = +k.slice(-1); runQuiz(root, { key: k, title: C.astroQuiz[l].titre, questions: C.astroQuiz[l].q, n: 12, back: "#/astro" }); break; }
     case "garage-quiz": runQuiz(root, { key: k, title: GAMES[k].t, back: "#/garage", questions: C.cars.map(c => ({ q: `De quel pays vient la ${c.nom} ?`, img: `img/garage/car${c.id}.jpg`, c: [c.pays, ...shuffle([...new Set(C.cars.map(x => x.pays))].filter(p => p !== c.pays)).slice(0, 3)], a: 0, e: c.f[0] })).concat([{ q: "Quelle voiture de mon garage roule 100 % à l'électricité ?", c: ["BYD Atto 3", "Bugatti Chiron", "Toyota Land Cruiser 300"], a: 0, e: "BYD veut dire « Build Your Dreams »." }, { q: "Quelle voiture a un moteur de 1 500 chevaux ?", c: ["Bugatti Chiron", "Volkswagen Polo Plus", "Honda Accord"], a: 0 }]) }); break;
     case "poesie":
-      root.innerHTML = `<div class="quiz"><div class="qbox center"><h2>📜 Remets la poésie dans l'ordre</h2><div class="row" style="justify-content:center">${C.poems.map((p, i) => `<button class="btn p" data-p="${i}">${p.img} ${esc(p.titre)}</button>`).join("")}</div></div></div>`;
+      root.innerHTML = `<div class="quiz"><div class="qbox center"><h2>📜 Remets les vers dans l'ordre</h2><p>Choisis un texte :</p><div class="row" style="justify-content:center">${C.poems.map((p, i) => `<button class="btn ${p.type === "fable" ? "g" : "p"} sm" data-p="${i}">${p.img.slice(0, 2)} ${esc(p.titre)} <small>(${p.niveau})</small></button>`).join("")}</div></div></div>`;
       root.querySelectorAll("[data-p]").forEach(b => b.onclick = () => runOrder(root, +b.dataset.p)); break;
+    case "auteurs": { const auts = [...new Set(C.poems.map(p => p.auteur))];
+      runQuiz(root, { key: k, title: GAMES[k].t, back: "#/poesie", questions: C.poems.map(p => ({ q: `Qui a écrit « ${p.titre} » ?`, c: [p.auteur, ...shuffle(auts.filter(a => a !== p.auteur)).slice(0, 2)], a: 0, e: `« ${p.titre} » : ${p.auteur} (${p.dates}).` })) }); break; }
+    case "morales": { const fs = C.poems.filter(p => p.morale);
+      runQuiz(root, { key: k, title: GAMES[k].t, back: "#/poesie", questions: fs.map(p => ({ q: `Quelle est la morale de « ${p.titre} » ?`, c: [p.morale, ...shuffle(fs.filter(x => x !== p)).slice(0, 2).map(x => x.morale)], a: 0, e: `Dans cette fable de ${p.auteur}, la leçon est : ${p.morale}` })) }); break; }
+    case "poesie-fable":
+      runQuiz(root, { key: k, title: GAMES[k].t, back: "#/poesie", questions: C.poems.map(p => ({ q: `« ${p.titre} » (${p.auteur}), c'est…`, c: ["📜 une poésie", "🦊 une fable"], a: p.type === "fable" ? 1 : 0, e: p.type === "fable" ? "C'est une FABLE : une petite histoire où des animaux parlent, avec une morale (une leçon) à retenir." : "C'est une POÉSIE : un texte en vers qui joue avec les mots, les sons et les images, sans morale à la fin." })) }); break;
     default: root.innerHTML = notFound();
   }
 }
@@ -624,18 +649,40 @@ function viewGarage() {
 }
 
 /* ---------------- POÉSIE ---------------- */
-function viewPoesie() {
-  return `<h1>📜 Mon coin poésie</h1><p>J'aime les poésies ! Lis-les à voix haute, apprends-les par cœur, puis teste-toi en remettant les vers dans l'ordre.</p>
-  <div class="row"><a class="btn p" href="#/jeu/poesie">🧩 Remettre les vers dans l'ordre</a></div>
-  ${C.poems.map((p, i) => `<section class="section"><div class="poem"><div style="font-size:2.4rem">${p.img}</div><h2>${esc(p.titre)}</h2><p class="muted">${esc(p.auteur)}</p>
-    ${p.vers.map(v => `<p class="v">${esc(v)}</p>`).join("")}
-    <div class="astuce mt"><b>📖 Les mots difficiles</b><ul>${Object.entries(p.mots).map(([k, v]) => `<li><b>${esc(k)}</b> : ${esc(v)}</li>`).join("")}</ul></div>
-    <div class="row mt"><button class="btn sm w" data-speak="${i}">🔊 Écouter</button></div></div></section>`).join("")}`;
+function poemCard(p, i) {
+  const lines = p.prose ? p.vers.map(v => `<p class="v prose">${esc(v)}</p>`).join("") : p.vers.map(v => v.trim() ? `<p class="v">${esc(v)}</p>` : `<p class="v gap"></p>`).join("");
+  return `<article class="poem" id="poem-${p.id}"><div class="row" style="justify-content:space-between"><div style="font-size:2.4rem">${p.img}</div>
+    <div class="row"><span class="pill ${p.type === "fable" ? "g" : "p"}">${p.type === "fable" ? "🦊 Fable" : "📜 Poésie"}</span><span class="pill y">${p.niveau}</span></div></div>
+    <h2>${esc(p.titre)}</h2><p class="auteur">✍️ <b>${esc(p.auteur)}</b> <span class="muted">(${esc(p.dates)})</span></p>
+    <div class="texte">${lines}</div>
+    ${p.morale ? `<div class="morale">🦉 <b>La morale :</b> ${esc(p.morale)}</div>` : ""}
+    ${p.note ? `<div class="astuce mt">💡 ${esc(p.note)}</div>` : ""}
+    <details class="astuce mt"><summary><b>📖 Les mots difficiles</b></summary><ul>${Object.entries(p.mots).map(([k, v]) => `<li><b>${esc(k)}</b> : ${esc(v)}</li>`).join("")}</ul></details>
+    <div class="row mt"><button class="btn y sm" data-listen="${i}">🔊 Écouter</button><button class="btn w sm" data-hide="${i}">🙈 Mode « par cœur »</button><a class="btn p sm" href="#/jeu/poesie" data-order="${i}">🧩 Remettre dans l'ordre</a></div></article>`;
+}
+function viewPoesie(f) {
+  const tabs = [["tout", "Tout"], ["CE2", "Poésies CE2"], ["CM1", "Poésies CM1"], ["CM2", "Poésies CM2"], ["fables", "🦊 Les fables"]];
+  const cur = f || "tout";
+  const list = C.poems.map((p, i) => [p, i]).filter(([p]) => cur === "tout" || (cur === "fables" ? p.type === "fable" : p.type === "poesie" && p.niveau === cur));
+  return `<h1>📜 Mon coin poésie</h1><p>J'aime les poésies ! Lis-les à voix haute, écoute-les, apprends-les par cœur, puis teste-toi avec les jeux.</p>
+  <div class="card c-yellow"><h2>🤔 Poésie ou fable : quelle différence ?</h2>
+    <div class="compare">
+      <div><h3>📜 La poésie</h3><ul><li>C'est un texte écrit en <b>vers</b> (des lignes souvent courtes), regroupés en <b>strophes</b>.</li><li>Les vers <b>riment</b> souvent et ont un <b>rythme</b>, comme une chanson.</li><li>Le poète joue avec les <b>mots</b>, les <b>sons</b> et les <b>images</b> pour exprimer des émotions : la joie, la tristesse, la beauté de la nature…</li><li>Il n'y a <b>pas forcément d'histoire</b> ni de leçon.</li></ul></div>
+      <div><h3>🦊 La fable</h3><ul><li>C'est une <b>petite histoire</b>, le plus souvent avec des <b>animaux qui parlent</b> et se comportent comme des humains.</li><li>Elle se termine (ou commence) par une <b>morale</b> : une leçon de vie à retenir.</li><li>Elle peut être écrite en <b>vers</b> (La Fontaine, Florian) ou en <b>prose</b> (Ésope).</li><li>Les grands fabulistes : <b>Ésope</b> (Grèce, il y a 2 600 ans), <b>Jean de La Fontaine</b> (1621-1695), <b>Florian</b> (1755-1794).</li></ul></div>
+    </div>
+    <p class="mt">💡 <b>Le savais-tu ?</b> Une fable écrite en vers est aussi un poème ! Et La Fontaine s'est inspiré des fables d'Ésope : compare « Le Lion et la Souris » d'Ésope avec « Le Lion et le Rat » de La Fontaine.</p></div>
+  <section class="section"><h2>🎮 Je joue</h2><div class="grid">${["poesie", "auteurs", "morales", "poesie-fable"].map(gameCard).join("")}</div></section>
+  <div class="subj-tabs mt">${tabs.map(t => `<button class="${t[0] === cur ? "on" : ""}" onclick="location.hash='#/poesie/${t[0]}'">${t[1]}</button>`).join("")}</div>
+  <div class="poems">${list.map(([p, i]) => poemCard(p, i)).join("")}</div>`;
 }
 function bindPoesie() {
-  document.querySelectorAll("[data-speak]").forEach(b => b.onclick = () => {
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(C.poems[+b.dataset.speak].vers.join(" ")); u.lang = "fr-FR"; u.rate = .9; speechSynthesis.speak(u); } catch (e) { toast("La lecture à voix haute n'est pas disponible ici."); }
+  document.querySelectorAll("[data-listen]").forEach(b => b.onclick = () => { const p = C.poems[+b.dataset.listen]; if (b.dataset.on) { stopAudio(); b.textContent = "🔊 Écouter"; delete b.dataset.on; return; } document.querySelectorAll("[data-listen]").forEach(x => { x.textContent = "🔊 Écouter"; delete x.dataset.on; }); b.textContent = "⏹️ Arrêter"; b.dataset.on = 1; playAudio(`audio/fr/poem-${p.id}.mp3`, p.vers.join(" "), "fr", () => { b.textContent = "🔊 Écouter"; delete b.dataset.on; }); });
+  document.querySelectorAll("[data-hide]").forEach(b => b.onclick = () => {
+    const art = b.closest(".poem"); const on = art.classList.toggle("parcoeur"); b.textContent = on ? "👀 Tout afficher" : "🙈 Mode « par cœur »";
+    art.querySelectorAll(".v:not(.gap)").forEach(v => { if (on) { v.dataset.txt = v.textContent; const w = v.textContent.split(" "); const last = w.pop(); v.innerHTML = esc(w.join(" ")) + ` <span class="cache" title="Clique pour voir">${"_".repeat(Math.max(3, Math.min(10, last.length)))}</span>`; v.querySelector(".cache").onclick = e => { e.target.textContent = last; e.target.classList.add("vu"); }; } else v.textContent = v.dataset.txt; });
+    if (on) toast("Retrouve le dernier mot de chaque vers, puis clique pour vérifier !");
   });
+  document.querySelectorAll("[data-order]").forEach(a => a.onclick = e => { e.preventDefault(); location.hash = "#/jeu/poesie"; setTimeout(() => { const g = document.getElementById("game"); if (g) runOrder(g, +a.dataset.order); }, 50); });
 }
 
 /* ---------------- ÉTOILES & CRÉDITS ---------------- */
@@ -655,14 +702,270 @@ function viewCredits() {
   <div class="card mt"><h2>🏎️ Photos de mon garage</h2><p>Ce sont des photos de vraies voitures (pas des miniatures), publiées sur Wikimedia Commons :</p><ul>${C.cars.map(c => `<li><b>${esc(c.nom)}</b> — <a href="${c.url}" target="_blank" rel="noopener">${esc(c.credit)}</a></li>`).join("")}</ul></div>
   <div class="card mt"><h2>🔭 Photos d'astronomie</h2><p>Photos publiées sur Wikimedia Commons :</p><ul>${Object.entries(ASTRO_CREDITS).map(([k, v]) => `<li>${k} : ${esc(v)}</li>`).join("")}</ul>
   <p>Licences : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr" target="_blank" rel="noopener">CC0</a></p></div>
-  <div class="card mt"><h2>📜 Poésies</h2><p>Les fables de Jean de La Fontaine sont dans le domaine public.</p></div>`;
+  <div class="card mt"><h2>📜 Poésies et fables</h2><p>Les textes de Jean de La Fontaine, Florian, Victor Hugo, Paul Verlaine et Charles Baudelaire, ainsi que la chanson « Au clair de la lune », sont dans le domaine public. « Le Lion et la Souris » est raconté d'après Ésope.</p></div>
+  <div class="card mt"><h2>🔊 Les voix</h2><p>Les mots, les phrases et les poésies ont été enregistrés avec les voix de synthèse naturelles du modèle libre Kokoro (licence Apache 2.0).</p></div>`;
 }
 function notFound() { return `<div class="card center"><div style="font-size:4rem">🛸</div><h2>Oups, cette page s'est perdue dans l'espace !</h2><a class="btn" href="#/">🏠 Retour à l'accueil</a></div>`; }
+
+/* ---------------- AUDIO (voix naturelles enregistrées + secours) ---------------- */
+let curAudio = null;
+const LANG_TAG = { en: "en-GB", es: "es-ES", it: "it-IT", pt: "pt-BR", zh: "zh-CN", fr: "fr-FR" };
+function bestVoice(tag) {
+  try {
+    const vs = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").toLowerCase().startsWith(tag.slice(0, 2).toLowerCase()));
+    const score = v => (/natural|neural|online|premium|enhanced|google|siri/i.test(v.name) ? 10 : 0) + (v.lang.replace("_", "-") === tag ? 3 : 0) + (v.localService ? 0 : 2);
+    return vs.sort((a, b) => score(b) - score(a))[0] || null;
+  } catch (e) { return null; }
+}
+function speakFallback(text, lang) {
+  try {
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); const tag = LANG_TAG[lang] || "fr-FR";
+    u.lang = tag; const v = bestVoice(tag); if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u);
+  } catch (e) { toast("Le son n'est pas disponible sur cet appareil."); }
+}
+function stopAudio() { if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) { } }
+function playAudio(src, text, lang, onend) {
+  stopAudio();
+  const a = new Audio(src); curAudio = a;
+  a.onended = () => { if (onend) onend(); };
+  a.play().catch(() => { if (text) speakFallback(text, lang); if (onend) setTimeout(onend, 1200); });
+  return a;
+}
+function playList(list, i = 0) { if (i >= list.length) return; const it = list[i]; playAudio(it.src, it.text, it.lang, () => setTimeout(() => playList(list, i + 1), 350)); }
+
+/* ---------------- LANGUES ---------------- */
+const LI = ["en", "es", "it", "pt", "zh"];
+const langOf = c => LANGS.find(l => l.code === c);
+function wordOf(w, code) { const v = w[2 + LI.indexOf(code)]; return code === "zh" ? { t: v[0].replace(/\|/g, ""), py: v[1], tokens: v[0].split("|") } : { t: v, py: "", tokens: null }; }
+function itemsOf(code, scope) {
+  // scope: theme id, phrase id, "niv1", "niv2", "niv3"
+  const out = [];
+  THEMES.forEach(T => { if (scope === T.id || scope === "niv" + T.niveau) T.mots.forEach((w, i) => { const x = wordOf(w, code); out.push({ emo: w[0], fr: w[1], t: x.t, py: x.py, src: `audio/${code}/${T.id}-${i}.mp3`, lang: code, theme: T.id }); }); });
+  PHRASES.forEach(P => { if (scope === P.id || scope === "niv" + P.niveau) P.ph.forEach((w, i) => { const x = wordOf(w, code); out.push({ emo: w[0], fr: w[1], t: x.t, py: x.py, tokens: x.tokens, src: `audio/${code}/${P.id}-${i}.mp3`, lang: code, phrase: true }); }); });
+  return out;
+}
+function scopeStars(code, scope) { return Math.max(0, ...["repete", "ecoute", "mot", "memory", "phrase"].map(k => quizStars(`lang-${code}-${k}-${scope}`))); }
+const NIV = { 1: ["🌱", "Niveau 1 · Découverte", "Mes premiers mots"], 2: ["🚀", "Niveau 2 · Explorateur", "Plein de nouveaux mots"], 3: ["🏆", "Niveau 3 · Champion", "Je fais des phrases"] };
+
+function viewLangues() {
+  return `<section class="hero" style="grid-template-columns:1fr;background:linear-gradient(140deg,#0f766e,#1e3a8a)"><div style="position:relative">
+    <h1>🗣️ Les langues du monde</h1>
+    <p>Ma maîtresse parle <b>5 langues</b> ! Moi aussi, je veux apprendre l'anglais, l'espagnol et même le chinois. Viens apprendre avec moi : écoute les mots avec une vraie voix, répète-les, puis joue pour les retenir.</p>
+    <div class="row mt"><a class="btn y" href="#/jeu/devine-langue">🌍 Défi : devine la langue !</a></div></div></section>
+  <div class="langs mt">${LANGS.map(l => `<a class="card langcard" href="#/langue/${l.code}"><img src="img/flags/${l.flag}.png" alt=""><div><h2>${l.nom}</h2><p class="natif">${esc(l.natif)}</p><p>« ${esc(l.bonjour)} »</p>
+    <span class="pill y">${"⭐".repeat(Math.min(3, Object.keys(mem.quiz).filter(k => k.startsWith("lang-" + l.code)).length)) || "▶️ Commencer"}</span></div></a>`).join("")}</div>
+  <section class="section"><div class="grid">
+    <div class="card c-green"><h3>🎧 1. J'écoute</h3><p>Chaque mot et chaque phrase a été enregistré avec une voix naturelle. Clique sur une carte pour l'entendre.</p></div>
+    <div class="card c-yellow"><h3>🗣️ 2. Je répète</h3><p>Répète à voix haute, comme un perroquet. Plus tu répètes, plus ton accent sera beau !</p></div>
+    <div class="card c-purple"><h3>🎮 3. Je joue</h3><p>Je répète au micro, écoute et trouve, quel est le mot, memory, construis la phrase… et gagne des étoiles.</p></div>
+    <div class="card c-blue"><h3>🏆 4. Je progresse</h3><p>Niveau 1 : les premiers mots. Niveau 2 : la famille, les animaux, l'espace… Niveau 3 : les phrases.</p></div>
+  </div></section>`;
+}
+function viewLangue(code) {
+  const L = langOf(code); if (!L) return notFound();
+  const themeCard = (T, isPhr) => { const s = scopeStars(code, T.id); const ex = isPhr ? T.ph[0] : T.mots[0]; const w = wordOf(ex, code);
+    return `<a class="card theme" href="#/langue/${code}/fiche/${T.id}"><div class="big-emo">${T.emo}</div><h3>${esc(T.titre)}</h3><p>${esc(w.t)}${w.py ? ` <small>(${esc(w.py)})</small>` : ""}…</p>${s ? `<span class="pill y">${"⭐".repeat(s)}</span>` : `<span class="pill">${isPhr ? T.ph.length + " phrases" : T.mots.length + " mots"}</span>`}</a>`; };
+  return `<div class="crumbs"><a href="#/langues">🗣️ Langues</a> › <b>${L.nom}</b></div>
+  <div class="card highlight"><img src="img/flags/${L.flag}.png" alt="" style="width:110px">
+    <div><h1 style="margin:0">${L.nom} <span class="muted" style="font-size:.6em">${esc(L.natif)}</span></h1><p>${esc(L.info)}</p><div class="bubble plume"><b>L'astuce de Plume :</b> ${esc(L.astuce)}</div>
+    <button class="btn y sm" id="hello">🔊 Écouter « ${esc(L.bonjour)} »</button></div></div>
+  ${[1, 2, 3].map(n => `<section class="section"><h2>${NIV[n][0]} ${NIV[n][1]} <span class="muted" style="font-size:.6em">· ${NIV[n][2]}</span></h2>
+    <div class="grid">${n < 3 ? THEMES.filter(T => T.niveau === n).map(T => themeCard(T)).join("") : PHRASES.map(P => themeCard(P, true)).join("")}</div>
+    <div class="row mt"><a class="btn r" href="#/ljeu/${code}/repete/niv${n}">🎤 Je répète</a>${n < 3 ? `<a class="btn g" href="#/ljeu/${code}/ecoute/niv${n}">🎧 Écoute et trouve</a><a class="btn p" href="#/ljeu/${code}/mot/niv${n}">🖼️ Quel est le mot ?</a><a class="btn o" href="#/ljeu/${code}/memory/niv${n}">🧠 Memory</a>`
+      : `<a class="btn g" href="#/ljeu/${code}/ecoute/niv3">🎧 Écoute et trouve la phrase</a><a class="btn p" href="#/ljeu/${code}/phrase/niv3">🧩 Construis la phrase</a>`}</div></section>`).join("")}`;
+}
+function viewFiche(code, id) {
+  const L = langOf(code), T = THEMES.find(t => t.id === id) || PHRASES.find(p => p.id === id); if (!L || !T) return notFound();
+  const items = itemsOf(code, id), isPhr = !!T.ph;
+  return `<div class="crumbs"><a href="#/langues">🗣️ Langues</a> › <a href="#/langue/${code}">${L.nom}</a> › <b>${esc(T.titre)}</b></div>
+  <div class="row" style="justify-content:space-between"><h1>${T.emo} ${esc(T.titre)} <img src="img/flags/${L.flag}.png" alt="" style="height:34px;vertical-align:middle"></h1><button class="btn y" id="playall">▶️ Tout écouter</button></div>
+  <p class="muted">👆 Clique sur une carte pour entendre ${isPhr ? "la phrase" : "le mot"}, puis répète à voix haute !</p>
+  ${isPhr ? `<div class="phrases">${items.map((it, k) => `<button class="phrase" data-k="${k}"><span class="e">${it.emo}</span><span><b class="tw">${esc(it.t)}</b>${it.py ? `<br><span class="py">${esc(it.py)}</span>` : ""}<br><span class="muted">${esc(it.fr)}</span></span><span class="spk">🔊</span></button>`).join("")}</div>`
+    : `<div class="wordgrid">${items.map((it, k) => `<button class="word" data-k="${k}"><span class="e">${it.emo}</span><b class="tw">${esc(it.t)}</b>${it.py ? `<span class="py">${esc(it.py)}</span>` : ""}<span class="muted">${esc(it.fr)}</span><span class="spk">🔊</span></button>`).join("")}</div>`}
+  <section class="section"><h2>🎮 Je joue avec ${isPhr ? "ces phrases" : "ces mots"}</h2><div class="row">
+    <a class="btn r" href="#/ljeu/${code}/repete/${id}">🎤 Je répète</a><a class="btn g" href="#/ljeu/${code}/ecoute/${id}">🎧 Écoute et trouve</a>
+    ${isPhr ? `<a class="btn p" href="#/ljeu/${code}/phrase/${id}">🧩 Construis la phrase</a>` : `<a class="btn p" href="#/ljeu/${code}/mot/${id}">🖼️ Quel est le mot ?</a><a class="btn o" href="#/ljeu/${code}/memory/${id}">🧠 Memory</a>`}
+  </div></section>`;
+}
+function bindFiche(code, id) {
+  const items = itemsOf(code, id);
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const it = items[+b.dataset.k]; document.querySelectorAll(".word,.phrase").forEach(x => x.classList.remove("playing")); b.classList.add("playing"); playAudio(it.src, it.t, code, () => b.classList.remove("playing")); });
+  document.getElementById("playall").onclick = () => playList(items.map(it => ({ src: it.src, text: it.t, lang: code })));
+}
+function langGame(root, code, kind, scope) {
+  const L = langOf(code), items = itemsOf(code, scope); if (!L || !items.length) { root.innerHTML = notFound(); return; }
+  const key = `lang-${code}-${kind}-${scope}`, back = `#/langue/${code}`, title = `${L.nom} · `;
+  if (kind === "repete") { runRepeat(root, { key, back, lang: code, title: title + "🎤 Je répète", items }); return; }
+  if (kind === "ecoute") {
+    runQuiz(root, { key, back, n: 10, title: title + "🎧 Écoute et trouve", questions: items.map(it => {
+      const others = shuffle(items.filter(x => x !== it)).slice(0, 3);
+      return { q: `Écoute bien : que veut dire ce ${it.phrase ? "qu'on entend" : "mot"} ?`, audio: { src: it.src, text: it.t, lang: code }, c: [`${it.emo} ${it.fr}`, ...others.map(o => `${o.emo} ${o.fr}`)], a: 0, e: `On a entendu « ${it.t} »${it.py ? ` (${it.py})` : ""}, qui veut dire « ${it.fr} » en français.` };
+    }) });
+  } else if (kind === "mot") {
+    runQuiz(root, { key, back, n: 10, title: title + "🖼️ Quel est le mot ?", questions: items.map(it => {
+      const others = shuffle(items.filter(x => x !== it)).slice(0, 3);
+      return { big: it.emo, q: `Comment dit-on « ${it.fr} » en ${L.nom.toLowerCase()} ?`, c: [it.t + (it.py ? ` (${it.py})` : ""), ...others.map(o => o.t + (o.py ? ` (${o.py})` : ""))], a: 0, e: `« ${it.fr} » se dit « ${it.t} »${it.py ? ` (${it.py})` : ""}. Écoute-le et répète !`, after: () => playAudio(it.src, it.t, code) };
+    }) });
+  } else if (kind === "memory") {
+    const ws = shuffle(items).slice(0, 6);
+    let cards = shuffle(ws.flatMap((w, i) => [{ i, face: `<span class="e">${w.emo}</span>` }, { i, face: `<span class="e" style="font-size:${code === "zh" ? "1.6rem" : "1.1rem"}">${esc(w.t)}</span>` }]));
+    let open = [], found = 0, tries = 0;
+    root.innerHTML = `<div class="quiz"><div class="qbox"><div class="qtop"><span>${L.nom} · 🧠 Memory</span><span id="mt">Essais : 0</span></div>
+      <p>Retourne deux cartes : trouve chaque image et son mot en ${L.nom.toLowerCase()} ! Quand tu trouves une paire, tu entends le mot.</p>
+      <div class="memory">${cards.map((c, k) => `<button class="mcard" data-k="${k}" aria-label="carte">${c.face}</button>`).join("")}</div><div class="feedback" id="mfb"></div></div></div>`;
+    root.querySelectorAll(".mcard").forEach(b => b.onclick = () => {
+      const k = +b.dataset.k; if (open.length === 2 || b.classList.contains("open") || b.classList.contains("done")) return;
+      b.classList.add("open"); open.push(k);
+      if (open.length === 2) {
+        tries++; root.querySelector("#mt").textContent = "Essais : " + tries;
+        const [a, c] = open, A = root.querySelector(`[data-k="${a}"]`), B = root.querySelector(`[data-k="${c}"]`);
+        if (cards[a].i === cards[c].i) {
+          A.classList.add("done"); B.classList.add("done"); open = []; found++; const w = ws[cards[a].i];
+          playAudio(w.src, w.t, code); toast(`${w.emo} ${w.t} = ${w.fr}`);
+          if (found === ws.length) { confetti(); saveQuiz(key, tries <= 9 ? 1 : tries <= 13 ? .7 : .4, 1); const fb = root.querySelector("#mfb"); fb.className = "feedback show good"; fb.innerHTML = `<div class="fb-title">🎉 Bravo, tout est trouvé en ${tries} essais !</div><div class="row mt"><button class="btn g" id="mag">🔁 Rejouer</button><a class="btn w" href="${back}">⬅️ Retour</a></div>`; root.querySelector("#mag").onclick = () => langGame(root, code, kind, scope); }
+        } else setTimeout(() => { A.classList.remove("open"); B.classList.remove("open"); open = []; }, 1000);
+      }
+    });
+  } else if (kind === "phrase") {
+    const list = shuffle(items.filter(x => x.phrase)).slice(0, 6); let i = 0, score = 0;
+    const toks = it => { if (code === "zh") { const t = []; it.tokens.forEach(x => /^[，。！？]$/.test(x) && t.length ? t[t.length - 1] += x : t.push(x)); return t; } return it.t.split(" "); };
+    const next = () => {
+      if (i >= list.length) { saveQuiz(key, score, list.length); if (score / list.length >= .7) confetti(); root.innerHTML = `<div class="quiz"><div class="qbox result"><div class="medal">${score === list.length ? "🏆" : "🥇"}</div><h2>${score} phrase${score > 1 ? "s" : ""} réussie${score > 1 ? "s" : ""} du premier coup sur ${list.length}</h2><div class="row" style="justify-content:center"><button class="btn g" id="again">🔁 Rejouer</button><a class="btn w" href="${back}">⬅️ Retour</a></div></div></div>`; root.querySelector("#again").onclick = () => langGame(root, code, kind, scope); return; }
+      const it = list[i], t = toks(it), mix = shuffle(t.map((x, k) => k)); let built = [], err = false;
+      const draw = () => {
+        root.innerHTML = `<div class="quiz"><div class="qbox"><div class="qtop"><span>${L.nom} · 🧩 Construis la phrase</span><span>${i + 1}/${list.length} · ⭐ ${score}</span></div>
+          <div class="big-calc" style="font-size:2.6rem">${it.emo}</div><div class="qq">« ${esc(it.fr)} »</div>
+          <p class="muted">👉 Clique sur les mots dans le bon ordre pour écrire cette phrase en ${L.nom.toLowerCase()}. <button class="btn w sm" id="ecoute">🔊 Écouter la phrase</button></p>
+          <div class="built" style="font-size:1.3rem;font-weight:800">${built.map(k => esc(t[k])).join(" ") || '<span class="muted">…</span>'}</div>
+          <div class="row">${mix.map(k => `<button class="btn ${built.includes(k) ? "w" : ""} tok" data-k="${k}" ${built.includes(k) ? "disabled style='opacity:.3'" : ""}>${esc(t[k])}</button>`).join("")}</div>
+          <div class="feedback" id="pfb"></div></div></div>`;
+        root.querySelector("#ecoute").onclick = () => playAudio(it.src, it.t, code);
+        root.querySelectorAll(".tok").forEach(b => b.onclick = () => {
+          const k = +b.dataset.k;
+          if (t[k] === t[built.length]) { built.push(k); if (built.length === t.length) { if (!err) score++; draw(); const fb = root.querySelector("#pfb"); fb.className = "feedback show good"; fb.innerHTML = `<div class="fb-title">✅ Bravo !</div><div class="fb-answer">« ${esc(it.t)} »${it.py ? `<br><span class="py">${esc(it.py)}</span>` : ""}<br>= ${esc(it.fr)}</div><div class="row mt"><button class="btn">Phrase suivante ➡️</button></div>`; playAudio(it.src, it.t, code); fb.querySelector(".btn").onclick = () => { i++; next(); }; } else draw(); }
+          else { err = true; b.style.background = "var(--red)"; toast("Pas encore ce mot-là ! Écoute la phrase 🔊"); setTimeout(() => b.style.background = "", 500); }
+        });
+      };
+      draw();
+    };
+    next();
+  }
+}
+function guessLanguage(root) {
+  const qs = [];
+  for (let n = 0; n < 10; n++) { const code = pick(LI), it = pick(itemsOf(code, pick(["niv1", "niv2", "niv3"]))); qs.push({ q: "Écoute bien… Dans quelle langue parle cette voix ?", audio: { src: it.src, text: it.t, lang: code }, c: [langOf(code).nom, ...shuffle(LANGS.filter(l => l.code !== code)).slice(0, 3).map(l => l.nom)], a: 0, e: `C'était du ${langOf(code).nom.toLowerCase()} : « ${it.t} »${it.py ? ` (${it.py})` : ""}, qui veut dire « ${it.fr} ».` }); }
+  runQuiz(root, { key: "devine-langue", title: "🌍 Devine la langue !", questions: qs, back: "#/langues" });
+}
+
+/* ---------------- MODE QUIZ D'UN CHAPITRE : une activité à la fois ---------------- */
+function parseEnonce(txt) {
+  const intro = [], items = [];
+  (txt || "").split("\n").forEach(line => {
+    const segs = line.split(/\s{3,}/).map(x => x.trim()).filter(Boolean);
+    const its = segs.map(s => s.match(/^([a-z])\)\s*(.*)$/));
+    if (segs.length && its.every(Boolean)) its.forEach(m => items.push({ l: m[1], t: m[2] }));
+    else if (segs.length) intro.push(segs.join("  "));
+  });
+  items.sort((a, b) => a.l.localeCompare(b.l));
+  return { intro, items };
+}
+function runChapQuiz(root, id) {
+  const c = byId[id]; if (!c || !c.corrige.length) { root.innerHTML = notFound(); return; }
+  let i = 0, ok = 0; const review = [];
+  function show() {
+    if (i >= c.corrige.length) return end();
+    const e = c.corrige[i], P = parseEnonce(e.enonce), k = c.id + "-" + e.n;
+    root.innerHTML = `<div class="quiz"><div class="qbox">
+      <div class="qtop"><span>🎯 ${esc(c.title)}</span><span>Activité ${i + 1} sur ${c.corrige.length} · ⭐ ${ok}</span></div>
+      <div class="bar"><i style="width:${i / c.corrige.length * 100}%"></i></div>
+      <h2><span class="n-badge">${e.n}</span> ${esc(e.titre)}</h2>
+      ${P.intro.length ? `<div class="consigne-box">${P.intro.map(l => `<p>${esc(l)}</p>`).join("")}</div>` : `<div class="consigne-box"><p>${esc(e.consigne)}</p></div>`}
+      ${P.items.length ? `<div class="items">${P.items.map((it, j) => `<label class="item"><span class="lab">${it.l})</span><span class="it-t">${esc(it.t.replace(/\s{2,}/g, " … "))}</span><input data-j="${j}" placeholder="?" autocomplete="off"></label>`).join("")}</div>`
+        : `<textarea class="essai" placeholder="✏️ J'écris ma réponse ici (ou sur mon cahier)…">${esc(mem.essai[k] || "")}</textarea>`}
+      <p class="muted">💡 Si l'activité demande un dessin ou un tableau, fais-la sur ton cahier. <a href="#/chap/${c.id}" target="_blank">Voir les pages du cours</a></p>
+      <div class="row mt"><button class="btn g" id="voir">👀 Voir la correction</button></div>
+      <div class="feedback" id="cfb"></div></div></div>`;
+    const ta = root.querySelector("textarea.essai"); if (ta) ta.oninput = () => { mem.essai[k] = ta.value; store.save(); };
+    root.querySelector("#voir").onclick = () => {
+      root.querySelector("#voir").remove();
+      const fb = root.querySelector("#cfb"); fb.className = "feedback show good";
+      const rep = e.reponses.length ? `<ul class="reps">${e.reponses.map(r => `<li>✔️ ${esc(r)}</li>`).join("")}</ul>` : e.tableau ? `<pre>${esc(e.tableau)}</pre>` : `<p>👀 La réponse est un dessin : <a href="#/chap/${c.id}">regarde les pages du corrigé</a>.</p>`;
+      fb.innerHTML = `<div class="fb-title">✅ La correction</div>${rep}${e.astuce ? `<div class="pourquoi"><b>📖 Comment faire ?</b><br>${esc(e.astuce)}</div>` : ""}
+        <p class="mt"><b>Compare avec tes réponses. Alors ?</b></p><div class="row"><button class="btn g" data-v="ok">✅ J'avais juste ! +⭐</button><button class="btn o" data-v="revoir">🔁 Je me suis trompé</button></div>`;
+      fb.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+        mem.ex[c.id] = mem.ex[c.id] || {}; mem.ex[c.id][e.n] = b.dataset.v; store.save();
+        if (b.dataset.v === "ok") { ok++; toast("Bravo ! +1 ⭐"); } else review.push(e);
+        i++; show();
+      });
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+  }
+  function end() {
+    const p = ok / c.corrige.length; if (p >= .7) confetti();
+    root.innerHTML = `<div class="quiz"><div class="qbox result"><div class="medal">${p === 1 ? "🏆" : p >= .7 ? "🥇" : "💪"}</div><h2>${ok} activité${ok > 1 ? "s" : ""} réussie${ok > 1 ? "s" : ""} sur ${c.corrige.length}</h2>
+      <p>${p === 1 ? "Chapitre parfait !" : "Relis « Je retiens » et refais les activités à revoir."}</p>
+      <div class="row" style="justify-content:center"><button class="btn g" id="again">🔁 Recommencer</button><a class="btn w" href="#/chap/${c.id}">📘 Revoir le cours</a></div></div>
+      ${review.length ? `<div class="qbox mt"><h3>🔁 Les activités à revoir</h3>${review.map(e => `<div class="revoir"><b>${e.n}. ${esc(e.titre)}</b><br>${e.reponses.map(r => "✔️ " + esc(r)).join("<br>")}${e.astuce ? `<p class="muted">📖 ${esc(e.astuce)}</p>` : ""}</div>`).join("")}</div>` : ""}</div>`;
+    root.querySelector("#again").onclick = () => runChapQuiz(root, id);
+  }
+  show();
+}
+
+/* ---------------- JE RÉPÈTE (reconnaissance vocale) ---------------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const SR_TAG = { en: "en-GB", es: "es-ES", it: "it-IT", pt: "pt-BR", zh: "zh-CN", fr: "fr-FR" };
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9一-鿿 ]/g, " ").replace(/\s+/g, " ").trim();
+function similar(a, b) {
+  a = norm(a); b = norm(b); if (!a || !b) return 0; if (a === b || a.includes(b) || b.includes(a)) return 1;
+  const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return 1 - d[m][n] / Math.max(m, n);
+}
+function runRepeat(root, opt) {
+  // opt: {key,title,back,lang,items:[{src,t,py,fr,emo}]}
+  const list = shuffle(opt.items).slice(0, 8); let i = 0, score = 0;
+  function show() {
+    if (i >= list.length) { saveQuiz(opt.key, score, list.length); if (score / list.length >= .7) confetti(); root.innerHTML = `<div class="quiz"><div class="qbox result"><div class="medal">🎤</div><h2>${score} sur ${list.length} bien répétés !</h2><p>Continue à répéter à voix haute : c'est comme ça qu'on apprend une langue.</p><div class="row" style="justify-content:center"><button class="btn g" id="again">🔁 Rejouer</button><a class="btn w" href="${opt.back}">⬅️ Retour</a></div></div></div>`; root.querySelector("#again").onclick = () => runRepeat(root, opt); return; }
+    const it = list[i];
+    root.innerHTML = `<div class="quiz"><div class="qbox center">
+      <div class="qtop"><span>${esc(opt.title)}</span><span>${i + 1} sur ${list.length} · ⭐ ${score}</span></div>
+      <div class="bar"><i style="width:${i / list.length * 100}%"></i></div>
+      <div style="font-size:3.4rem">${it.emo}</div>
+      <div class="rep-word">${esc(it.t)}</div>${it.py ? `<div class="py">${esc(it.py)}</div>` : ""}<p class="muted">= ${esc(it.fr)}</p>
+      <p><b>1.</b> Écoute bien. <b>2.</b> ${SR ? "Appuie sur le micro et répète à voix haute." : "Répète à voix haute, puis dis si tu as réussi."}</p>
+      <div class="row" style="justify-content:center"><button class="btn y" id="ecoute">🔊 Écouter</button>${SR ? `<button class="btn r" id="micro">🎤 Je répète</button>` : ""}</div>
+      <div class="feedback" id="rfb"></div>
+      <div class="row mt" style="justify-content:center" id="self">${SR ? "" : `<button class="btn g" data-v="1">✅ J'ai bien répété</button><button class="btn o" data-v="0">🔁 Encore difficile</button>`}</div>
+    </div></div>`;
+    const pl = () => playAudio(it.src, it.t, opt.lang); root.querySelector("#ecoute").onclick = pl; pl();
+    root.querySelectorAll("#self [data-v]").forEach(b => b.onclick = () => { if (b.dataset.v === "1") score++; i++; show(); });
+    const mic = root.querySelector("#micro");
+    if (mic) mic.onclick = () => {
+      stopAudio(); const fb = root.querySelector("#rfb");
+      let rec; try { rec = new SR(); } catch (e) { fb.className = "feedback show bad"; fb.textContent = "Le micro n'est pas disponible."; return; }
+      rec.lang = SR_TAG[opt.lang] || "fr-FR"; rec.interimResults = false; rec.maxAlternatives = 5;
+      mic.disabled = true; mic.textContent = "👂 Je t'écoute…"; fb.className = "feedback show"; fb.textContent = "Parle maintenant !";
+      rec.onresult = ev => {
+        const alts = [...ev.results[0]].map(r => r.transcript); const best = Math.max(...alts.map(a => similar(a, it.t)));
+        const heard = alts[0];
+        if (best >= .6) { score++; fb.className = "feedback show good"; fb.innerHTML = `<div class="fb-title">✅ Bravo, super prononciation !</div><p>J'ai entendu : « ${esc(heard)} »</p>`; }
+        else { fb.className = "feedback show bad"; fb.innerHTML = `<div class="fb-title">🙂 Presque ! Réécoute et réessaie.</div><p>J'ai entendu : « ${esc(heard)} »</p>`; }
+        root.querySelector("#self").innerHTML = `<button class="btn" id="nx">Suivant ➡️</button>`; root.querySelector("#nx").onclick = () => { i++; show(); };
+        mic.disabled = false; mic.textContent = "🎤 Réessayer";
+      };
+      rec.onerror = () => { mic.disabled = false; mic.textContent = "🎤 Je répète"; fb.className = "feedback show bad"; fb.innerHTML = "Je n'ai rien entendu. Autorise le micro et réessaie, ou passe à la suite."; root.querySelector("#self").innerHTML = `<button class="btn g" data-v="1">✅ J'ai bien répété</button><button class="btn w" data-v="0">Suivant ➡️</button>`; root.querySelectorAll("#self [data-v]").forEach(b => b.onclick = () => { if (b.dataset.v === "1") score++; i++; show(); }); };
+      rec.onend = () => { if (mic.disabled) { mic.disabled = false; mic.textContent = "🎤 Je répète"; } };
+      rec.start();
+    };
+  }
+  show();
+}
 
 /* ---------------- routeur ---------------- */
 function route() {
   if (window.__stopRace) { window.__stopRace(); window.__stopRace = null; }
-  try { speechSynthesis.cancel(); } catch (e) { }
+  stopAudio();
   document.body.classList.remove("menu-open");
   const parts = (location.hash.replace(/^#\/?/, "") || "").split("/").filter(Boolean).map(decodeURIComponent);
   const [a, b, c] = parts; let nav = a || "accueil";
@@ -670,12 +973,17 @@ function route() {
   else if (a === "cours") app.innerHTML = viewCours(b, c);
   else if (a === "chap") { app.innerHTML = viewChapter(b); bindChapter(b); const ch = byId[b]; nav = ch && ch.level === "astro" ? "astro" : ch && ch.level === "atlas" ? "geo" : "cours"; }
   else if (a === "jeux") app.innerHTML = viewJeux();
-  else if (a === "jeu") { app.innerHTML = viewJeu(b); startGame(b, document.getElementById("game")); nav = b && b.startsWith("astro") ? "astro" : b && b.startsWith("garage") ? "garage" : "jeux"; }
+  else if (a === "jeu") { app.innerHTML = viewJeu(b); startGame(b, document.getElementById("game")); nav = b && b.startsWith("astro") ? "astro" : b && b.startsWith("garage") ? "garage" : b === "devine-langue" ? "langues" : ["poesie", "auteurs", "morales", "poesie-fable"].includes(b) ? "poesie" : "jeux"; }
   else if (a === "astro" && b === "lune") { app.innerHTML = viewMoon(); bindMoon(); nav = "astro"; }
   else if (a === "astro") { app.innerHTML = viewAstro(); bindAstro(); }
   else if (a === "geo") { app.innerHTML = viewGeo(); bindGeo(); }
   else if (a === "garage") app.innerHTML = viewGarage();
-  else if (a === "poesie") { app.innerHTML = viewPoesie(); bindPoesie(); }
+  else if (a === "poesie") { app.innerHTML = viewPoesie(b); bindPoesie(); }
+  else if (a === "langues") app.innerHTML = viewLangues();
+  else if (a === "qchap") { const ch = byId[b]; app.innerHTML = `<div class="crumbs"><a href="#/chap/${b}">⬅️ ${ch ? esc(ch.title) : ""}</a></div><div id="game"></div>`; runChapQuiz(document.getElementById("game"), b); nav = ch && ch.level === "astro" ? "astro" : "cours"; }
+  else if (a === "langue" && c === "fiche") { app.innerHTML = viewFiche(b, parts[3]); bindFiche(b, parts[3]); nav = "langues"; }
+  else if (a === "langue") { app.innerHTML = viewLangue(b); const h = document.getElementById("hello"); if (h) h.onclick = () => playAudio(`audio/${b}/salut-0.mp3`, langOf(b).bonjour, b); nav = "langues"; }
+  else if (a === "ljeu") { const L = langOf(b); app.innerHTML = `<div class="crumbs"><a href="#/langues">🗣️ Langues</a> › <a href="#/langue/${b}">${L ? L.nom : "?"}</a></div><div id="game"></div>`; langGame(document.getElementById("game"), b, c, parts[3]); nav = "langues"; }
   else if (a === "etoiles") { app.innerHTML = viewEtoiles(); const r = document.getElementById("reset"); if (r) r.onclick = () => { if (confirm("Effacer toutes les étoiles et les essais de cet appareil ?")) { mem = { ex: {}, essai: {}, quiz: {} }; store.save(); route(); } }; }
   else if (a === "credits") app.innerHTML = viewCredits();
   else app.innerHTML = notFound();
