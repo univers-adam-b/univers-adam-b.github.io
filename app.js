@@ -1015,6 +1015,12 @@ function beltSVG(cols, w = 150) {
   return `<svg viewBox="0 0 160 70" width="${w}" role="img" aria-label="ceinture"><defs><linearGradient id="b${c1.slice(1)}${c2.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="50%" stop-color="${c1}"/><stop offset="50%" stop-color="${c2}"/></linearGradient></defs>
   <g fill="url(#b${c1.slice(1)}${c2.slice(1)})" stroke="${stroke}" stroke-width="2"><rect x="4" y="14" width="152" height="18" rx="4"/><path d="M70 30 L52 66 L66 68 L78 36Z"/><path d="M90 30 L108 66 L94 68 L82 36Z"/><rect x="66" y="8" width="28" height="30" rx="6"/></g></svg>`;
 }
+function beltRow(b, me) {
+  const bars = (b.bars || []).map((c, i) => `<rect x="${238 - i * 18}" y="0" width="8" height="26" fill="${c}"/>`).join("");
+  const fill = b.half ? `<rect width="260" height="13" fill="${b.base}"/><rect y="13" width="260" height="13" fill="${b.half}"/>` : `<rect width="260" height="26" fill="${b.base}"/>`;
+  return `<div class="brow ${me ? "me" : ""}"><span class="bnom">${esc(b.nom)}${me ? ` <span class="pill y">⭐ C'est moi !</span>` : ""}${b.txt && !me ? `<small>${esc(b.txt)}</small>` : ""}</span>
+    <svg viewBox="0 0 260 26" class="bbar" role="img" aria-label="${esc(b.nom)}">${fill}${bars}<rect width="260" height="26" fill="none" stroke="#cbd5e1" stroke-width="${b.base === "#ffffff" ? 2 : 0}"/></svg><b class="bk">${esc(b.keup)}</b></div>`;
+}
 function viewTaekwondo() {
   const V = TKD.vocab;
   return `<section class="hero tk-hero"><div style="position:relative"><span class="pill">🥋 Je suis débutant · ceinture blanche</span>
@@ -1044,11 +1050,16 @@ function viewTaekwondo() {
 
   <section class="section" id="tk-belts"><h2>🎗️ Les ceintures, de la blanche à la noire</h2>
     <p>Chaque ceinture montre le chemin parcouru. On passe un examen (un « passage de grade ») pour changer de couleur. Avant la ceinture noire, les grades s'appellent des <b>keup</b> ; à partir de la ceinture noire, ce sont des <b>dan</b>.</p>
-    <h3>🧒 Chez les enfants (moins de 12 ans) : 15 keups et 8 couleurs avant la noire</h3>
-    <div class="belts">${TKD.ceinturesEnfants.map((b, i) => `<div class="belt ${i === 0 ? "me" : ""}">${i === 0 ? `<span class="pill y">⭐ C'est moi !</span>` : `<span class="step">${i + 1}</span>`}${beltSVG(b.col)}<b>${esc(b.nom)}</b>${b.txt ? `<p>${esc(b.txt)}</p>` : ""}</div>`).join("")}</div>
-    <h3 class="mt">🧑 Chez les adultes (plus de 12 ans) : 10 keups et 4 couleurs avant la noire</h3>
-    <div class="belts">${TKD.ceinturesAdultes.map((b, i) => `<div class="belt"><span class="step">${i + 1}</span>${beltSVG(b.col)}<b>${esc(b.nom)}</b>${b.txt ? `<p>${esc(b.txt)}</p>` : ""}</div>`).join("")}</div>
-    <p class="muted mt">Source : <a href="https://www.taekwondo-neuville.fr/taekwondo/grades-et-ceintures/" target="_blank" rel="noopener">Taekwondo Neuville — Grades et ceintures</a>. Chaque club peut avoir ses petites différences : demande à ton professeur !</p>
+    <p>Entre deux couleurs, on gagne des <b>barrettes</b> : de petites bandes de couleur cousues au bout de la ceinture. Chaque barrette = un keup de plus !</p>
+    <div class="belt-tables">
+      <div class="belt-table"><h3>🧒 Les enfants</h3>${TKD.ceinturesEnfants.map((b, i) => beltRow(b, i === 0)).join("")}</div>
+      <div class="belt-table"><h3>🧑 Les adultes</h3>${TKD.ceinturesAdultes.map(b => beltRow(b, false)).join("")}</div>
+    </div>
+    <div class="card c-yellow mt"><h3>🎨 Que veulent dire les couleurs ?</h3><div class="grid">
+      <div>⬜ <b>Blanche</b> : la pureté du débutant, qui découvre tout.</div><div>🟨 <b>Jaune</b> : la terre où la plante prend racine.</div>
+      <div>🟩 <b>Verte</b> : la plante qui pousse, le progrès.</div><div>🟦 <b>Bleue</b> : le ciel vers lequel la plante grandit.</div>
+      <div>🟥 <b>Rouge</b> : le feu, une force qu'il faut apprendre à maîtriser.</div><div>⬛ <b>Noire</b> : le cosmos et l'infini, le sommet de l'art.</div></div></div>
+    <p class="muted mt">Tableaux des grades fournis par le club. Pour la signification des couleurs : <a href="https://www.taekwondo-neuville.fr/taekwondo/grades-et-ceintures/" target="_blank" rel="noopener">Taekwondo Neuville — Grades et ceintures</a>.</p>
   </section>
 
   <section class="section"><h2>🏆 Le taekwondo en compétition</h2><div class="grid big">
