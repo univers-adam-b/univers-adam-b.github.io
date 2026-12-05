@@ -58,19 +58,20 @@ window.TKD = {
     { photo: "kyorugi", nom: "Kyorugi", fr: "Le combat", txt: "Deux taekwondoïstes s'affrontent avec des protections : casque, plastron, protège-tibias. Les coups de pied à la tête rapportent le plus de points." },
     { photo: "kyeokpa", nom: "Kyeokpa", fr: "La casse", txt: "Les experts cassent des planches avec la main ou le pied pour montrer leur précision et leur puissance. Ce n'est pas pour les débutants !" }
   ],
-  /* ceintures (système le plus courant en France : les couleurs peuvent varier selon les clubs) */
-  ceintures: [
-    { nom: "Blanche", grade: "10e keup", col: ["#ffffff"], txt: "La ceinture du débutant : c'est la mienne ! Tout commence ici." },
-    { nom: "Blanche-jaune", grade: "9e keup", col: ["#ffffff", "#facc15"] },
-    { nom: "Jaune", grade: "8e keup", col: ["#facc15"], txt: "La graine commence à pousser." },
-    { nom: "Jaune-verte", grade: "7e keup", col: ["#facc15", "#22c55e"] },
-    { nom: "Verte", grade: "6e keup", col: ["#22c55e"], txt: "La plante grandit." },
-    { nom: "Verte-bleue", grade: "5e keup", col: ["#22c55e", "#2563eb"] },
-    { nom: "Bleue", grade: "4e keup", col: ["#2563eb"], txt: "La plante pousse vers le ciel." },
-    { nom: "Bleue-rouge", grade: "3e keup", col: ["#2563eb", "#dc2626"] },
-    { nom: "Rouge", grade: "2e keup", col: ["#dc2626"], txt: "Attention, danger : on devient fort, il faut savoir se maîtriser." },
-    { nom: "Rouge-noire", grade: "1er keup", col: ["#dc2626", "#111827"] },
-    { nom: "Noire", grade: "1er dan", col: ["#111827"], txt: "La ceinture du maître… et le début d'un nouveau chemin !" }
+  /* ceintures (source : Taekwondo Neuville, « Grades et ceintures ») */
+  ceinturesEnfants: [
+    { nom: "Blanche", col: ["#ffffff"], txt: "La pureté du débutant, qui découvre tout. C'est la mienne !" },
+    { nom: "Jaune", col: ["#facc15"], txt: "La terre où la plante prend racine : les bases." },
+    { nom: "Orange", col: ["#f97316"] },
+    { nom: "Verte", col: ["#22c55e"], txt: "La plante qui pousse : je progresse." },
+    { nom: "Violette", col: ["#8b5cf6"] },
+    { nom: "Bleue", col: ["#2563eb"], txt: "Le ciel vers lequel la plante grandit." },
+    { nom: "Rouge", col: ["#dc2626"], txt: "Le feu : une grande force qu'il faut apprendre à maîtriser." },
+    { nom: "Rouge et noire", col: ["#dc2626", "#111827"] },
+    { nom: "Noire", col: ["#111827"], txt: "1er dan, à partir de 16 ans : le sommet de l'art, sans peur." }
+  ],
+  ceinturesAdultes: [
+    { nom: "Blanche", col: ["#ffffff"] }, { nom: "Jaune", col: ["#facc15"] }, { nom: "Bleue", col: ["#2563eb"] }, { nom: "Rouge", col: ["#dc2626"] }, { nom: "Noire", col: ["#111827"], txt: "1er dan, à partir de 16 ans" }
   ],
   quiz: [
     { q: "De quel pays vient le taekwondo ?", c: ["la Corée", "le Japon", "la Chine"], a: 0, e: "Le taekwondo est un art martial CORÉEN. Le karaté, lui, vient du Japon, et le kung-fu de la Chine." },
@@ -84,6 +85,8 @@ window.TKD = {
     { q: "Dollyeo chagi, c'est…", c: ["le coup de pied circulaire", "le coup de pied de côté", "un blocage"], a: 0, e: "Dollyeo veut dire « tourner » : la jambe fait un arc de cercle." },
     { q: "Comment s'appelle le cri qu'on pousse en frappant ?", c: ["le kihap", "le kyorugi", "le baro"], a: 0, e: "Le KIHAP donne de l'énergie et de la confiance… et impressionne l'adversaire !" },
     { q: "Quelle est la ceinture du débutant ?", c: ["la blanche", "la jaune", "la noire"], a: 0, e: "Tout le monde commence ceinture BLANCHE, comme Adam !" },
+    { q: "Chez les enfants (moins de 12 ans), quelle ceinture vient juste après la blanche ?", c: ["la jaune", "la verte", "la rouge"], a: 0, e: "Blanche, puis JAUNE, puis orange, verte, violette, bleue, rouge, rouge et noire… et enfin noire !" },
+    { q: "À partir de quel âge peut-on avoir la ceinture noire (1er dan) ?", c: ["16 ans", "8 ans", "12 ans"], a: 0, e: "La ceinture noire 1er dan s'obtient à partir de 16 ans." },
     { q: "Un poomsae, c'est…", c: ["un enchaînement de mouvements contre un adversaire imaginaire", "un combat avec un adversaire", "une ceinture"], a: 0, e: "Le POOMSAE est une suite de mouvements à apprendre par cœur, un peu comme une chorégraphie." },
     { q: "Depuis quand le taekwondo est-il un sport olympique officiel ?", c: ["depuis les Jeux de Sydney en 2000", "depuis 1900", "il n'est pas aux Jeux olympiques"], a: 0, e: "Le taekwondo est olympique depuis Sydney 2000. On l'a aussi vu aux Jeux de Paris en 2024 !" }
   ]

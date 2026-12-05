@@ -68,7 +68,58 @@ window.THEMES = [
     ["3️⃣", "mercredi", "Wednesday", "miércoles", "mercoledì", ["الْأَرْبِعَاء", "al-arbiʿāʾ"], ["الربعاء", "larb3a"], ["星期三", "xīngqīsān"]], ["4️⃣", "jeudi", "Thursday", "jueves", "giovedì", ["الْخَمِيس", "al-khamīs"], ["الخميس", "lekhmis"], ["星期四", "xīngqīsì"]],
     ["5️⃣", "vendredi", "Friday", "viernes", "venerdì", ["الْجُمُعَة", "al-jumuʿa"], ["الجمعة", "ldjem3a"], ["星期五", "xīngqīwǔ"]], ["6️⃣", "samedi", "Saturday", "sábado", "sabato", ["السَّبْت", "as-sabt"], ["السبت", "essebt"], ["星期六", "xīngqīliù"]],
     ["7️⃣", "dimanche", "Sunday", "domingo", "domenica", ["الْأَحَد", "al-aḥad"], ["الحد", "lhed"], ["星期天", "xīngqītiān"]]
+  ]},
+  { id: "corps", titre: "Le corps", emo: "🧍", niveau: 4, mots: [
+    ["🙂", "la tête", "head", "cabeza", "testa", ["رَأْس", "raʾs"], ["راس", "ras"], ["头", "tóu"]],
+    ["👀", "les yeux", "eyes", "ojos", "occhi", ["عُيُون", "ʿuyūn"], ["عينين", "3inin"], ["眼睛", "yǎnjing"]],
+    ["👃", "le nez", "nose", "nariz", "naso", ["أَنْف", "anf"], ["نيف", "nif"], ["鼻子", "bízi"]],
+    ["👄", "la bouche", "mouth", "boca", "bocca", ["فَم", "fam"], ["فم", "foum"], ["嘴巴", "zuǐba"]],
+    ["👂", "l'oreille", "ear", "oreja", "orecchio", ["أُذُن", "udhun"], ["ودن", "wden"], ["耳朵", "ěrduo"]],
+    ["✋", "la main", "hand", "mano", "mano", ["يَد", "yad"], ["يد", "yed"], ["手", "shǒu"]],
+    ["🦶", "le pied", "foot", "pie", "piede", ["قَدَم", "qadam"], ["رجل", "rjel"], ["脚", "jiǎo"]],
+    ["💪", "le bras", "arm", "brazo", "braccio", ["ذِرَاع", "dhirāʿ"], ["ذراع", "dra3"], ["胳膊", "gēbo"]]
+  ]},
+  { id: "vetements", titre: "Les vêtements", emo: "👕", niveau: 4, mots: [
+    ["👕", "le tee-shirt", "T-shirt", "camiseta", "maglietta", ["قَمِيص", "qamīṣ"], ["تريكو", "tricot"], ["T恤", "T xù"]],
+    ["👖", "le pantalon", "trousers", "pantalón", "pantaloni", ["سِرْوَال", "sirwāl"], ["سروال", "serwal"], ["裤子", "kùzi"]],
+    ["👗", "la robe", "dress", "vestido", "vestito", ["فُسْتَان", "fustān"], ["روبة", "roba"], ["裙子", "qúnzi"]],
+    ["👟", "les chaussures", "shoes", "zapatos", "scarpe", ["حِذَاء", "ḥidhāʾ"], ["صبّاط", "sebbat"], ["鞋子", "xiézi"]],
+    ["🧢", "la casquette", "cap", "gorra", "cappellino", ["قُبَّعَة", "qubbaʿa"], ["كاسكيط", "casquette"], ["帽子", "màozi"]],
+    ["🧥", "le manteau", "coat", "abrigo", "cappotto", ["مِعْطَف", "miʿṭaf"], ["مونطو", "manteau"], ["外套", "wàitào"]],
+    ["🧣", "l'écharpe", "scarf", "bufanda", "sciarpa", ["وِشَاح", "wishāḥ"], ["شارب", "charpe"], ["围巾", "wéijīn"]],
+    ["🧦", "les chaussettes", "socks", "calcetines", "calzini", ["جَوَارِب", "jawārib"], ["تقاشر", "tqacher"], ["袜子", "wàzi"]]
+  ]},
+  { id: "maison", titre: "La maison", emo: "🏠", niveau: 4, mots: [
+    ["🏠", "la maison", "house", "casa", "casa", ["بَيْت", "bayt"], ["دار", "dar"], ["房子", "fángzi"]],
+    ["🛏️", "le lit", "bed", "cama", "letto", ["سَرِير", "sarīr"], ["فراش", "frach"], ["床", "chuáng"]],
+    ["🍳", "la cuisine", "kitchen", "cocina", "cucina", ["مَطْبَخ", "maṭbakh"], ["كوجينة", "kouzina"], ["厨房", "chúfáng"]],
+    ["🛁", "la salle de bain", "bathroom", "baño", "bagno", ["حَمَّام", "ḥammām"], ["الحمّام", "el hammam"], ["浴室", "yùshì"]],
+    ["🚪", "la porte", "door", "puerta", "porta", ["بَاب", "bāb"], ["باب", "bab"], ["门", "mén"]],
+    ["🪟", "la fenêtre", "window", "ventana", "finestra", ["نَافِذَة", "nāfidha"], ["طاقة", "taqa"], ["窗户", "chuānghu"]],
+    ["🍽️", "la table", "table", "mesa", "tavolo", ["طَاوِلَة", "ṭāwila"], ["طابلة", "tabla"], ["桌子", "zhuōzi"]],
+    ["🪑", "la chaise", "chair", "silla", "sedia", ["كُرْسِيّ", "kursī"], ["كرسي", "korsi"], ["椅子", "yǐzi"]]
+  ]},
+  { id: "meteo", titre: "La météo et les saisons", emo: "⛅", niveau: 4, mots: [
+    ["🌧️", "la pluie", "rain", "lluvia", "pioggia", ["مَطَر", "maṭar"], ["المطر", "lmtar"], ["雨", "yǔ"]],
+    ["❄️", "la neige", "snow", "nieve", "neve", ["ثَلْج", "thalj"], ["ثلج", "telj"], ["雪", "xuě"]],
+    ["🌬️", "le vent", "wind", "viento", "vento", ["رِيح", "rīḥ"], ["ريح", "rih"], ["风", "fēng"]],
+    ["☁️", "le nuage", "cloud", "nube", "nuvola", ["سَحَابَة", "saḥāba"], ["سحاب", "shab"], ["云", "yún"]],
+    ["🌸", "le printemps", "spring", "primavera", "primavera", ["الرَّبِيع", "ar-rabīʿ"], ["الربيع", "rbi3"], ["春天", "chūntiān"]],
+    ["🏖️", "l'été", "summer", "verano", "estate", ["الصَّيْف", "aṣ-ṣayf"], ["الصيف", "sif"], ["夏天", "xiàtiān"]],
+    ["🍂", "l'automne", "autumn", "otoño", "autunno", ["الْخَرِيف", "al-kharīf"], ["الخريف", "lekhrif"], ["秋天", "qiūtiān"]],
+    ["⛄", "l'hiver", "winter", "invierno", "inverno", ["الشِّتَاء", "ash-shitāʾ"], ["الشتا", "chta"], ["冬天", "dōngtiān"]]
+  ]},
+  { id: "verbes", titre: "Les verbes d'action", emo: "🏃", niveau: 5, mots: [
+    ["🍽️", "je mange", "I eat", "como", "mangio", ["آكُلُ", "ākulu"], ["ناكل", "nakel"], ["我吃", "wǒ chī"]],
+    ["🥤", "je bois", "I drink", "bebo", "bevo", ["أَشْرَبُ", "ashrabu"], ["نشرب", "nechrob"], ["我喝", "wǒ hē"]],
+    ["😴", "je dors", "I sleep", "duermo", "dormo", ["أَنَامُ", "anāmu"], ["نرقد", "nerqod"], ["我睡觉", "wǒ shuìjiào"]],
+    ["⚽", "je joue", "I play", "juego", "gioco", ["أَلْعَبُ", "alʿabu"], ["نلعب", "nel3eb"], ["我玩", "wǒ wán"]],
+    ["📖", "je lis", "I read", "leo", "leggo", ["أَقْرَأُ", "aqraʾu"], ["نقرا", "neqra"], ["我看书", "wǒ kànshū"]],
+    ["✏️", "j'écris", "I write", "escribo", "scrivo", ["أَكْتُبُ", "aktubu"], ["نكتب", "nekteb"], ["我写字", "wǒ xiězì"]],
+    ["🏃", "je cours", "I run", "corro", "corro", ["أَجْرِي", "ajrī"], ["نجري", "nejri"], ["我跑步", "wǒ pǎobù"]],
+    ["🏊", "je nage", "I swim", "nado", "nuoto", ["أَسْبَحُ", "asbaḥu"], ["نعوم", "n3oum"], ["我游泳", "wǒ yóuyǒng"]]
   ]}
+
 ];
 
 /* Phrases : même ordre ; chinois avec les mots séparés par | */
@@ -92,5 +143,26 @@ window.PHRASES = [
     ["🎉", "Bravo !", "Well done!", "¡Muy bien!", "Bravo!", ["أَحْسَنْتَ!", "Aḥsanta !"], ["برافو!", "Bravo !"], ["太棒了|！", "Tài bàng le!"]],
     ["🎂", "Joyeux anniversaire !", "Happy birthday!", "¡Feliz cumpleaños!", "Buon compleanno!", ["عِيدُ مِيلَادٍ سَعِيد!", "ʿĪdu mīlādin saʿīd !"], ["عيد ميلاد سعيد!", "3id milad sa3id !"], ["生日|快乐|！", "Shēngrì kuàilè!"]],
     ["👋", "À demain !", "See you tomorrow!", "¡Hasta mañana!", "A domani!", ["إِلَى اللِّقَاءِ غَدًا!", "Ilā l-liqāʾi ghadan !"], ["نتلاقاو غدوة!", "Ntlaqaw ghodwa !"], ["明天|见|！", "Míngtiān jiàn!"]]
+  ]},
+  { id: "journee", titre: "Ma journée", emo: "☀️", niveau: 5, ph: [
+    ["⏰", "Je me lève à sept heures.", "I get up at seven o'clock.", "Me levanto a las siete.", "Mi alzo alle sette.", ["أَسْتَيْقِظُ فِي السَّاعَةِ السَّابِعَةِ.", "Astayqiẓu fī s-sāʿati s-sābiʿa."], ["نوض على السبعة.", "Nnoudh 3la sseb3a."], ["我|七点|起床|。", "Wǒ qī diǎn qǐchuáng."]],
+    ["🥐", "Je prends mon petit-déjeuner.", "I have breakfast.", "Desayuno.", "Faccio colazione.", ["أَتَنَاوَلُ الْفُطُورَ.", "Atanāwalu l-fuṭūr."], ["نفطر.", "Nfetter."], ["我|吃|早饭|。", "Wǒ chī zǎofàn."]],
+    ["🚶", "Je vais à l'école à pied.", "I walk to school.", "Voy al colegio andando.", "Vado a scuola a piedi.", ["أَذْهَبُ إِلَى الْمَدْرَسَةِ مَشْيًا.", "Adhhabu ilā l-madrasati mashyan."], ["نروح للمدرسة على رجليا.", "Nrouh lel madrassa 3la rjliya."], ["我|走路|去|学校|。", "Wǒ zǒulù qù xuéxiào."]],
+    ["🍝", "À midi, je mange à la cantine.", "At lunchtime, I eat at the canteen.", "A mediodía, como en el comedor.", "A mezzogiorno mangio in mensa.", ["فِي الظُّهْرِ، آكُلُ فِي مَطْعَمِ الْمَدْرَسَةِ.", "Fī ẓ-ẓuhr, ākulu fī maṭʿami l-madrasa."], ["في نص النهار، ناكل في الكانتين.", "F nouss nhar, nakel f la cantine."], ["中午|我|在|食堂|吃饭|。", "Zhōngwǔ wǒ zài shítáng chīfàn."]],
+    ["⚽", "Après l'école, je joue avec mes amis.", "After school, I play with my friends.", "Después del colegio, juego con mis amigos.", "Dopo la scuola gioco con i miei amici.", ["بَعْدَ الْمَدْرَسَةِ، أَلْعَبُ مَعَ أَصْدِقَائِي.", "Baʿda l-madrasa, alʿabu maʿa aṣdiqāʾī."], ["من بعد المدرسة، نلعب مع صحابي.", "Men ba3d el madrassa, nel3eb m3a s7abi."], ["放学|后|，|我|和|朋友|玩|。", "Fàngxué hòu, wǒ hé péngyou wán."]],
+    ["🔭", "Le soir, je regarde les étoiles.", "In the evening, I look at the stars.", "Por la noche, miro las estrellas.", "La sera guardo le stelle.", ["فِي الْمَسَاءِ، أَنْظُرُ إِلَى النُّجُومِ.", "Fī l-masāʾ, anẓuru ilā n-nujūm."], ["في العشية، نشوف النجوم.", "F l3chiya, nchouf ennjoum."], ["晚上|，|我|看|星星|。", "Wǎnshang, wǒ kàn xīngxing."]],
+    ["🛏️", "Je me couche à neuf heures.", "I go to bed at nine o'clock.", "Me acuesto a las nueve.", "Vado a letto alle nove.", ["أَنَامُ فِي السَّاعَةِ التَّاسِعَةِ.", "Anāmu fī s-sāʿati t-tāsiʿa."], ["نرقد على التسعة.", "Nerqod 3la ttes3a."], ["我|九点|睡觉|。", "Wǒ jiǔ diǎn shuìjiào."]],
+    ["🎉", "Demain, c'est samedi !", "Tomorrow is Saturday!", "¡Mañana es sábado!", "Domani è sabato!", ["غَدًا يَوْمُ السَّبْتِ!", "Ghadan yawmu s-sabt !"], ["غدوة السبت!", "Ghodwa essebt !"], ["明天|是|星期六|！", "Míngtiān shì xīngqīliù!"]]
+  ]},
+  { id: "marche", titre: "Au marché et au restaurant", emo: "🛒", niveau: 5, ph: [
+    ["🍎", "Je voudrais une pomme, s'il vous plaît.", "I would like an apple, please.", "Quisiera una manzana, por favor.", "Vorrei una mela, per favore.", ["أُرِيدُ تُفَّاحَةً مِنْ فَضْلِكَ.", "Urīdu tuffāḥatan min faḍlik."], ["نحب تفاحة، الله يخليك.", "Nhebb teffaha, Allah ykhallik."], ["请|给|我|一个|苹果|。", "Qǐng gěi wǒ yí ge píngguǒ."]],
+    ["💶", "Combien ça coûte ?", "How much is it?", "¿Cuánto cuesta?", "Quanto costa?", ["بِكَمْ هَذَا؟", "Bikam hādhā ?"], ["بشحال هذي؟", "Bechhal hadi ?"], ["这个|多少|钱|？", "Zhège duōshao qián?"]],
+    ["😋", "J'ai faim.", "I'm hungry.", "Tengo hambre.", "Ho fame.", ["أَنَا جَائِعٌ.", "Anā jāʾiʿ."], ["راني جيعان.", "Rani ji3an."], ["我|饿|了|。", "Wǒ è le."]],
+    ["🥤", "J'ai soif.", "I'm thirsty.", "Tengo sed.", "Ho sete.", ["أَنَا عَطْشَانُ.", "Anā ʿaṭshān."], ["راني عطشان.", "Rani 3atchan."], ["我|渴|了|。", "Wǒ kě le."]],
+    ["😍", "C'est délicieux !", "It's delicious!", "¡Está delicioso!", "È delizioso!", ["إِنَّهُ لَذِيذٌ!", "Innahu ladhīdh !"], ["بنين بزاف!", "Bnin bezzaf !"], ["很|好吃|！", "Hěn hǎochī!"]],
+    ["🧾", "L'addition, s'il vous plaît.", "The bill, please.", "La cuenta, por favor.", "Il conto, per favore.", ["الْحِسَابُ مِنْ فَضْلِكَ.", "Al-ḥisābu min faḍlik."], ["الحساب، الله يخليك.", "El hsab, Allah ykhallik."], ["请|结账|。", "Qǐng jiézhàng."]],
+    ["🚻", "Où sont les toilettes ?", "Where are the toilets?", "¿Dónde está el baño?", "Dov'è il bagno?", ["أَيْنَ الْحَمَّامُ؟", "Ayna l-ḥammām ?"], ["وين راهم الطواليت؟", "Win rahom ettwalit ?"], ["洗手间|在|哪里|？", "Xǐshǒujiān zài nǎlǐ?"]],
+    ["👋", "Merci beaucoup, au revoir !", "Thank you very much, goodbye!", "¡Muchas gracias, adiós!", "Grazie mille, arrivederci!", ["شُكْرًا جَزِيلًا، مَعَ السَّلَامَةِ!", "Shukran jazīlan, maʿa s-salāma !"], ["صحيت بزاف، بسلامة!", "Sahhit bezzaf, bslama !"], ["非常|感谢|，|再见|！", "Fēicháng gǎnxiè, zàijiàn!"]]
   ]}
+
 ];

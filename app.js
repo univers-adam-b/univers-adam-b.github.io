@@ -78,7 +78,7 @@ const HERO_SVG = `<svg viewBox="0 0 400 300" role="img" aria-label="Ciel étoil�
 
 /* ---------------- RACCOURCIS ---------------- */
 const QUICK = [
-  ["🏁", "Grand Prix des tables", "#/jeu/course", "#f97316"], ["⚡", "Calcul mental CE2", "#/jeu/calcul-CE2", "#22c55e"], ["📐", "Maths CE2", "#/cours/CE2/maths", "#3b82f6"],
+  ["🏁", "Grand Prix des tables", "#/jeu/course", "#f97316"], ["⚡", "Calcul mental CE2", "#/jeu/calcul-CE2", "#22c55e"], ["🎒", "Cours CE2", "#/cours/CE2", "#16a34a"], ["🚀", "Cours CM1", "#/cours/CM1", "#ea580c"], ["🏆", "Cours CM2", "#/cours/CM2", "#7c3aed"], ["📐", "Maths CE2", "#/cours/CE2/maths", "#3b82f6"],
   ["📖", "Français CE2", "#/cours/CE2/francais", "#ec4899"], ["🔤", "a / à, et / est…", "#/jeu/homophones", "#db2777"], ["⏰", "Conjugaison", "#/jeu/conjugaison", "#8b5cf6"],
   ["🌙", "La Lune ce soir", "#/astro/lune", "#1e3a8a"], ["🪐", "Les planètes", "#/astro", "#7c3aed"], ["🌌", "Quiz astronomie", "#/jeu/astro-1", "#312e81"],
   ["🚩", "Quiz drapeaux", "#/jeu/drapeaux", "#ef4444"], ["🏙️", "Capitales", "#/jeu/capitales", "#eab308"], ["🗺️", "Mon atlas", "#/geo", "#16a34a"],
@@ -764,7 +764,7 @@ function itemsOf(code, scope) {
   return out;
 }
 function scopeStars(code, scope) { return Math.max(0, ...["repete", "ecoute", "mot", "memory", "phrase"].map(k => quizStars(`lang-${code}-${k}-${scope}`))); }
-const NIV = { 1: ["🌱", "Niveau 1 · Découverte", "Mes premiers mots"], 2: ["🚀", "Niveau 2 · Explorateur", "Plein de nouveaux mots"], 3: ["🏆", "Niveau 3 · Champion", "Je fais des phrases"] };
+const NIV = { 1: ["🌱", "Niveau 1 · Découverte", "Mes premiers mots"], 2: ["🚀", "Niveau 2 · Explorateur", "Plein de nouveaux mots"], 3: ["💬", "Niveau 3 · Bavard", "Je fais mes premières phrases"], 4: ["🧳", "Niveau 4 · Voyageur", "Le corps, les vêtements, la maison, la météo"], 5: ["🏆", "Niveau 5 · Champion", "Les verbes, ma journée, au marché et au restaurant"] };
 
 function viewLangues() {
   return `<section class="hero" style="grid-template-columns:1fr;background:linear-gradient(140deg,#0f766e,#1e3a8a)"><div style="position:relative">
@@ -777,7 +777,7 @@ function viewLangues() {
     <div class="card c-green"><h3>🎧 1. J'écoute</h3><p>Chaque mot et chaque phrase a été enregistré avec une voix naturelle. Clique sur une carte pour l'entendre.</p></div>
     <div class="card c-yellow"><h3>🗣️ 2. Je répète</h3><p>Répète à voix haute, comme un perroquet. Plus tu répètes, plus ton accent sera beau !</p></div>
     <div class="card c-purple"><h3>🎮 3. Je joue</h3><p>Je répète au micro, écoute et trouve, quel est le mot, memory, construis la phrase… et gagne des étoiles.</p></div>
-    <div class="card c-blue"><h3>🏆 4. Je progresse</h3><p>Niveau 1 : les premiers mots. Niveau 2 : la famille, les animaux, l'espace… Niveau 3 : les phrases.</p></div>
+    <div class="card c-blue"><h3>🏆 4. Je progresse</h3><p>5 niveaux : Découverte, Explorateur, Bavard, Voyageur et Champion. Du premier « bonjour » jusqu'à commander au restaurant !</p></div>
   </div></section>`;
 }
 function viewLangue(code) {
@@ -788,10 +788,12 @@ function viewLangue(code) {
   <div class="card highlight"><img src="${flagSrc(L.flag)}" alt="" style="width:110px">
     <div><h1 style="margin:0">${L.nom} <span class="muted" style="font-size:.6em">${esc(L.natif)}</span></h1><p>${esc(L.info)}</p><div class="bubble plume"><b>L'astuce de Plume :</b> ${esc(L.astuce)}</div>
     <button class="btn y sm" id="hello">🔊 Écouter « ${esc(L.bonjour)} »</button></div></div>
-  ${[1, 2, 3].map(n => `<section class="section"><h2>${NIV[n][0]} ${NIV[n][1]} <span class="muted" style="font-size:.6em">· ${NIV[n][2]}</span></h2>
-    <div class="grid">${n < 3 ? THEMES.filter(T => T.niveau === n).map(T => themeCard(T)).join("") : PHRASES.map(P => themeCard(P, true)).join("")}</div>
-    <div class="row mt"><a class="btn r" href="#/ljeu/${code}/repete/niv${n}">🎤 Je répète</a>${n < 3 ? `<a class="btn g" href="#/ljeu/${code}/ecoute/niv${n}">🎧 Écoute et trouve</a><a class="btn p" href="#/ljeu/${code}/mot/niv${n}">🖼️ Quel est le mot ?</a><a class="btn o" href="#/ljeu/${code}/memory/niv${n}">🧠 Memory</a>`
-      : `<a class="btn g" href="#/ljeu/${code}/ecoute/niv3">🎧 Écoute et trouve la phrase</a><a class="btn p" href="#/ljeu/${code}/phrase/niv3">🧩 Construis la phrase</a>`}</div></section>`).join("")}`;
+  ${[1, 2, 3, 4, 5].map(n => { const th = THEMES.filter(T => T.niveau === n), ph = PHRASES.filter(P => P.niveau === n);
+    return `<section class="section"><h2>${NIV[n][0]} ${NIV[n][1]} <span class="muted" style="font-size:.6em">· ${NIV[n][2]}</span></h2>
+    <div class="grid">${th.map(T => themeCard(T)).join("")}${ph.map(P => themeCard(P, true)).join("")}</div>
+    <div class="row mt"><a class="btn r" href="#/ljeu/${code}/repete/niv${n}">🎤 Je répète</a><a class="btn g" href="#/ljeu/${code}/ecoute/niv${n}">🎧 Écoute et trouve</a>
+      ${th.length ? `<a class="btn p" href="#/ljeu/${code}/mot/niv${n}">🖼️ Quel est le mot ?</a><a class="btn o" href="#/ljeu/${code}/memory/niv${n}">🧠 Memory</a>` : ""}
+      ${ph.length ? `<a class="btn p" href="#/ljeu/${code}/phrase/niv${n}">🧩 Construis la phrase</a>` : ""}</div></section>`; }).join("")}`;
 }
 function viewFiche(code, id) {
   const L = langOf(code), T = THEMES.find(t => t.id === id) || PHRASES.find(p => p.id === id); if (!L || !T) return notFound();
@@ -826,7 +828,7 @@ function langGame(root, code, kind, scope) {
       return { big: it.emo, q: `Comment dit-on « ${it.fr} » en ${L.nom.toLowerCase()} ?`, c: [it.t + (it.py ? ` (${it.py})` : ""), ...others.map(o => o.t + (o.py ? ` (${o.py})` : ""))], a: 0, e: `« ${it.fr} » se dit « ${it.t} »${it.py ? ` (${it.py})` : ""}. Écoute-le et répète !`, after: () => playAudio(it.src, it.t, code) };
     }) });
   } else if (kind === "memory") {
-    const ws = shuffle(items).slice(0, 6);
+    const ws = shuffle(items.filter(x => !x.phrase)).slice(0, 6);
     let cards = shuffle(ws.flatMap((w, i) => [{ i, face: `<span class="e">${w.emo}</span>` }, { i, face: `<span class="e" style="font-size:${code === "zh" ? "1.6rem" : "1.1rem"}">${esc(w.t)}</span>` }]));
     let open = [], found = 0, tries = 0;
     root.innerHTML = `<div class="quiz"><div class="qbox"><div class="qtop"><span>${L.nom} · 🧠 Memory</span><span id="mt">Essais : 0</span></div>
@@ -1041,8 +1043,12 @@ function viewTaekwondo() {
   </section>
 
   <section class="section" id="tk-belts"><h2>🎗️ Les ceintures, de la blanche à la noire</h2>
-    <p>Chaque ceinture montre le chemin parcouru. On passe un examen (on dit un « passage de grade ») pour changer de couleur. Avant la ceinture noire, les grades s'appellent des <b>keup</b> ; à partir de la noire, ce sont des <b>dan</b>. <span class="muted">Les couleurs intermédiaires peuvent varier selon les clubs.</span></p>
-    <div class="belts">${TKD.ceintures.map((b, i) => `<div class="belt ${i === 0 ? "me" : ""}">${i === 0 ? `<span class="pill y">⭐ C'est moi !</span>` : ""}${beltSVG(b.col)}<b>${esc(b.nom)}</b><small>${esc(b.grade)}</small>${b.txt ? `<p>${esc(b.txt)}</p>` : ""}</div>`).join("")}</div>
+    <p>Chaque ceinture montre le chemin parcouru. On passe un examen (un « passage de grade ») pour changer de couleur. Avant la ceinture noire, les grades s'appellent des <b>keup</b> ; à partir de la ceinture noire, ce sont des <b>dan</b>.</p>
+    <h3>🧒 Chez les enfants (moins de 12 ans) : 15 keups et 8 couleurs avant la noire</h3>
+    <div class="belts">${TKD.ceinturesEnfants.map((b, i) => `<div class="belt ${i === 0 ? "me" : ""}">${i === 0 ? `<span class="pill y">⭐ C'est moi !</span>` : `<span class="step">${i + 1}</span>`}${beltSVG(b.col)}<b>${esc(b.nom)}</b>${b.txt ? `<p>${esc(b.txt)}</p>` : ""}</div>`).join("")}</div>
+    <h3 class="mt">🧑 Chez les adultes (plus de 12 ans) : 10 keups et 4 couleurs avant la noire</h3>
+    <div class="belts">${TKD.ceinturesAdultes.map((b, i) => `<div class="belt"><span class="step">${i + 1}</span>${beltSVG(b.col)}<b>${esc(b.nom)}</b>${b.txt ? `<p>${esc(b.txt)}</p>` : ""}</div>`).join("")}</div>
+    <p class="muted mt">Source : <a href="https://www.taekwondo-neuville.fr/taekwondo/grades-et-ceintures/" target="_blank" rel="noopener">Taekwondo Neuville — Grades et ceintures</a>. Chaque club peut avoir ses petites différences : demande à ton professeur !</p>
   </section>
 
   <section class="section"><h2>🏆 Le taekwondo en compétition</h2><div class="grid big">
