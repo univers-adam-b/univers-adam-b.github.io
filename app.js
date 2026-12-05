@@ -76,6 +76,18 @@ const HERO_SVG = `<svg viewBox="0 0 400 300" role="img" aria-label="Ciel étoil�
 <path d="M-26 20 h18 M-34 28 h22" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
 <text x="330" y="215" font-size="26">🏁</text></svg>`;
 
+/* ---------------- RACCOURCIS ---------------- */
+const QUICK = [
+  ["🏁", "Grand Prix des tables", "#/jeu/course", "#f97316"], ["⚡", "Calcul mental CE2", "#/jeu/calcul-CE2", "#22c55e"], ["📐", "Maths CE2", "#/cours/CE2/maths", "#3b82f6"],
+  ["📖", "Français CE2", "#/cours/CE2/francais", "#ec4899"], ["🔤", "a / à, et / est…", "#/jeu/homophones", "#db2777"], ["⏰", "Conjugaison", "#/jeu/conjugaison", "#8b5cf6"],
+  ["🌙", "La Lune ce soir", "#/astro/lune", "#1e3a8a"], ["🪐", "Les planètes", "#/astro", "#7c3aed"], ["🌌", "Quiz astronomie", "#/jeu/astro-1", "#312e81"],
+  ["🚩", "Quiz drapeaux", "#/jeu/drapeaux", "#ef4444"], ["🏙️", "Capitales", "#/jeu/capitales", "#eab308"], ["🗺️", "Mon atlas", "#/geo", "#16a34a"],
+  ["🇬🇧", "Anglais", "#/langue/en", "#2563eb"], ["🇪🇸", "Espagnol", "#/langue/es", "#dc2626"], ["🇮🇹", "Italien", "#/langue/it", "#15803d"],
+  ["ع", "Arabe littéraire", "#/langue/ar", "#0f766e"], ["🇩🇿", "Arabe algérien", "#/langue/dz", "#047857"], ["🇨🇳", "Chinois", "#/langue/zh", "#b91c1c"],
+  ["🎤", "Je répète en anglais", "#/ljeu/en/repete/niv1", "#0891b2"], ["🌍", "Devine la langue", "#/jeu/devine-langue", "#0d9488"], ["📜", "Poésies", "#/poesie", "#c026d3"],
+  ["🦊", "Fables", "#/poesie/fables", "#65a30d"], ["🥋", "Taekwondo", "#/taekwondo", "#b91c1c"], ["🏎️", "Mon garage", "#/garage", "#0f172a"], ["⭐", "Mes étoiles", "#/etoiles", "#ca8a04"]
+];
+
 /* ---------------- ACCUEIL ---------------- */
 function viewHome() {
   const moon = moonAge(new Date());
@@ -88,6 +100,11 @@ function viewHome() {
       <div class="row mt"><a class="btn y" href="#/cours">📚 Voir les cours</a><a class="btn w" href="#/jeux">🎮 Jouer</a></div>
     </div>
     <div style="position:relative">${HERO_SVG}</div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span class="emo">🚀</span><h2>Accès rapide : je clique et je joue !</h2></div>
+    <div class="tiles">${QUICK.map(q => `<a class="tile" href="${q[2]}" style="--c:${q[3]}"><span>${q[0]}</span><b>${q[1]}</b></a>`).join("")}</div>
   </section>
 
   <section class="section">
@@ -124,7 +141,7 @@ function viewHome() {
       <a class="card c-purple" href="#/astro"><div class="big-emo">🔭</div><h3>L'astronomie</h3><p>La Lune, les planètes, les étoiles… avec des quiz par niveau.</p></a>
       <a class="card c-green" href="#/geo"><div class="big-emo">🌍</div><h3>La géographie</h3><p>Cartes, drapeaux, capitales, régions de France.</p></a>
       <a class="card c-orange" href="#/garage"><div class="big-emo">🏎️</div><h3>Les voitures</h3><p>Ma collection de voitures miniatures au 1:18.</p></a>
-      <a class="card c-teal" href="#/langues"><div class="big-emo">🗣️</div><h3>Les langues</h3><p>Anglais, espagnol, italien, portugais et chinois, avec de vraies voix.</p></a>
+      <a class="card c-teal" href="#/langues"><div class="big-emo">🗣️</div><h3>Les langues</h3><p>Anglais, espagnol, italien, arabe littéraire, arabe algérien et chinois, avec de vraies voix.</p></a>
     </div>
   </section>
 
@@ -132,8 +149,8 @@ function viewHome() {
     <div class="section-title"><span class="emo">📅</span><h2>Ma semaine</h2></div>
     <div class="grid">
       <div class="card c-yellow"><div class="big-emo">🍝</div><h3>La cantine</h3><p>On mange tous ensemble avec les copains, et mon moment préféré, c'est le dessert !</p></div>
-      <div class="card c-red"><div class="big-emo">🥋</div><h3>Le taekwondo</h3><p>Je découvre cet art martial venu de Corée : on apprend les coups de pied, la concentration et le respect.</p></div>
-      <a class="card c-blue" href="#/langues"><div class="big-emo">🇬🇧</div><h3>L'anglais</h3><p>Le samedi matin, j'ai un cours d'anglais. Hello! See you soon! Ici, j'apprends aussi l'espagnol, l'italien, le portugais et le chinois.</p></a>
+      <a class="card c-red" href="#/taekwondo"><div class="big-emo">🥋</div><h3>Le taekwondo</h3><p>Je découvre cet art martial venu de Corée, en ceinture blanche : les coups de pied, le vocabulaire coréen, le respect.</p></a>
+      <a class="card c-blue" href="#/langues"><div class="big-emo">🇬🇧</div><h3>L'anglais</h3><p>Le samedi matin, j'ai un cours d'anglais. Hello! See you soon! Ici, j'apprends aussi l'espagnol, l'italien, l'arabe et le chinois.</p></a>
       <div class="card c-purple"><div class="big-emo">🔭</div><h3>Le ciel</h3><p>J'ai eu mon premier télescope à 5 ans, et j'ai vu Saturne à l'Observatoire de Marseille !</p></div>
     </div>
   </section>
@@ -198,10 +215,10 @@ function viewChapter(id) {
   ${c.retiens.length ? `<section id="j-retiens" class="section"><div class="retiens"><h2>📌 Je retiens</h2><ul>${c.retiens.map(r => `<li>${esc(r)}</li>`).join("")}</ul>${c.astucePlume ? `<div class="bubble plume"><b>L'astuce de Plume :</b> ${esc(c.astucePlume)}</div>` : ""}</div></section>` : ""}
   ${hasEx ? `<section id="j-ex" class="section"><h2>✏️ Je m'entraîne</h2>
     <div class="card c-red highlight" style="margin-bottom:14px"><div style="font-size:3rem">🎯</div><div><h3 style="margin:0">Le mode quiz : le plus pratique !</h3><p>Les activités arrivent une par une, avec des cases pour écrire tes réponses, puis la correction expliquée.</p><a class="btn r" href="#/qchap/${c.id}">▶️ Commencer le quiz du chapitre</a></div></div>
-    <p>1️⃣ Regarde les activités sur les pages ci-dessous. 2️⃣ Écris ta réponse sur ton cahier ou dans « Mon essai ». 3️⃣ Clique sur <b>Voir le corrigé</b> pour vérifier. 4️⃣ Si tu avais juste, gagne ta ⭐ !</p>
-    <div class="pages">${exPages.map(p => fig(p, "Activités")).join("")}</div>
-    ${c.corrige.map(e => exBlock(c, e, st[e.n])).join("")}
-    <div class="row mt"><button class="btn w" data-allcorr="1">📑 Voir les pages du corrigé (avec les figures)</button></div>
+    <p>✍️ <b>Écris directement dans les cases de la fiche</b>, puis clique sur <b>Vérifier mes réponses</b>. Si tu avais juste, gagne ta ⭐ !</p>
+    ${c.corrige.map(e => `<div class="ex ${st[e.n] || ""}" id="ex-${c.id}-${e.n}"><h3><span class="n">${e.n}</span>${esc(e.titre)}${st[e.n] === "ok" ? ` <span class="pill g">⭐ Réussi</span>` : st[e.n] === "revoir" ? ` <span class="pill o">🔁 À revoir</span>` : ""}</h3>${ficheHTML(c, e)}</div>`).join("")}
+    <div class="row mt"><button class="btn w" data-allcorr="1">📑 Voir les pages du corrigé (avec les figures)</button><button class="btn w" data-allex="1">📄 Voir les pages d'activités entières</button></div>
+    <div class="pages mt" id="allex" style="display:none">${exPages.map(p => fig(p, "Activités")).join("")}</div>
     <div class="pages mt" id="allcorr" style="display:none">${c.corrPages.map(p => fig(p, "Corrigé")).join("")}</div>
   </section>` : ""}
   <div class="row mt" style="justify-content:space-between">${prev ? `<a class="btn w" href="#/chap/${prev.id}">⬅️ ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn" href="#/chap/${next.id}">${esc(next.title)} ➡️</a>` : ""}</div>`;
@@ -222,15 +239,13 @@ function exBlock(c, e, status) {
 }
 function bindChapter(id) {
   app.querySelectorAll("[data-jump]").forEach(a => a.onclick = () => { const t = document.getElementById(a.dataset.jump); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 130, behavior: "smooth" }); });
-  app.querySelectorAll("[data-show]").forEach(b => b.onclick = () => { document.getElementById("cor-" + b.dataset.show).classList.toggle("show"); });
-  app.querySelectorAll("[data-essai]").forEach(t => t.oninput = () => { mem.essai[t.dataset.essai] = t.value; store.save(); });
   const ac = app.querySelector("[data-allcorr]"); if (ac) ac.onclick = () => { const p = document.getElementById("allcorr"); p.style.display = p.style.display === "none" ? "grid" : "none"; };
-  app.querySelectorAll("[data-mark]").forEach(b => b.onclick = () => {
-    const k = b.dataset.mark, n = k.split("-").pop(), v = b.dataset.v;
-    mem.ex[id] = mem.ex[id] || {}; mem.ex[id][n] = v; store.save();
+  const ae = app.querySelector("[data-allex]"); if (ae) ae.onclick = () => { const p = document.getElementById("allex"); p.style.display = p.style.display === "none" ? "grid" : "none"; };
+  bindFiches(app, (cid, n, v, k) => {
+    mem.ex[cid] = mem.ex[cid] || {}; mem.ex[cid][n] = v; store.save();
     const box = document.getElementById("ex-" + k); box.classList.remove("ok", "revoir"); box.classList.add(v);
     if (v === "ok") { toast("Bravo ! +1 ⭐"); confetti(14); } else toast("Pas grave : une erreur, c'est pour apprendre ! 💪");
-    const c = byId[id]; if (Object.values(mem.ex[id]).filter(x => x === "ok").length === c.corrige.length) { setTimeout(() => { toast("🏆 Chapitre terminé : toutes les étoiles !"); confetti(40); }, 900); }
+    const c = byId[cid]; if (Object.values(mem.ex[cid]).filter(x => x === "ok").length === c.corrige.length) setTimeout(() => { toast("🏆 Chapitre terminé : toutes les étoiles !"); confetti(40); }, 900);
   });
 }
 
@@ -451,6 +466,7 @@ const GAMES = {
   homophones: { t: "🔤 a/à, et/est, son/sont, on/ont", d: "Choisis le bon mot pour compléter la phrase.", c: "c-pink", cat: "Français" },
   conjugaison: { t: "⏰ Conjugaison", d: "Présent, futur, imparfait, passé composé.", c: "c-purple", cat: "Français" },
   grammaire: { t: "🧱 Grammaire et vocabulaire", d: "Verbe, sujet, nom, adjectif, synonymes…", c: "c-teal", cat: "Français" },
+  taekwondo: { t: "🥋 Quiz du taekwondo", d: "Le vocabulaire coréen, les techniques et les ceintures.", c: "c-red", cat: "Taekwondo" },
   "devine-langue": { t: "🌍 Devine la langue !", d: "Écoute une voix : est-ce de l'anglais, de l'espagnol, du chinois… ?", c: "c-teal", cat: "Langues" },
   drapeaux: { t: "🚩 Quiz des drapeaux", d: "À quel pays est ce drapeau ?", c: "c-red", cat: "Géographie" },
   capitales: { t: "🏙️ Quiz des capitales", d: "Quelle est la capitale de… ?", c: "c-yellow", cat: "Géographie" },
@@ -471,7 +487,7 @@ function viewJeux() {
   return `<h1>🎮 Jeux &amp; quiz</h1><p class="muted">Chaque jeu te donne des étoiles : ⭐ pour 40 %, ⭐⭐ pour 70 %, ⭐⭐⭐ pour un sans-faute !</p>
   <div class="grid"><a class="card c-red" href="#/cours"><div class="big-emo">🎯</div><h3>Le quiz de chaque chapitre</h3><p>Dans chaque cours (CE2, CM1, CM2), le bouton « Mode quiz » te pose les activités une par une, avec la correction expliquée.</p></a>
   <a class="card c-teal" href="#/langues"><div class="big-emo">🎤</div><h3>Je répète en 5 langues</h3><p>Écoute une vraie voix, répète au micro, et le site te dit si tu as bien prononcé !</p></a></div>
-  ${cats.map(cat => `<div class="section"><h2>${{ Maths: "📐", "Français": "📖", Langues: "🗣️", "Géographie": "🌍", Astronomie: "🔭", Voitures: "🏎️", "Poésie": "📜" }[cat]} ${cat}</h2><div class="grid">${Object.keys(GAMES).filter(k => GAMES[k].cat === cat).map(gameCard).join("")}</div></div>`).join("")}`;
+  ${cats.map(cat => `<div class="section"><h2>${{ Maths: "📐", "Français": "📖", Langues: "🗣️", Taekwondo: "🥋", "Géographie": "🌍", Astronomie: "🔭", Voitures: "🏎️", "Poésie": "📜" }[cat]} ${cat}</h2><div class="grid">${Object.keys(GAMES).filter(k => GAMES[k].cat === cat).map(gameCard).join("")}</div></div>`).join("")}`;
 }
 function flagQ(list, mode) {
   return list.map(f => {
@@ -505,6 +521,7 @@ function startGame(k, root) {
     case "conjugaison": runQuiz(root, { key: k, title: GAMES[k].t, questions: C.conjugaison, n: 12, back }); break;
     case "grammaire": runQuiz(root, { key: k, title: GAMES[k].t, questions: C.grammaire, back }); break;
     case "devine-langue": guessLanguage(root); break;
+    case "taekwondo": runQuiz(root, { key: k, title: GAMES[k].t, questions: TKD.quiz, back: "#/taekwondo" }); break;
     case "drapeaux": pickZone("🚩 Quiz des drapeaux", (l, z) => runQuiz(root, { key: k, title: "Drapeaux · " + z, questions: flagQ(l, "flag"), n: 10, back })); break;
     case "capitales": pickZone("🏙️ Quiz des capitales", (l, z) => runQuiz(root, { key: k, title: "Capitales · " + z, questions: flagQ(l, "cap"), n: 10, back })); break;
     case "continents": runQuiz(root, { key: k, title: GAMES[k].t, questions: C.continents, n: 12, back }); break;
@@ -709,7 +726,7 @@ function notFound() { return `<div class="card center"><div style="font-size:4re
 
 /* ---------------- AUDIO (voix naturelles enregistrées + secours) ---------------- */
 let curAudio = null;
-const LANG_TAG = { en: "en-GB", es: "es-ES", it: "it-IT", pt: "pt-BR", zh: "zh-CN", fr: "fr-FR" };
+const LANG_TAG = { ko: "ko-KR", en: "en-GB", es: "es-ES", it: "it-IT", ar: "ar-SA", dz: "ar-DZ", zh: "zh-CN", fr: "fr-FR" };
 function bestVoice(tag) {
   try {
     const vs = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").toLowerCase().startsWith(tag.slice(0, 2).toLowerCase()));
@@ -734,9 +751,11 @@ function playAudio(src, text, lang, onend) {
 function playList(list, i = 0) { if (i >= list.length) return; const it = list[i]; playAudio(it.src, it.text, it.lang, () => setTimeout(() => playList(list, i + 1), 350)); }
 
 /* ---------------- LANGUES ---------------- */
-const LI = ["en", "es", "it", "pt", "zh"];
+const LI = ["en", "es", "it", "ar", "dz", "zh"];
+const flagSrc = f => "img/flags/" + (f.includes(".") ? f : f + ".png");
+const isRtl = c => c === "ar" || c === "dz";
 const langOf = c => LANGS.find(l => l.code === c);
-function wordOf(w, code) { const v = w[2 + LI.indexOf(code)]; return code === "zh" ? { t: v[0].replace(/\|/g, ""), py: v[1], tokens: v[0].split("|") } : { t: v, py: "", tokens: null }; }
+function wordOf(w, code) { const v = w[2 + LI.indexOf(code)]; if (code === "zh") return { t: v[0].replace(/\|/g, ""), py: v[1], tokens: v[0].split("|") }; if (Array.isArray(v)) return { t: v[0], py: v[1], tokens: v[0].split(" ") }; return { t: v, py: "", tokens: null }; }
 function itemsOf(code, scope) {
   // scope: theme id, phrase id, "niv1", "niv2", "niv3"
   const out = [];
@@ -750,9 +769,9 @@ const NIV = { 1: ["🌱", "Niveau 1 · Découverte", "Mes premiers mots"], 2: ["
 function viewLangues() {
   return `<section class="hero" style="grid-template-columns:1fr;background:linear-gradient(140deg,#0f766e,#1e3a8a)"><div style="position:relative">
     <h1>🗣️ Les langues du monde</h1>
-    <p>Ma maîtresse parle <b>5 langues</b> ! Moi aussi, je veux apprendre l'anglais, l'espagnol et même le chinois. Viens apprendre avec moi : écoute les mots avec une vraie voix, répète-les, puis joue pour les retenir.</p>
+    <p>Ma maîtresse parle <b>5 langues</b> ! Moi aussi, je veux apprendre l'anglais, l'espagnol, l'arabe et même le chinois. Viens apprendre avec moi : écoute les mots avec une vraie voix, répète-les, puis joue pour les retenir.</p>
     <div class="row mt"><a class="btn y" href="#/jeu/devine-langue">🌍 Défi : devine la langue !</a></div></div></section>
-  <div class="langs mt">${LANGS.map(l => `<a class="card langcard" href="#/langue/${l.code}"><img src="img/flags/${l.flag}.png" alt=""><div><h2>${l.nom}</h2><p class="natif">${esc(l.natif)}</p><p>« ${esc(l.bonjour)} »</p>
+  <div class="langs mt">${LANGS.map(l => `<a class="card langcard" href="#/langue/${l.code}"><img src="${flagSrc(l.flag)}" alt=""><div><h2>${l.nom}</h2><p class="natif">${esc(l.natif)}</p><p>« ${esc(l.bonjour)} »</p>
     <span class="pill y">${"⭐".repeat(Math.min(3, Object.keys(mem.quiz).filter(k => k.startsWith("lang-" + l.code)).length)) || "▶️ Commencer"}</span></div></a>`).join("")}</div>
   <section class="section"><div class="grid">
     <div class="card c-green"><h3>🎧 1. J'écoute</h3><p>Chaque mot et chaque phrase a été enregistré avec une voix naturelle. Clique sur une carte pour l'entendre.</p></div>
@@ -766,7 +785,7 @@ function viewLangue(code) {
   const themeCard = (T, isPhr) => { const s = scopeStars(code, T.id); const ex = isPhr ? T.ph[0] : T.mots[0]; const w = wordOf(ex, code);
     return `<a class="card theme" href="#/langue/${code}/fiche/${T.id}"><div class="big-emo">${T.emo}</div><h3>${esc(T.titre)}</h3><p>${esc(w.t)}${w.py ? ` <small>(${esc(w.py)})</small>` : ""}…</p>${s ? `<span class="pill y">${"⭐".repeat(s)}</span>` : `<span class="pill">${isPhr ? T.ph.length + " phrases" : T.mots.length + " mots"}</span>`}</a>`; };
   return `<div class="crumbs"><a href="#/langues">🗣️ Langues</a> › <b>${L.nom}</b></div>
-  <div class="card highlight"><img src="img/flags/${L.flag}.png" alt="" style="width:110px">
+  <div class="card highlight"><img src="${flagSrc(L.flag)}" alt="" style="width:110px">
     <div><h1 style="margin:0">${L.nom} <span class="muted" style="font-size:.6em">${esc(L.natif)}</span></h1><p>${esc(L.info)}</p><div class="bubble plume"><b>L'astuce de Plume :</b> ${esc(L.astuce)}</div>
     <button class="btn y sm" id="hello">🔊 Écouter « ${esc(L.bonjour)} »</button></div></div>
   ${[1, 2, 3].map(n => `<section class="section"><h2>${NIV[n][0]} ${NIV[n][1]} <span class="muted" style="font-size:.6em">· ${NIV[n][2]}</span></h2>
@@ -778,10 +797,10 @@ function viewFiche(code, id) {
   const L = langOf(code), T = THEMES.find(t => t.id === id) || PHRASES.find(p => p.id === id); if (!L || !T) return notFound();
   const items = itemsOf(code, id), isPhr = !!T.ph;
   return `<div class="crumbs"><a href="#/langues">🗣️ Langues</a> › <a href="#/langue/${code}">${L.nom}</a> › <b>${esc(T.titre)}</b></div>
-  <div class="row" style="justify-content:space-between"><h1>${T.emo} ${esc(T.titre)} <img src="img/flags/${L.flag}.png" alt="" style="height:34px;vertical-align:middle"></h1><button class="btn y" id="playall">▶️ Tout écouter</button></div>
+  <div class="row" style="justify-content:space-between"><h1>${T.emo} ${esc(T.titre)} <img src="${flagSrc(L.flag)}" alt="" style="height:34px;vertical-align:middle"></h1><button class="btn y" id="playall">▶️ Tout écouter</button></div>
   <p class="muted">👆 Clique sur une carte pour entendre ${isPhr ? "la phrase" : "le mot"}, puis répète à voix haute !</p>
-  ${isPhr ? `<div class="phrases">${items.map((it, k) => `<button class="phrase" data-k="${k}"><span class="e">${it.emo}</span><span><b class="tw">${esc(it.t)}</b>${it.py ? `<br><span class="py">${esc(it.py)}</span>` : ""}<br><span class="muted">${esc(it.fr)}</span></span><span class="spk">🔊</span></button>`).join("")}</div>`
-    : `<div class="wordgrid">${items.map((it, k) => `<button class="word" data-k="${k}"><span class="e">${it.emo}</span><b class="tw">${esc(it.t)}</b>${it.py ? `<span class="py">${esc(it.py)}</span>` : ""}<span class="muted">${esc(it.fr)}</span><span class="spk">🔊</span></button>`).join("")}</div>`}
+  ${isPhr ? `<div class="phrases">${items.map((it, k) => `<button class="phrase" data-k="${k}"><span class="e">${it.emo}</span><span><b class="tw" ${isRtl(code) ? 'dir="rtl"' : ""}>${esc(it.t)}</b>${it.py ? `<br><span class="py">${esc(it.py)}</span>` : ""}<br><span class="muted">${esc(it.fr)}</span></span><span class="spk">🔊</span></button>`).join("")}</div>`
+    : `<div class="wordgrid">${items.map((it, k) => `<button class="word" data-k="${k}"><span class="e">${it.emo}</span><b class="tw" ${isRtl(code) ? 'dir="rtl"' : ""}>${esc(it.t)}</b>${it.py ? `<span class="py">${esc(it.py)}</span>` : ""}<span class="muted">${esc(it.fr)}</span><span class="spk">🔊</span></button>`).join("")}</div>`}
   <section class="section"><h2>🎮 Je joue avec ${isPhr ? "ces phrases" : "ces mots"}</h2><div class="row">
     <a class="btn r" href="#/ljeu/${code}/repete/${id}">🎤 Je répète</a><a class="btn g" href="#/ljeu/${code}/ecoute/${id}">🎧 Écoute et trouve</a>
     ${isPhr ? `<a class="btn p" href="#/ljeu/${code}/phrase/${id}">🧩 Construis la phrase</a>` : `<a class="btn p" href="#/ljeu/${code}/mot/${id}">🖼️ Quel est le mot ?</a><a class="btn o" href="#/ljeu/${code}/memory/${id}">🧠 Memory</a>`}
@@ -828,7 +847,7 @@ function langGame(root, code, kind, scope) {
     });
   } else if (kind === "phrase") {
     const list = shuffle(items.filter(x => x.phrase)).slice(0, 6); let i = 0, score = 0;
-    const toks = it => { if (code === "zh") { const t = []; it.tokens.forEach(x => /^[，。！？]$/.test(x) && t.length ? t[t.length - 1] += x : t.push(x)); return t; } return it.t.split(" "); };
+    const toks = it => { if (it.tokens && code !== "zh") return it.tokens; if (code === "zh") { const t = []; it.tokens.forEach(x => /^[，。！？]$/.test(x) && t.length ? t[t.length - 1] += x : t.push(x)); return t; } return it.t.split(" "); };
     const next = () => {
       if (i >= list.length) { saveQuiz(key, score, list.length); if (score / list.length >= .7) confetti(); root.innerHTML = `<div class="quiz"><div class="qbox result"><div class="medal">${score === list.length ? "🏆" : "🥇"}</div><h2>${score} phrase${score > 1 ? "s" : ""} réussie${score > 1 ? "s" : ""} du premier coup sur ${list.length}</h2><div class="row" style="justify-content:center"><button class="btn g" id="again">🔁 Rejouer</button><a class="btn w" href="${back}">⬅️ Retour</a></div></div></div>`; root.querySelector("#again").onclick = () => langGame(root, code, kind, scope); return; }
       const it = list[i], t = toks(it), mix = shuffle(t.map((x, k) => k)); let built = [], err = false;
@@ -836,8 +855,8 @@ function langGame(root, code, kind, scope) {
         root.innerHTML = `<div class="quiz"><div class="qbox"><div class="qtop"><span>${L.nom} · 🧩 Construis la phrase</span><span>${i + 1}/${list.length} · ⭐ ${score}</span></div>
           <div class="big-calc" style="font-size:2.6rem">${it.emo}</div><div class="qq">« ${esc(it.fr)} »</div>
           <p class="muted">👉 Clique sur les mots dans le bon ordre pour écrire cette phrase en ${L.nom.toLowerCase()}. <button class="btn w sm" id="ecoute">🔊 Écouter la phrase</button></p>
-          <div class="built" style="font-size:1.3rem;font-weight:800">${built.map(k => esc(t[k])).join(" ") || '<span class="muted">…</span>'}</div>
-          <div class="row">${mix.map(k => `<button class="btn ${built.includes(k) ? "w" : ""} tok" data-k="${k}" ${built.includes(k) ? "disabled style='opacity:.3'" : ""}>${esc(t[k])}</button>`).join("")}</div>
+          <div class="built" ${isRtl(code) ? 'dir="rtl"' : ""} style="font-size:1.3rem;font-weight:800">${built.map(k => esc(t[k])).join(" ") || '<span class="muted">…</span>'}</div>
+          <div class="row" ${isRtl(code) ? 'dir="rtl"' : ""}>${mix.map(k => `<button class="btn ${built.includes(k) ? "w" : ""} tok" data-k="${k}" ${built.includes(k) ? "disabled style='opacity:.3'" : ""}>${esc(t[k])}</button>`).join("")}</div>
           <div class="feedback" id="pfb"></div></div></div>`;
         root.querySelector("#ecoute").onclick = () => playAudio(it.src, it.t, code);
         root.querySelectorAll(".tok").forEach(b => b.onclick = () => {
@@ -853,7 +872,8 @@ function langGame(root, code, kind, scope) {
 }
 function guessLanguage(root) {
   const qs = [];
-  for (let n = 0; n < 10; n++) { const code = pick(LI), it = pick(itemsOf(code, pick(["niv1", "niv2", "niv3"]))); qs.push({ q: "Écoute bien… Dans quelle langue parle cette voix ?", audio: { src: it.src, text: it.t, lang: code }, c: [langOf(code).nom, ...shuffle(LANGS.filter(l => l.code !== code)).slice(0, 3).map(l => l.nom)], a: 0, e: `C'était du ${langOf(code).nom.toLowerCase()} : « ${it.t} »${it.py ? ` (${it.py})` : ""}, qui veut dire « ${it.fr} ».` }); }
+  const GL = LI.filter(c => c !== "dz");
+  for (let n = 0; n < 10; n++) { const code = pick(GL), it = pick(itemsOf(code, pick(["niv1", "niv2", "niv3"]))); qs.push({ q: "Écoute bien… Dans quelle langue parle cette voix ?", audio: { src: it.src, text: it.t, lang: code }, c: [langOf(code).nom, ...shuffle(LANGS.filter(l => l.code !== code && l.code !== "dz")).slice(0, 3).map(l => l.nom)], a: 0, e: `C'était du ${langOf(code).nom.toLowerCase()} : « ${it.t} »${it.py ? ` (${it.py})` : ""}, qui veut dire « ${it.fr} ».` }); }
   runQuiz(root, { key: "devine-langue", title: "🌍 Devine la langue !", questions: qs, back: "#/langues" });
 }
 
@@ -862,9 +882,9 @@ function parseEnonce(txt) {
   const intro = [], items = [];
   (txt || "").split("\n").forEach(line => {
     const segs = line.split(/\s{3,}/).map(x => x.trim()).filter(Boolean);
-    const its = segs.map(s => s.match(/^([a-z])\)\s*(.*)$/));
-    if (segs.length && its.every(Boolean)) its.forEach(m => items.push({ l: m[1], t: m[2] }));
-    else if (segs.length) intro.push(segs.join("  "));
+    if (!segs.some(sg => /^[a-z]\)/.test(sg))) { if (segs.length) intro.push(segs.join("  ")); return; }
+    let cur = null;
+    segs.forEach(sg => { const m = sg.match(/^([a-z])\)\s*(.*)$/); if (m) { cur = { l: m[1], t: m[2] }; items.push(cur); } else if (cur) cur.t += " " + sg; });
   });
   items.sort((a, b) => a.l.localeCompare(b.l));
   return { intro, items };
@@ -875,30 +895,17 @@ function runChapQuiz(root, id) {
   function show() {
     if (i >= c.corrige.length) return end();
     const e = c.corrige[i], P = parseEnonce(e.enonce), k = c.id + "-" + e.n;
-    root.innerHTML = `<div class="quiz"><div class="qbox">
+    root.innerHTML = `<div class="quiz" style="max-width:1000px"><div class="qbox">
       <div class="qtop"><span>🎯 ${esc(c.title)}</span><span>Activité ${i + 1} sur ${c.corrige.length} · ⭐ ${ok}</span></div>
       <div class="bar"><i style="width:${i / c.corrige.length * 100}%"></i></div>
       <h2><span class="n-badge">${e.n}</span> ${esc(e.titre)}</h2>
-      ${P.intro.length ? `<div class="consigne-box">${P.intro.map(l => `<p>${esc(l)}</p>`).join("")}</div>` : `<div class="consigne-box"><p>${esc(e.consigne)}</p></div>`}
-      ${P.items.length ? `<div class="items">${P.items.map((it, j) => `<label class="item"><span class="lab">${it.l})</span><span class="it-t">${esc(it.t.replace(/\s{2,}/g, " … "))}</span><input data-j="${j}" placeholder="?" autocomplete="off"></label>`).join("")}</div>`
-        : `<textarea class="essai" placeholder="✏️ J'écris ma réponse ici (ou sur mon cahier)…">${esc(mem.essai[k] || "")}</textarea>`}
-      <p class="muted">💡 Si l'activité demande un dessin ou un tableau, fais-la sur ton cahier. <a href="#/chap/${c.id}" target="_blank">Voir les pages du cours</a></p>
-      <div class="row mt"><button class="btn g" id="voir">👀 Voir la correction</button></div>
+      ${ficheHTML(c, e)}
       <div class="feedback" id="cfb"></div></div></div>`;
-    const ta = root.querySelector("textarea.essai"); if (ta) ta.oninput = () => { mem.essai[k] = ta.value; store.save(); };
-    root.querySelector("#voir").onclick = () => {
-      root.querySelector("#voir").remove();
-      const fb = root.querySelector("#cfb"); fb.className = "feedback show good";
-      const rep = e.reponses.length ? `<ul class="reps">${e.reponses.map(r => `<li>✔️ ${esc(r)}</li>`).join("")}</ul>` : e.tableau ? `<pre>${esc(e.tableau)}</pre>` : `<p>👀 La réponse est un dessin : <a href="#/chap/${c.id}">regarde les pages du corrigé</a>.</p>`;
-      fb.innerHTML = `<div class="fb-title">✅ La correction</div>${rep}${e.astuce ? `<div class="pourquoi"><b>📖 Comment faire ?</b><br>${esc(e.astuce)}</div>` : ""}
-        <p class="mt"><b>Compare avec tes réponses. Alors ?</b></p><div class="row"><button class="btn g" data-v="ok">✅ J'avais juste ! +⭐</button><button class="btn o" data-v="revoir">🔁 Je me suis trompé</button></div>`;
-      fb.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
-        mem.ex[c.id] = mem.ex[c.id] || {}; mem.ex[c.id][e.n] = b.dataset.v; store.save();
-        if (b.dataset.v === "ok") { ok++; toast("Bravo ! +1 ⭐"); } else review.push(e);
-        i++; show();
-      });
-      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    };
+    bindFiches(root, (cid, n, v) => {
+      mem.ex[cid] = mem.ex[cid] || {}; mem.ex[cid][n] = v; store.save();
+      if (v === "ok") { ok++; toast("Bravo ! +1 ⭐"); } else review.push(e);
+      i++; show();
+    });
   }
   function end() {
     const p = ok / c.corrige.length; if (p >= .7) confetti();
@@ -913,7 +920,7 @@ function runChapQuiz(root, id) {
 
 /* ---------------- JE RÉPÈTE (reconnaissance vocale) ---------------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const SR_TAG = { en: "en-GB", es: "es-ES", it: "it-IT", pt: "pt-BR", zh: "zh-CN", fr: "fr-FR" };
+const SR_TAG = { en: "en-GB", es: "es-ES", it: "it-IT", ar: "ar-SA", dz: "ar-DZ", zh: "zh-CN", fr: "fr-FR" };
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9一-鿿 ]/g, " ").replace(/\s+/g, " ").trim();
 function similar(a, b) {
   a = norm(a); b = norm(b); if (!a || !b) return 0; if (a === b || a.includes(b) || b.includes(a)) return 1;
@@ -932,7 +939,7 @@ function runRepeat(root, opt) {
       <div class="qtop"><span>${esc(opt.title)}</span><span>${i + 1} sur ${list.length} · ⭐ ${score}</span></div>
       <div class="bar"><i style="width:${i / list.length * 100}%"></i></div>
       <div style="font-size:3.4rem">${it.emo}</div>
-      <div class="rep-word">${esc(it.t)}</div>${it.py ? `<div class="py">${esc(it.py)}</div>` : ""}<p class="muted">= ${esc(it.fr)}</p>
+      <div class="rep-word" ${isRtl(opt.lang) ? 'dir="rtl"' : ""}>${esc(it.t)}</div>${it.py ? `<div class="py">${esc(it.py)}</div>` : ""}<p class="muted">= ${esc(it.fr)}</p>
       <p><b>1.</b> Écoute bien. <b>2.</b> ${SR ? "Appuie sur le micro et répète à voix haute." : "Répète à voix haute, puis dis si tu as réussi."}</p>
       <div class="row" style="justify-content:center"><button class="btn y" id="ecoute">🔊 Écouter</button>${SR ? `<button class="btn r" id="micro">🎤 Je répète</button>` : ""}</div>
       <div class="feedback" id="rfb"></div>
@@ -962,6 +969,130 @@ function runRepeat(root, opt) {
   show();
 }
 
+/* ---------------- FICHE ACTIVITÉ INTERACTIVE (écrire directement sur la fiche) ---------------- */
+const tokA = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/(\d)\s+(?=\d{3}\b)/g, "$1").replace(/(\d)[,.](\d)/g, "$1d$2").replace(/[^a-z0-9一-鿿ء-ي]+/g, " ").trim().split(" ").filter(Boolean);
+function minusTok(a, b) { const r = a.slice(); b.forEach(x => { const i = r.indexOf(x); if (i >= 0) r.splice(i, 1); }); return r; }
+function ficheHTML(c, e) {
+  const k = c.id + "-" + e.n;
+  const inputs = (e.blanks || []).map((b, j) => `<input class="blank" data-bk="${k}-${j}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%" value="${esc(mem.essai[k + "-" + j] || "")}" autocomplete="off" spellcheck="false" aria-label="réponse ${b.l})">`).join("");
+  return `<div class="fiche" id="fiche-${k}">
+    <div class="sheet"><img src="pages/${c.id}/ex${e.n}.jpg" alt="Activité ${e.n} : ${esc(e.titre)}" loading="lazy">${inputs}</div>
+    ${(e.blanks || []).length ? "" : `<textarea class="essai" data-essai="${k}" placeholder="✏️ J'écris ma réponse ici (ou je fais le dessin sur mon cahier)…">${esc(mem.essai[k] || "")}</textarea>`}
+    <div class="row mt"><button class="btn g" data-check="${k}">✔️ Vérifier mes réponses</button><span class="muted small">${(e.blanks || []).length ? "✍️ Clique dans les cases et écris directement sur la fiche !" : ""}</span></div>
+    <div class="corrige" id="cor-${k}"></div></div>`;
+}
+function bindFiches(root, onMark) {
+  root.querySelectorAll("input.blank").forEach(inp => inp.oninput = () => { mem.essai[inp.dataset.bk] = inp.value; inp.classList.remove("ok", "cmp"); store.save(); });
+  root.querySelectorAll("textarea[data-essai]").forEach(t => t.oninput = () => { mem.essai[t.dataset.essai] = t.value; store.save(); });
+  root.querySelectorAll("[data-check]").forEach(btn => btn.onclick = () => {
+    const k = btn.dataset.check, cid = k.slice(0, k.lastIndexOf("-")), n = +k.split("-").pop(), c = byId[cid], e = c.corrige.find(x => x.n === n);
+    const items = parseEnonce(e.enonce).items, bl = e.blanks || [];
+    const auto = bl.length && bl.length === e.reponses.length && bl.every(b => b.k === 0);
+    let good = 0;
+    if (auto) bl.forEach((b, j) => {
+      const inp = root.querySelector(`[data-bk="${k}-${j}"]`), it = items.find(x => x.l === b.l), base = tokA(it ? it.t : "");
+      const exp = minusTok(tokA(e.reponses[j]), base).join(" "), raw = tokA(inp.value), g1 = raw.join(" "), g2 = minusTok(raw, base).join(" ");
+      const ok = raw.length > 0 && [g1, g2].some(g => g && (g === exp || (exp.split(" ").length > 1 && exp.startsWith(g) && g.length >= 3)));
+      inp.classList.remove("ok", "cmp"); inp.classList.add(ok ? "ok" : "cmp"); inp.title = e.reponses[j]; if (ok) good++;
+    });
+    const box = document.getElementById("cor-" + k);
+    const rep = e.reponses.length ? `<ul>${e.reponses.map((r, j) => `<li>${bl[j] && auto ? `<b>${bl[j].l})</b> ` : ""}${esc(r)}</li>`).join("")}</ul>` : e.tableau ? `<pre>${esc(e.tableau)}</pre>` : `<p>👀 La réponse est un dessin : regarde « Voir les pages du corrigé » plus bas.</p>`;
+    box.innerHTML = `${auto ? `<div class="fb-title">${good === bl.length ? "🎉 Tout est juste !" : `✅ ${good} bonne${good > 1 ? "s" : ""} réponse${good > 1 ? "s" : ""} sur ${bl.length}`}</div><p class="muted">Les cases vertes sont justes. Pour les cases orange, compare avec la correction.</p>` : `<div class="fb-title">✅ La correction</div><p class="muted">Compare avec ce que tu as écrit.</p>`}
+      ${rep}${e.astuce ? `<div class="astuce">💬 <b>Comment faire ?</b> ${esc(e.astuce)}</div>` : ""}
+      <div class="row mt"><b>Alors ?</b><button class="btn g sm" data-mark="${k}" data-v="ok">✅ J'avais juste ! +⭐</button><button class="btn o sm" data-mark="${k}" data-v="revoir">🔁 Je dois revoir</button></div>`;
+    box.classList.add("show");
+    if (auto && good === bl.length) confetti(12);
+    box.querySelectorAll("[data-mark]").forEach(b => b.onclick = () => onMark(cid, n, b.dataset.v, k));
+  });
+}
+
+/* ---------------- TAEKWONDO ---------------- */
+function tkPhoto(k, cls = "") { const p = TKD.photos[k]; return `<figure class="tkfig ${cls}"><img loading="lazy" src="${p.src}" alt="" data-zoom="${p.src}"><figcaption class="credit">Photo : <a href="${p.page}" target="_blank" rel="noopener">${esc(p.credit)}</a>, Wikimedia Commons</figcaption></figure>`; }
+function beltSVG(cols, w = 150) {
+  const c1 = cols[0], c2 = cols[1] || cols[0], stroke = c1 === "#ffffff" && !cols[1] ? "#cbd5e1" : "rgba(0,0,0,.25)";
+  return `<svg viewBox="0 0 160 70" width="${w}" role="img" aria-label="ceinture"><defs><linearGradient id="b${c1.slice(1)}${c2.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="50%" stop-color="${c1}"/><stop offset="50%" stop-color="${c2}"/></linearGradient></defs>
+  <g fill="url(#b${c1.slice(1)}${c2.slice(1)})" stroke="${stroke}" stroke-width="2"><rect x="4" y="14" width="152" height="18" rx="4"/><path d="M70 30 L52 66 L66 68 L78 36Z"/><path d="M90 30 L108 66 L94 68 L82 36Z"/><rect x="66" y="8" width="28" height="30" rx="6"/></g></svg>`;
+}
+function viewTaekwondo() {
+  const V = TKD.vocab;
+  return `<section class="hero tk-hero"><div style="position:relative"><span class="pill">🥋 Je suis débutant · ceinture blanche</span>
+    <h1>Le monde du taekwondo</h1>
+    <p>Cette année, je découvre le <b>taekwondo</b>, un art martial qui vient de <b>Corée</b>. On y apprend des coups de pied spectaculaires, mais surtout le <b>respect</b>, la <b>concentration</b> et la <b>maîtrise de soi</b>. En tant que débutant, je découvre le vocabulaire essentiel en <b>coréen</b> : viens l'apprendre avec moi !</p>
+    <div class="row mt"><a class="btn y" href="#/jeu/taekwondo">🥋 Quiz du taekwondo</a><a class="btn w" href="javascript:void(0)" data-jump="tk-vocab">🇰🇷 Le vocabulaire coréen</a><a class="btn w" href="javascript:void(0)" data-jump="tk-belts">🎗️ Les ceintures</a></div></div>
+    <div style="position:relative">${tkPhoto("hero")}</div></section>
+
+  <section class="section"><div class="grid">
+    <div class="card c-red"><div class="big-emo">🇰🇷</div><h3>Un art martial coréen</h3><p>« Tae » = le pied, « kwon » = le poing, « do » = la voie. Le nom « taekwondo » a été choisi en Corée en 1955.</p></div>
+    <div class="card c-yellow"><div class="big-emo">🏅</div><h3>Un sport olympique</h3><p>Le taekwondo est aux Jeux olympiques depuis Sydney 2000. Aux Jeux de Paris 2024, les combats ont eu lieu au Grand Palais !</p></div>
+    <div class="card c-blue"><div class="big-emo">🙇</div><h3>Le salut</h3><p>On salue en entrant dans le dojang, en saluant le maître et avant chaque exercice avec un partenaire. Le respect avant tout !</p></div>
+    <div class="card c-green"><div class="big-emo">🦶</div><h3>Les jambes avant tout</h3><p>Le taekwondo est célèbre pour ses coups de pied variés, rapides et spectaculaires, souvent donnés en sautant ou en tournant.</p></div>
+  </div></section>
+
+  <section class="section"><h2>👕 Ma tenue et ma salle</h2><div class="grid big">
+    <div class="card">${tkPhoto("dobok")}<h3>Le dobok (도복)</h3><p>La tenue blanche, avec une veste croisée en V. On la noue avec la ceinture (le « ti »).</p></div>
+    <div class="card">${tkPhoto("dojang")}<h3>Le dojang (도장)</h3><p>La salle d'entraînement, avec des tapis pour amortir les chutes. On y entre pieds nus, et on salue.</p></div>
+    <div class="card">${tkPhoto("entrainement")}<h3>À l'entraînement</h3><p>Échauffement, souplesse, techniques, poomsae… On apprend en répétant les mouvements avec le maître (sabeom-nim).</p></div>
+  </div></section>
+
+  <section class="section" id="tk-techniques"><h2>🦶 Les techniques en images</h2><div class="grid big">${TKD.techniques.map(t => `<div class="card">${tkPhoto(t.photo)}<span class="pill r">${esc(t.nom)}</span><h3>${esc(t.fr)}</h3><p>${esc(t.txt)}</p></div>`).join("")}</div></section>
+
+  <section class="section" id="tk-vocab"><h2>🇰🇷 Mon vocabulaire de débutant en coréen</h2><p class="muted">Clique sur une carte pour entendre le mot (voix de ton appareil), puis répète-le comme au dojang !</p>
+    ${Object.entries(V).map(([th, ws]) => `<h3 class="mt">${th}</h3><div class="wordgrid">${ws.map((w, i) => `<button class="word" data-ko="${esc(w[0])}"><span class="e">${w[3]}</span><b class="tw">${esc(w[0])}</b><span class="py">« ${esc(w[1])} »</span><span class="muted">${esc(w[2])}</span><span class="spk">🔊</span></button>`).join("")}</div>`).join("")}
+  </section>
+
+  <section class="section" id="tk-belts"><h2>🎗️ Les ceintures, de la blanche à la noire</h2>
+    <p>Chaque ceinture montre le chemin parcouru. On passe un examen (on dit un « passage de grade ») pour changer de couleur. Avant la ceinture noire, les grades s'appellent des <b>keup</b> ; à partir de la noire, ce sont des <b>dan</b>. <span class="muted">Les couleurs intermédiaires peuvent varier selon les clubs.</span></p>
+    <div class="belts">${TKD.ceintures.map((b, i) => `<div class="belt ${i === 0 ? "me" : ""}">${i === 0 ? `<span class="pill y">⭐ C'est moi !</span>` : ""}${beltSVG(b.col)}<b>${esc(b.nom)}</b><small>${esc(b.grade)}</small>${b.txt ? `<p>${esc(b.txt)}</p>` : ""}</div>`).join("")}</div>
+  </section>
+
+  <section class="section"><h2>🏆 Le taekwondo en compétition</h2><div class="grid big">
+    <div class="card">${tkPhoto("tete")}<h3>Le combat (kyorugi)</h3><p>Casque, plastron électronique et chaussettes à capteurs comptent les points automatiquement. Un coup de pied à la tête vaut plus de points qu'un coup au plastron.</p></div>
+    <div class="card">${tkPhoto("jo")}<h3>Les Jeux olympiques de Paris 2024</h3><p>Le podium de la catégorie des moins de 58 kg chez les hommes, au Grand Palais.</p></div>
+    <div class="card">${tkPhoto("kyeokpa")}<h3>Les démonstrations</h3><p>Sauts acrobatiques, poomsae et casse de planches : les démonstrations de taekwondo sont impressionnantes !</p></div>
+  </div></section>
+
+  <section class="section"><div class="card c-purple"><h2>🧠 Les valeurs du taekwondoïste</h2><div class="grid">
+    <div><b>🙇 La politesse</b><br>Je salue, je dis bonjour et merci.</div><div><b>🤝 Le respect</b><br>Je respecte mon maître et mes partenaires.</div>
+    <div><b>💪 La persévérance</b><br>Je n'abandonne pas, même quand c'est difficile.</div><div><b>🧘 La maîtrise de soi</b><br>Je contrôle mes gestes et ma colère.</div>
+  </div></div></section>`;
+}
+function bindTaekwondo() {
+  app.querySelectorAll("[data-ko]").forEach(b => b.onclick = () => { stopAudio(); speakFallback(b.dataset.ko, "ko"); b.classList.add("playing"); setTimeout(() => b.classList.remove("playing"), 1200); });
+  app.querySelectorAll("[data-jump]").forEach(a => a.onclick = () => { const t = document.getElementById(a.dataset.jump); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 120, behavior: "smooth" }); });
+}
+
+/* ---------------- EN DIRECT : date, heure, Lune, coucher du Soleil (Marseille) ---------------- */
+const MRS = { lat: 43.2965, lon: 5.3698 };
+function sunTimes(date, lat, lon) {
+  const rad = Math.PI / 180, J1970 = 2440588, J2000 = 2451545, dayMs = 864e5, e = rad * 23.4397;
+  const toJ = d => d.valueOf() / dayMs - 0.5 + J1970, fromJ = j => new Date((j + 0.5 - J1970) * dayMs), toDays = d => toJ(d) - J2000;
+  const d = toDays(date), lw = rad * -lon, phi = rad * lat;
+  const n = Math.round(d - 0.0009 - lw / (2 * Math.PI));
+  const ds = 0.0009 + lw / (2 * Math.PI) + n;
+  const M = rad * (357.5291 + 0.98560028 * ds);
+  const C = rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M));
+  const L = M + C + rad * 102.9372 + Math.PI;
+  const dec = Math.asin(Math.sin(e) * Math.sin(L));
+  const Jnoon = J2000 + ds + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+  const h = -0.833 * rad;
+  const w = Math.acos((Math.sin(h) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec)));
+  const Jset = J2000 + (0.0009 + (w + lw) / (2 * Math.PI) + n) + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+  const Jrise = Jnoon - (Jset - Jnoon);
+  return { rise: fromJ(Jrise), set: fromJ(Jset) };
+}
+const PARIS = { timeZone: "Europe/Paris" };
+const fmtT = d => d.toLocaleTimeString("fr-FR", { ...PARIS, hour: "2-digit", minute: "2-digit" });
+function liveHTML() {
+  const now = new Date(), a = moonAge(now), ph = phaseName(a), s = sunTimes(now, MRS.lat, MRS.lon);
+  const pct = Math.round((1 - Math.cos(2 * Math.PI * a / SYN)) / 2 * 100);
+  const date = now.toLocaleDateString("fr-FR", { ...PARIS, weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const time = now.toLocaleTimeString("fr-FR", { ...PARIS, hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  return `<span>📅 <b>${date}</b></span><span>🕒 <b>${time}</b></span>
+    <a href="#/astro/lune"><span class="mini-moon">${moonSVG(a, 9)}</span> <b>${ph.nom}</b> (${pct} %)</a>
+    <span>🌅 Lever : <b>${fmtT(s.rise)}</b></span><span>🌇 Coucher du Soleil : <b>${fmtT(s.set)}</b> <small>à Marseille</small></span>`;
+}
+function startLive() { const el = document.getElementById("live"); if (!el) return; const tick = () => { el.innerHTML = liveHTML(); }; tick(); setInterval(tick, 1000); }
+
 /* ---------------- routeur ---------------- */
 function route() {
   if (window.__stopRace) { window.__stopRace(); window.__stopRace = null; }
@@ -973,13 +1104,14 @@ function route() {
   else if (a === "cours") app.innerHTML = viewCours(b, c);
   else if (a === "chap") { app.innerHTML = viewChapter(b); bindChapter(b); const ch = byId[b]; nav = ch && ch.level === "astro" ? "astro" : ch && ch.level === "atlas" ? "geo" : "cours"; }
   else if (a === "jeux") app.innerHTML = viewJeux();
-  else if (a === "jeu") { app.innerHTML = viewJeu(b); startGame(b, document.getElementById("game")); nav = b && b.startsWith("astro") ? "astro" : b && b.startsWith("garage") ? "garage" : b === "devine-langue" ? "langues" : ["poesie", "auteurs", "morales", "poesie-fable"].includes(b) ? "poesie" : "jeux"; }
+  else if (a === "jeu") { app.innerHTML = viewJeu(b); startGame(b, document.getElementById("game")); nav = b && b.startsWith("astro") ? "astro" : b && b.startsWith("garage") ? "garage" : b === "devine-langue" ? "langues" : b === "taekwondo" ? "taekwondo" : ["poesie", "auteurs", "morales", "poesie-fable"].includes(b) ? "poesie" : "jeux"; }
   else if (a === "astro" && b === "lune") { app.innerHTML = viewMoon(); bindMoon(); nav = "astro"; }
   else if (a === "astro") { app.innerHTML = viewAstro(); bindAstro(); }
   else if (a === "geo") { app.innerHTML = viewGeo(); bindGeo(); }
   else if (a === "garage") app.innerHTML = viewGarage();
   else if (a === "poesie") { app.innerHTML = viewPoesie(b); bindPoesie(); }
   else if (a === "langues") app.innerHTML = viewLangues();
+  else if (a === "taekwondo") { app.innerHTML = viewTaekwondo(); bindTaekwondo(); }
   else if (a === "qchap") { const ch = byId[b]; app.innerHTML = `<div class="crumbs"><a href="#/chap/${b}">⬅️ ${ch ? esc(ch.title) : ""}</a></div><div id="game"></div>`; runChapQuiz(document.getElementById("game"), b); nav = ch && ch.level === "astro" ? "astro" : "cours"; }
   else if (a === "langue" && c === "fiche") { app.innerHTML = viewFiche(b, parts[3]); bindFiche(b, parts[3]); nav = "langues"; }
   else if (a === "langue") { app.innerHTML = viewLangue(b); const h = document.getElementById("hello"); if (h) h.onclick = () => playAudio(`audio/${b}/salut-0.mp3`, langOf(b).bonjour, b); nav = "langues"; }
@@ -993,4 +1125,5 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 route();
+startLive();
 })();

@@ -3,93 +3,94 @@ window.LANGS = [
   { code: "en", nom: "Anglais", natif: "English", flag: "royaume-uni", bonjour: "Hello!", info: "L'anglais est parlé dans le monde entier : au Royaume-Uni, aux États-Unis, au Canada, en Australie, en Inde…", astuce: "En anglais, l'adjectif se place AVANT le nom : a blue car (une voiture bleue)." },
   { code: "es", nom: "Espagnol", natif: "Español", flag: "espagne", bonjour: "¡Hola!", info: "L'espagnol est parlé en Espagne et dans presque toute l'Amérique du Sud : Mexique, Argentine, Colombie, Chili, Pérou…", astuce: "En espagnol, les questions et les exclamations ont un point à l'envers au début : ¿Cómo estás? ¡Hola!" },
   { code: "it", nom: "Italien", natif: "Italiano", flag: "italie", bonjour: "Ciao!", info: "L'italien est parlé en Italie et en Suisse. C'est la langue de la pizza, des pâtes… et des Lamborghini !", astuce: "En italien, beaucoup de mots se terminent par une voyelle : macchina, stella, gatto." },
-  { code: "pt", nom: "Portugais", natif: "Português", flag: "bresil", bonjour: "Olá!", info: "Le portugais est parlé au Portugal, au Brésil, en Angola, au Mozambique… La voix de ce site a l'accent du Brésil.", astuce: "Le « ão » se prononce un peu comme « an » dans le nez : pão (pain), avião (avion)." },
+  { code: "ar", nom: "Arabe littéraire", natif: "العربية", flag: "arabe.svg", rtl: true, bonjour: "مَرْحَبًا", info: "L'arabe littéraire (on dit aussi arabe standard) est compris dans plus de 20 pays, de l'Algérie à l'Arabie saoudite. C'est la langue des livres, de l'école et des journaux. Il s'écrit de droite à gauche !", astuce: "Les petits signes au-dessus et au-dessous des lettres (les voyelles courtes, ou « harakat ») aident à bien prononcer. Les lettres changent de forme selon leur place dans le mot." },
+  { code: "dz", nom: "Arabe algérien", natif: "الدارجة الجزائرية", flag: "algerie", rtl: true, bonjour: "صباح الخير", info: "L'arabe algérien, la « derja », est la langue de tous les jours en Algérie. Il mélange l'arabe avec des mots berbères, français et espagnols : on dit « tonobil » pour voiture et « bisklit » pour vélo !", astuce: "En derja écrite en lettres latines, le chiffre 3 remplace un son qui n'existe pas en français (la lettre ع), comme dans « 3achra » (dix)." },
   { code: "zh", nom: "Chinois", natif: "中文", flag: "chine", bonjour: "你好！", info: "Le chinois (mandarin) est la langue la plus parlée au monde ! Il s'écrit avec des caractères. Le pinyin (lettres latines) aide à le prononcer.", astuce: "Le chinois a 4 tons : la même syllabe « ma » peut vouloir dire maman (mā) ou cheval (mǎ) selon la mélodie !" }
 ];
 
-/* Mots : [emoji, français, en, es, it, pt, [chinois, pinyin]] */
+/* Mots : [emoji, français, en, es, it, [arabe, translittération], [derja, en lettres latines], [chinois, pinyin]] */
 window.THEMES = [
   { id: "salut", titre: "Bonjour et politesse", emo: "👋", niveau: 1, mots: [
-    ["👋", "bonjour", "hello", "hola", "buongiorno", "bom dia", ["你好", "nǐ hǎo"]],
-    ["🚪", "au revoir", "goodbye", "adiós", "arrivederci", "tchau", ["再见", "zàijiàn"]],
-    ["🙏", "merci", "thank you", "gracias", "grazie", "obrigado", ["谢谢", "xièxie"]],
-    ["🥺", "s'il te plaît", "please", "por favor", "per favore", "por favor", ["请", "qǐng"]],
-    ["✅", "oui", "yes", "sí", "sì", "sim", ["是的", "shì de"]],
-    ["❌", "non", "no", "no", "no", "não", ["不是", "bú shì"]],
-    ["🙇", "pardon", "sorry", "perdón", "scusa", "desculpa", ["对不起", "duìbuqǐ"]],
-    ["🌙", "bonne nuit", "good night", "buenas noches", "buonanotte", "boa noite", ["晚安", "wǎn'ān"]]
+    ["👋", "bonjour", "hello", "hola", "buongiorno", ["صَبَاحُ الْخَيْرِ", "ṣabāḥu l-khayr"], ["صباح الخير", "sbah el khir"], ["你好", "nǐ hǎo"]],
+    ["🚪", "au revoir", "goodbye", "adiós", "arrivederci", ["مَعَ السَّلَامَةِ", "maʿa s-salāma"], ["بسلامة", "bslama"], ["再见", "zàijiàn"]],
+    ["🙏", "merci", "thank you", "gracias", "grazie", ["شُكْرًا", "shukran"], ["صحّيت", "sahhit"], ["谢谢", "xièxie"]],
+    ["🥺", "s'il te plaît", "please", "por favor", "per favore", ["مِنْ فَضْلِكَ", "min faḍlik"], ["الله يخلّيك", "Allah ykhallik"], ["请", "qǐng"]],
+    ["✅", "oui", "yes", "sí", "sì", ["نَعَمْ", "naʿam"], ["واه", "wah"], ["是的", "shì de"]],
+    ["❌", "non", "no", "no", "no", ["لَا", "lā"], ["لالا", "lala"], ["不是", "bú shì"]],
+    ["🙇", "pardon", "sorry", "perdón", "scusa", ["آسِفٌ", "āsif"], ["سمحلي", "smahli"], ["对不起", "duìbuqǐ"]],
+    ["🌙", "bonne nuit", "good night", "buenas noches", "buonanotte", ["تُصْبِحُ عَلَى خَيْرٍ", "tuṣbiḥu ʿalā khayr"], ["تصبح على خير", "tesbah 3la khir"], ["晚安", "wǎn'ān"]]
   ]},
   { id: "nombres", titre: "Les nombres de 1 à 10", emo: "🔢", niveau: 1, mots: [
-    ["1️⃣", "un", "one", "uno", "uno", "um", ["一", "yī"]], ["2️⃣", "deux", "two", "dos", "due", "dois", ["二", "èr"]],
-    ["3️⃣", "trois", "three", "tres", "tre", "três", ["三", "sān"]], ["4️⃣", "quatre", "four", "cuatro", "quattro", "quatro", ["四", "sì"]],
-    ["5️⃣", "cinq", "five", "cinco", "cinque", "cinco", ["五", "wǔ"]], ["6️⃣", "six", "six", "seis", "sei", "seis", ["六", "liù"]],
-    ["7️⃣", "sept", "seven", "siete", "sette", "sete", ["七", "qī"]], ["8️⃣", "huit", "eight", "ocho", "otto", "oito", ["八", "bā"]],
-    ["9️⃣", "neuf", "nine", "nueve", "nove", "nove", ["九", "jiǔ"]], ["🔟", "dix", "ten", "diez", "dieci", "dez", ["十", "shí"]]
+    ["1️⃣", "un", "one", "uno", "uno", ["وَاحِد", "wāḥid"], ["واحد", "wahed"], ["一", "yī"]], ["2️⃣", "deux", "two", "dos", "due", ["اِثْنَان", "ithnān"], ["زوج", "zouj"], ["二", "èr"]],
+    ["3️⃣", "trois", "three", "tres", "tre", ["ثَلَاثَة", "thalātha"], ["ثلاثة", "tlata"], ["三", "sān"]], ["4️⃣", "quatre", "four", "cuatro", "quattro", ["أَرْبَعَة", "arbaʿa"], ["ربعة", "rab3a"], ["四", "sì"]],
+    ["5️⃣", "cinq", "five", "cinco", "cinque", ["خَمْسَة", "khamsa"], ["خمسة", "khamsa"], ["五", "wǔ"]], ["6️⃣", "six", "six", "seis", "sei", ["سِتَّة", "sitta"], ["ستّة", "setta"], ["六", "liù"]],
+    ["7️⃣", "sept", "seven", "siete", "sette", ["سَبْعَة", "sabʿa"], ["سبعة", "seb3a"], ["七", "qī"]], ["8️⃣", "huit", "eight", "ocho", "otto", ["ثَمَانِيَة", "thamāniya"], ["ثمنية", "tmenya"], ["八", "bā"]],
+    ["9️⃣", "neuf", "nine", "nueve", "nove", ["تِسْعَة", "tisʿa"], ["تسعة", "tes3a"], ["九", "jiǔ"]], ["🔟", "dix", "ten", "diez", "dieci", ["عَشَرَة", "ʿashara"], ["عشرة", "3achra"], ["十", "shí"]]
   ]},
   { id: "couleurs", titre: "Les couleurs", emo: "🎨", niveau: 1, mots: [
-    ["🔴", "rouge", "red", "rojo", "rosso", "vermelho", ["红色", "hóngsè"]], ["🔵", "bleu", "blue", "azul", "blu", "azul", ["蓝色", "lánsè"]],
-    ["🟢", "vert", "green", "verde", "verde", "verde", ["绿色", "lǜsè"]], ["🟡", "jaune", "yellow", "amarillo", "giallo", "amarelo", ["黄色", "huángsè"]],
-    ["⚫", "noir", "black", "negro", "nero", "preto", ["黑色", "hēisè"]], ["⚪", "blanc", "white", "blanco", "bianco", "branco", ["白色", "báisè"]],
-    ["🟠", "orange", "orange", "naranja", "arancione", "laranja", ["橙色", "chéngsè"]], ["🩷", "rose", "pink", "rosa", "rosa", "rosa", ["粉色", "fěnsè"]]
+    ["🔴", "rouge", "red", "rojo", "rosso", ["أَحْمَر", "aḥmar"], ["حمر", "hmar"], ["红色", "hóngsè"]], ["🔵", "bleu", "blue", "azul", "blu", ["أَزْرَق", "azraq"], ["زرق", "zreq"], ["蓝色", "lánsè"]],
+    ["🟢", "vert", "green", "verde", "verde", ["أَخْضَر", "akhḍar"], ["خضر", "khdar"], ["绿色", "lǜsè"]], ["🟡", "jaune", "yellow", "amarillo", "giallo", ["أَصْفَر", "aṣfar"], ["صفر", "sfar"], ["黄色", "huángsè"]],
+    ["⚫", "noir", "black", "negro", "nero", ["أَسْوَد", "aswad"], ["كحل", "k7al"], ["黑色", "hēisè"]], ["⚪", "blanc", "white", "blanco", "bianco", ["أَبْيَض", "abyaḍ"], ["بيض", "byed"], ["白色", "báisè"]],
+    ["🟠", "orange", "orange", "naranja", "arancione", ["بُرْتُقَالِيّ", "burtuqālī"], ["أورونج", "orange"], ["橙色", "chéngsè"]], ["🩷", "rose", "pink", "rosa", "rosa", ["وَرْدِيّ", "wardī"], ["روز", "rose"], ["粉色", "fěnsè"]]
   ]},
   { id: "famille", titre: "La famille", emo: "👨‍👩‍👦", niveau: 2, mots: [
-    ["👩", "maman", "mum", "mamá", "mamma", "mamãe", ["妈妈", "māma"]], ["👨", "papa", "dad", "papá", "papà", "papai", ["爸爸", "bàba"]],
-    ["👦", "frère", "brother", "hermano", "fratello", "irmão", ["哥哥", "gēge"]], ["👧", "sœur", "sister", "hermana", "sorella", "irmã", ["姐姐", "jiějie"]],
-    ["👵", "grand-mère", "grandma", "abuela", "nonna", "avó", ["奶奶", "nǎinai"]], ["👴", "grand-père", "grandpa", "abuelo", "nonno", "avô", ["爷爷", "yéye"]],
-    ["👶", "bébé", "baby", "bebé", "bebè", "bebê", ["宝宝", "bǎobao"]], ["🤝", "ami", "friend", "amigo", "amico", "amigo", ["朋友", "péngyou"]]
+    ["👩", "maman", "mum", "mamá", "mamma", ["أُمِّي", "ummī"], ["يمّا", "yemma"], ["妈妈", "māma"]], ["👨", "papa", "dad", "papá", "papà", ["أَبِي", "abī"], ["بابا", "baba"], ["爸爸", "bàba"]],
+    ["👦", "frère", "brother", "hermano", "fratello", ["أَخِي", "akhī"], ["خويا", "khouya"], ["哥哥", "gēge"]], ["👧", "sœur", "sister", "hermana", "sorella", ["أُخْتِي", "ukhtī"], ["ختي", "khti"], ["姐姐", "jiějie"]],
+    ["👵", "grand-mère", "grandma", "abuela", "nonna", ["جَدَّتِي", "jaddatī"], ["جدّتي", "jeddati"], ["奶奶", "nǎinai"]], ["👴", "grand-père", "grandpa", "abuelo", "nonno", ["جَدِّي", "jaddī"], ["جدّي", "jeddi"], ["爷爷", "yéye"]],
+    ["👶", "bébé", "baby", "bebé", "bebè", ["رَضِيع", "raḍīʿ"], ["بيبي", "bébé"], ["宝宝", "bǎobao"]], ["🤝", "ami", "friend", "amigo", "amico", ["صَدِيق", "ṣadīq"], ["صاحبي", "sahbi"], ["朋友", "péngyou"]]
   ]},
   { id: "animaux", titre: "Les animaux", emo: "🐾", niveau: 2, mots: [
-    ["🐱", "chat", "cat", "gato", "gatto", "gato", ["猫", "māo"]], ["🐶", "chien", "dog", "perro", "cane", "cachorro", ["狗", "gǒu"]],
-    ["🐦", "oiseau", "bird", "pájaro", "uccello", "pássaro", ["鸟", "niǎo"]], ["🐟", "poisson", "fish", "pez", "pesce", "peixe", ["鱼", "yú"]],
-    ["🐴", "cheval", "horse", "caballo", "cavallo", "cavalo", ["马", "mǎ"]], ["🐰", "lapin", "rabbit", "conejo", "coniglio", "coelho", ["兔子", "tùzi"]],
-    ["🦁", "lion", "lion", "león", "leone", "leão", ["狮子", "shīzi"]], ["🐘", "éléphant", "elephant", "elefante", "elefante", "elefante", ["大象", "dàxiàng"]]
+    ["🐱", "chat", "cat", "gato", "gatto", ["قِطّ", "qiṭṭ"], ["قطّ", "qatt"], ["猫", "māo"]], ["🐶", "chien", "dog", "perro", "cane", ["كَلْب", "kalb"], ["كلب", "kelb"], ["狗", "gǒu"]],
+    ["🐦", "oiseau", "bird", "pájaro", "uccello", ["طَائِر", "ṭāʾir"], ["طير", "tir"], ["鸟", "niǎo"]], ["🐟", "poisson", "fish", "pez", "pesce", ["سَمَكَة", "samaka"], ["حوت", "hout"], ["鱼", "yú"]],
+    ["🐴", "cheval", "horse", "caballo", "cavallo", ["حِصَان", "ḥiṣān"], ["عود", "3oud"], ["马", "mǎ"]], ["🐰", "lapin", "rabbit", "conejo", "coniglio", ["أَرْنَب", "arnab"], ["قنينة", "qnina"], ["兔子", "tùzi"]],
+    ["🦁", "lion", "lion", "león", "leone", ["أَسَد", "asad"], ["سبع", "sbe3"], ["狮子", "shīzi"]], ["🐘", "éléphant", "elephant", "elefante", "elefante", ["فِيل", "fīl"], ["فيل", "fil"], ["大象", "dàxiàng"]]
   ]},
   { id: "manger", titre: "À table !", emo: "🍎", niveau: 2, mots: [
-    ["🍎", "pomme", "apple", "manzana", "mela", "maçã", ["苹果", "píngguǒ"]], ["🍌", "banane", "banana", "plátano", "banana", "banana", ["香蕉", "xiāngjiāo"]],
-    ["🍞", "pain", "bread", "pan", "pane", "pão", ["面包", "miànbāo"]], ["🧀", "fromage", "cheese", "queso", "formaggio", "queijo", ["奶酪", "nǎilào"]],
-    ["🥛", "lait", "milk", "leche", "latte", "leite", ["牛奶", "niúnǎi"]], ["💧", "eau", "water", "agua", "acqua", "água", ["水", "shuǐ"]],
-    ["🍰", "gâteau", "cake", "pastel", "torta", "bolo", ["蛋糕", "dàngāo"]], ["🍓", "fraise", "strawberry", "fresa", "fragola", "morango", ["草莓", "cǎoméi"]]
+    ["🍎", "pomme", "apple", "manzana", "mela", ["تُفَّاحَة", "tuffāḥa"], ["تفّاح", "teffah"], ["苹果", "píngguǒ"]], ["🍌", "banane", "banana", "plátano", "banana", ["مَوْزَة", "mawza"], ["بنان", "banane"], ["香蕉", "xiāngjiāo"]],
+    ["🍞", "pain", "bread", "pan", "pane", ["خُبْز", "khubz"], ["خبز", "khobz"], ["面包", "miànbāo"]], ["🧀", "fromage", "cheese", "queso", "formaggio", ["جُبْن", "jubn"], ["فرماج", "fromage"], ["奶酪", "nǎilào"]],
+    ["🥛", "lait", "milk", "leche", "latte", ["حَلِيب", "ḥalīb"], ["حليب", "hlib"], ["牛奶", "niúnǎi"]], ["💧", "eau", "water", "agua", "acqua", ["مَاء", "māʾ"], ["ما", "ma"], ["水", "shuǐ"]],
+    ["🍰", "gâteau", "cake", "pastel", "torta", ["كَعْكَة", "kaʿka"], ["ڨاطو", "gato"], ["蛋糕", "dàngāo"]], ["🍓", "fraise", "strawberry", "fresa", "fragola", ["فَرَاوِلَة", "farāwila"], ["فريز", "fraise"], ["草莓", "cǎoméi"]]
   ]},
   { id: "espace", titre: "L'espace", emo: "🚀", niveau: 2, mots: [
-    ["☀️", "soleil", "sun", "sol", "sole", "sol", ["太阳", "tàiyáng"]], ["🌙", "lune", "moon", "luna", "luna", "lua", ["月亮", "yuèliang"]],
-    ["⭐", "étoile", "star", "estrella", "stella", "estrela", ["星星", "xīngxing"]], ["🪐", "planète", "planet", "planeta", "pianeta", "planeta", ["行星", "xíngxīng"]],
-    ["🌍", "Terre", "Earth", "Tierra", "Terra", "Terra", ["地球", "dìqiú"]], ["🚀", "fusée", "rocket", "cohete", "razzo", "foguete", ["火箭", "huǒjiàn"]],
-    ["☄️", "comète", "comet", "cometa", "cometa", "cometa", ["彗星", "huìxīng"]], ["👩‍🚀", "astronaute", "astronaut", "astronauta", "astronauta", "astronauta", ["宇航员", "yǔhángyuán"]]
+    ["☀️", "soleil", "sun", "sol", "sole", ["شَمْس", "shams"], ["شمس", "chems"], ["太阳", "tàiyáng"]], ["🌙", "lune", "moon", "luna", "luna", ["قَمَر", "qamar"], ["قمر", "qmar"], ["月亮", "yuèliang"]],
+    ["⭐", "étoile", "star", "estrella", "stella", ["نَجْمَة", "najma"], ["نجمة", "nejma"], ["星星", "xīngxing"]], ["🪐", "planète", "planet", "planeta", "pianeta", ["كَوْكَب", "kawkab"], ["كوكب", "kawkab"], ["行星", "xíngxīng"]],
+    ["🌍", "Terre", "Earth", "Tierra", "Terra", ["الْأَرْض", "al-arḍ"], ["الأرض", "l'ard"], ["地球", "dìqiú"]], ["🚀", "fusée", "rocket", "cohete", "razzo", ["صَارُوخ", "ṣārūkh"], ["فيزي", "fusée"], ["火箭", "huǒjiàn"]],
+    ["☄️", "comète", "comet", "cometa", "cometa", ["مُذَنَّب", "mudhannab"], ["كوميت", "comète"], ["彗星", "huìxīng"]], ["👩‍🚀", "astronaute", "astronaut", "astronauta", "astronauta", ["رَائِدُ فَضَاء", "rāʾidu faḍāʾ"], ["أسترونوت", "astronaute"], ["宇航员", "yǔhángyuán"]]
   ]},
   { id: "transports", titre: "Les transports", emo: "🚗", niveau: 2, mots: [
-    ["🚗", "voiture", "car", "coche", "macchina", "carro", ["汽车", "qìchē"]], ["🚌", "bus", "bus", "autobús", "autobus", "ônibus", ["公共汽车", "gōnggòng qìchē"]],
-    ["🚲", "vélo", "bike", "bicicleta", "bicicletta", "bicicleta", ["自行车", "zìxíngchē"]], ["🚂", "train", "train", "tren", "treno", "trem", ["火车", "huǒchē"]],
-    ["✈️", "avion", "plane", "avión", "aereo", "avião", ["飞机", "fēijī"]], ["⛵", "bateau", "boat", "barco", "barca", "barco", ["船", "chuán"]],
-    ["🛞", "roue", "wheel", "rueda", "ruota", "roda", ["轮子", "lúnzi"]], ["🛣️", "route", "road", "carretera", "strada", "estrada", ["路", "lù"]]
+    ["🚗", "voiture", "car", "coche", "macchina", ["سَيَّارَة", "sayyāra"], ["طونوبيل", "tonobil"], ["汽车", "qìchē"]], ["🚌", "bus", "bus", "autobús", "autobus", ["حَافِلَة", "ḥāfila"], ["كار", "kar"], ["公共汽车", "gōnggòng qìchē"]],
+    ["🚲", "vélo", "bike", "bicicleta", "bicicletta", ["دَرَّاجَة", "darrāja"], ["بيسكليت", "bisklit"], ["自行车", "zìxíngchē"]], ["🚂", "train", "train", "tren", "treno", ["قِطَار", "qiṭār"], ["تران", "tran"], ["火车", "huǒchē"]],
+    ["✈️", "avion", "plane", "avión", "aereo", ["طَائِرَة", "ṭāʾira"], ["طيّارة", "tiyyara"], ["飞机", "fēijī"]], ["⛵", "bateau", "boat", "barco", "barca", ["سَفِينَة", "safīna"], ["بابور", "babour"], ["船", "chuán"]],
+    ["🛞", "roue", "wheel", "rueda", "ruota", ["عَجَلَة", "ʿajala"], ["رويدة", "rwida"], ["轮子", "lúnzi"]], ["🛣️", "route", "road", "carretera", "strada", ["طَرِيق", "ṭarīq"], ["طريق", "triq"], ["路", "lù"]]
   ]},
   { id: "jours", titre: "Les jours de la semaine", emo: "📅", niveau: 2, mots: [
-    ["1️⃣", "lundi", "Monday", "lunes", "lunedì", "segunda-feira", ["星期一", "xīngqīyī"]], ["2️⃣", "mardi", "Tuesday", "martes", "martedì", "terça-feira", ["星期二", "xīngqī'èr"]],
-    ["3️⃣", "mercredi", "Wednesday", "miércoles", "mercoledì", "quarta-feira", ["星期三", "xīngqīsān"]], ["4️⃣", "jeudi", "Thursday", "jueves", "giovedì", "quinta-feira", ["星期四", "xīngqīsì"]],
-    ["5️⃣", "vendredi", "Friday", "viernes", "venerdì", "sexta-feira", ["星期五", "xīngqīwǔ"]], ["6️⃣", "samedi", "Saturday", "sábado", "sabato", "sábado", ["星期六", "xīngqīliù"]],
-    ["7️⃣", "dimanche", "Sunday", "domingo", "domenica", "domingo", ["星期天", "xīngqītiān"]]
+    ["1️⃣", "lundi", "Monday", "lunes", "lunedì", ["الِاثْنَيْن", "al-ithnayn"], ["الثنين", "letnin"], ["星期一", "xīngqīyī"]], ["2️⃣", "mardi", "Tuesday", "martes", "martedì", ["الثُّلَاثَاء", "ath-thulāthāʾ"], ["الثلاثاء", "tlata"], ["星期二", "xīngqī'èr"]],
+    ["3️⃣", "mercredi", "Wednesday", "miércoles", "mercoledì", ["الْأَرْبِعَاء", "al-arbiʿāʾ"], ["الربعاء", "larb3a"], ["星期三", "xīngqīsān"]], ["4️⃣", "jeudi", "Thursday", "jueves", "giovedì", ["الْخَمِيس", "al-khamīs"], ["الخميس", "lekhmis"], ["星期四", "xīngqīsì"]],
+    ["5️⃣", "vendredi", "Friday", "viernes", "venerdì", ["الْجُمُعَة", "al-jumuʿa"], ["الجمعة", "ldjem3a"], ["星期五", "xīngqīwǔ"]], ["6️⃣", "samedi", "Saturday", "sábado", "sabato", ["السَّبْت", "as-sabt"], ["السبت", "essebt"], ["星期六", "xīngqīliù"]],
+    ["7️⃣", "dimanche", "Sunday", "domingo", "domenica", ["الْأَحَد", "al-aḥad"], ["الحد", "lhed"], ["星期天", "xīngqītiān"]]
   ]}
 ];
 
-/* Phrases : [emoji, français, en, es, it, pt, [chinois (mots séparés par |), pinyin]] */
+/* Phrases : même ordre ; chinois avec les mots séparés par | */
 window.PHRASES = [
   { id: "presenter", titre: "Je me présente", emo: "🙋", niveau: 3, ph: [
-    ["👋", "Bonjour, comment ça va ?", "Hello, how are you?", "Hola, ¿cómo estás?", "Ciao, come stai?", "Olá, como você está?", ["你好|，|你|好|吗|？", "Nǐ hǎo, nǐ hǎo ma?"]],
-    ["😀", "Très bien, merci !", "Very well, thank you!", "¡Muy bien, gracias!", "Molto bene, grazie!", "Muito bem, obrigado!", ["很|好|，|谢谢|！", "Hěn hǎo, xièxie!"]],
-    ["❓", "Comment tu t'appelles ?", "What's your name?", "¿Cómo te llamas?", "Come ti chiami?", "Qual é o seu nome?", ["你|叫|什么|名字|？", "Nǐ jiào shénme míngzi?"]],
-    ["🙋", "Je m'appelle Adam.", "My name is Adam.", "Me llamo Adam.", "Mi chiamo Adam.", "Meu nome é Adam.", ["我|叫|亚当|。", "Wǒ jiào Yàdāng."]],
-    ["🎂", "J'ai huit ans.", "I am eight years old.", "Tengo ocho años.", "Ho otto anni.", "Eu tenho oito anos.", ["我|八|岁|。", "Wǒ bā suì."]],
-    ["🏙️", "J'habite à Marseille.", "I live in Marseille.", "Vivo en Marsella.", "Abito a Marsiglia.", "Eu moro em Marselha.", ["我|住|在|马赛|。", "Wǒ zhù zài Mǎsài."]],
-    ["🏎️", "J'aime les voitures.", "I like cars.", "Me gustan los coches.", "Mi piacciono le macchine.", "Eu gosto de carros.", ["我|喜欢|汽车|。", "Wǒ xǐhuan qìchē."]],
-    ["🔭", "J'adore l'astronomie.", "I love astronomy.", "Me encanta la astronomía.", "Adoro l'astronomia.", "Eu adoro astronomia.", ["我|很|喜欢|天文学|。", "Wǒ hěn xǐhuan tiānwénxué."]]
+    ["👋", "Bonjour, comment ça va ?", "Hello, how are you?", "Hola, ¿cómo estás?", "Ciao, come stai?", ["مَرْحَبًا، كَيْفَ حَالُكَ؟", "Marḥaban, kayfa ḥāluk ?"], ["صباح الخير، واش راك؟", "Sbah el khir, wach rak ?"], ["你好|，|你|好|吗|？", "Nǐ hǎo, nǐ hǎo ma?"]],
+    ["😀", "Très bien, merci !", "Very well, thank you!", "¡Muy bien, gracias!", "Molto bene, grazie!", ["بِخَيْرٍ، شُكْرًا!", "Bi-khayr, shukran !"], ["لاباس، الحمد لله!", "Labas, el hamdoulillah !"], ["很|好|，|谢谢|！", "Hěn hǎo, xièxie!"]],
+    ["❓", "Comment tu t'appelles ?", "What's your name?", "¿Cómo te llamas?", "Come ti chiami?", ["مَا اسْمُكَ؟", "Mā smuk ?"], ["واش اسمك؟", "Wach esmek ?"], ["你|叫|什么|名字|？", "Nǐ jiào shénme míngzi?"]],
+    ["🙋", "Je m'appelle Adam.", "My name is Adam.", "Me llamo Adam.", "Mi chiamo Adam.", ["اِسْمِي آدَم.", "Ismī Ādam."], ["اسمي آدم.", "Esmi Adam."], ["我|叫|亚当|。", "Wǒ jiào Yàdāng."]],
+    ["🎂", "J'ai huit ans.", "I am eight years old.", "Tengo ocho años.", "Ho otto anni.", ["عُمْرِي ثَمَانِي سَنَوَات.", "ʿUmrī thamānī sanawāt."], ["عندي ثمن سنين.", "3andi tmen snin."], ["我|八|岁|。", "Wǒ bā suì."]],
+    ["🏙️", "J'habite à Marseille.", "I live in Marseille.", "Vivo en Marsella.", "Abito a Marsiglia.", ["أَسْكُنُ فِي مَرْسِيلْيَا.", "Askunu fī Marsīliyā."], ["نسكن في مرسيليا.", "Nesken f Marseille."], ["我|住|在|马赛|。", "Wǒ zhù zài Mǎsài."]],
+    ["🏎️", "J'aime les voitures.", "I like cars.", "Me gustan los coches.", "Mi piacciono le macchine.", ["أُحِبُّ السَّيَّارَات.", "Uḥibbu s-sayyārāt."], ["نحب الطونوبيلات.", "Nhebb ettonobilat."], ["我|喜欢|汽车|。", "Wǒ xǐhuan qìchē."]],
+    ["🔭", "J'adore l'astronomie.", "I love astronomy.", "Me encanta la astronomía.", "Adoro l'astronomia.", ["أُحِبُّ عِلْمَ الْفَلَكِ كَثِيرًا.", "Uḥibbu ʿilma l-falaki kathīran."], ["نحب بزاف علم الفلك.", "Nhebb bezzaf 3ilm el falak."], ["我|很|喜欢|天文学|。", "Wǒ hěn xǐhuan tiānwénxué."]]
   ]},
   { id: "ecole", titre: "À l'école", emo: "🏫", niveau: 3, ph: [
-    ["📐", "J'aime les maths.", "I like maths.", "Me gustan las matemáticas.", "Mi piace la matematica.", "Eu gosto de matemática.", ["我|喜欢|数学|。", "Wǒ xǐhuan shùxué."]],
-    ["🤔", "Je ne comprends pas.", "I don't understand.", "No entiendo.", "Non capisco.", "Eu não entendo.", ["我|不|明白|。", "Wǒ bù míngbai."]],
-    ["🔁", "Tu peux répéter, s'il te plaît ?", "Can you repeat, please?", "¿Puedes repetir, por favor?", "Puoi ripetere, per favore?", "Você pode repetir, por favor?", ["请|再|说|一遍|。", "Qǐng zài shuō yí biàn."]],
-    ["🌙", "Où est la Lune ?", "Where is the Moon?", "¿Dónde está la Luna?", "Dov'è la Luna?", "Onde está a Lua?", ["月亮|在|哪里|？", "Yuèliang zài nǎlǐ?"]],
-    ["☀️", "Il fait beau aujourd'hui.", "It's sunny today.", "Hoy hace sol.", "Oggi c'è il sole.", "Hoje está fazendo sol.", ["今天|天气|很|好|。", "Jīntiān tiānqì hěn hǎo."]],
-    ["🎉", "Bravo !", "Well done!", "¡Muy bien!", "Bravo!", "Muito bem!", ["太棒了|！", "Tài bàng le!"]],
-    ["🎂", "Joyeux anniversaire !", "Happy birthday!", "¡Feliz cumpleaños!", "Buon compleanno!", "Feliz aniversário!", ["生日|快乐|！", "Shēngrì kuàilè!"]],
-    ["👋", "À demain !", "See you tomorrow!", "¡Hasta mañana!", "A domani!", "Até amanhã!", ["明天|见|！", "Míngtiān jiàn!"]]
+    ["📐", "J'aime les maths.", "I like maths.", "Me gustan las matemáticas.", "Mi piace la matematica.", ["أُحِبُّ الرِّيَاضِيَّات.", "Uḥibbu r-riyāḍiyyāt."], ["نحب الماط.", "Nhebb el math."], ["我|喜欢|数学|。", "Wǒ xǐhuan shùxué."]],
+    ["🤔", "Je ne comprends pas.", "I don't understand.", "No entiendo.", "Non capisco.", ["لَا أَفْهَمُ.", "Lā afham."], ["ما فهمتش.", "Ma fhemtch."], ["我|不|明白|。", "Wǒ bù míngbai."]],
+    ["🔁", "Tu peux répéter, s'il te plaît ?", "Can you repeat, please?", "¿Puedes repetir, por favor?", "Puoi ripetere, per favore?", ["أَعِدْ مِنْ فَضْلِكَ.", "Aʿid, min faḍlik."], ["عاودلي من فضلك.", "3awedli men fadlek."], ["请|再|说|一遍|。", "Qǐng zài shuō yí biàn."]],
+    ["🌙", "Où est la Lune ?", "Where is the Moon?", "¿Dónde está la Luna?", "Dov'è la Luna?", ["أَيْنَ الْقَمَرُ؟", "Ayna l-qamar ?"], ["وين راه القمر؟", "Win rah el qmar ?"], ["月亮|在|哪里|？", "Yuèliang zài nǎlǐ?"]],
+    ["☀️", "Il fait beau aujourd'hui.", "It's sunny today.", "Hoy hace sol.", "Oggi c'è il sole.", ["الْجَوُّ جَمِيلٌ الْيَوْمَ.", "Al-jawwu jamīlun l-yawm."], ["الجو شباب اليوم.", "El jaw chbab el youm."], ["今天|天气|很|好|。", "Jīntiān tiānqì hěn hǎo."]],
+    ["🎉", "Bravo !", "Well done!", "¡Muy bien!", "Bravo!", ["أَحْسَنْتَ!", "Aḥsanta !"], ["برافو!", "Bravo !"], ["太棒了|！", "Tài bàng le!"]],
+    ["🎂", "Joyeux anniversaire !", "Happy birthday!", "¡Feliz cumpleaños!", "Buon compleanno!", ["عِيدُ مِيلَادٍ سَعِيد!", "ʿĪdu mīlādin saʿīd !"], ["عيد ميلاد سعيد!", "3id milad sa3id !"], ["生日|快乐|！", "Shēngrì kuàilè!"]],
+    ["👋", "À demain !", "See you tomorrow!", "¡Hasta mañana!", "A domani!", ["إِلَى اللِّقَاءِ غَدًا!", "Ilā l-liqāʾi ghadan !"], ["نتلاقاو غدوة!", "Ntlaqaw ghodwa !"], ["明天|见|！", "Míngtiān jiàn!"]]
   ]}
 ];
