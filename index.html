@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le monde d'Adam B.</title>
+<meta name="description" content="Le site d'Adam B., élève de CE2 à Marseille : cours de CE2, CM1 et CM2, activités avec corrigés, quiz, jeux de maths, géographie, astronomie et voitures.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#/"><span class="logo-planet">🪐</span><span>Le monde d'<b>Adam B.</b></span></a>
+  <button class="menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
+  <nav class="nav">
+    <a href="#/" data-nav="accueil"><span>🏠</span>Accueil</a>
+    <a href="#/cours" data-nav="cours"><span>📚</span>Mes cours</a>
+    <a href="#/jeux" data-nav="jeux"><span>🎮</span>Jeux &amp; quiz</a>
+    <a href="#/geo" data-nav="geo"><span>🌍</span>Géographie</a>
+    <a href="#/astro" data-nav="astro"><span>🔭</span>Astronomie</a>
+    <a href="#/garage" data-nav="garage"><span>🏎️</span>Mon garage</a>
+    <a href="#/poesie" data-nav="poesie"><span>📜</span>Poésie</a>
+    <a href="#/etoiles" data-nav="etoiles" class="stars-link"><span>⭐</span><b id="star-count">0</b></a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer class="foot">
+  <p>🪐 Le monde d'Adam B. · un site pour apprendre en s'amusant · <a href="#/credits">Crédits des images</a></p>
+</footer>
+<div id="toast"></div>
+<script src="data-chapters.js"></script>
+<script src="data-flags.js"></script>
+<script src="data-content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
