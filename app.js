@@ -85,7 +85,7 @@ const QUICK = [
   ["🇬🇧", "Anglais", "#/langue/en", "#2563eb"], ["🇪🇸", "Espagnol", "#/langue/es", "#dc2626"], ["🇮🇹", "Italien", "#/langue/it", "#15803d"],
   ["ع", "Arabe littéraire", "#/langue/ar", "#0f766e"], ["🇩🇿", "Arabe algérien", "#/langue/dz", "#047857"], ["🇨🇳", "Chinois", "#/langue/zh", "#b91c1c"],
   ["🎤", "Je répète en anglais", "#/ljeu/en/repete/niv1", "#0891b2"], ["🌍", "Devine la langue", "#/jeu/devine-langue", "#0d9488"], ["📜", "Poésies", "#/poesie", "#c026d3"],
-  ["🦊", "Fables", "#/poesie/fables", "#65a30d"], ["🥋", "Taekwondo", "#/taekwondo", "#b91c1c"], ["🏎️", "Mon garage", "#/garage", "#0f172a"], ["⭐", "Mes étoiles", "#/etoiles", "#ca8a04"]
+  ["🦊", "Fables", "#/poesie/fables", "#65a30d"], ["🎹", "Piano", "#/piano", "#4c1d95"], ["🌍", "Marques de voitures", "#/garage", "#ea580c"], ["🇰🇷", "Coréen", "#/langue/ko", "#1d4ed8"], ["🇸🇪", "Suédois", "#/langue/sv", "#0369a1"], ["🥋", "Taekwondo", "#/taekwondo", "#b91c1c"], ["🏎️", "Mon garage", "#/garage", "#0f172a"], ["⭐", "Mes étoiles", "#/etoiles", "#ca8a04"]
 ];
 
 /* ---------------- ACCUEIL ---------------- */
@@ -208,13 +208,13 @@ function viewChapter(id) {
   <div class="jumps">
     <a class="btn sm" href="javascript:void(0)" data-jump="j-cours">📘 Le cours</a>
     ${c.retiens.length ? `<a class="btn sm y" href="javascript:void(0)" data-jump="j-retiens">⭐ Je retiens</a>` : ""}
-    ${hasEx ? `<a class="btn sm g" href="javascript:void(0)" data-jump="j-ex">✏️ Les activités</a><a class="btn sm r" href="#/qchap/${c.id}">🎯 Mode quiz</a>` : ""}
+    ${hasEx ? `<a class="btn sm g" href="javascript:void(0)" data-jump="j-ex">✏️ Les activités</a><a class="btn sm r" href="#/pas/${c.id}">🪜 Question par question</a><a class="btn sm p" href="#/qchap/${c.id}">🎯 Activité par activité</a>` : ""}
     <a class="btn sm w" href="pdf/${c.pdf}" target="_blank" rel="noopener">📄 Le PDF à imprimer</a>
   </div>
   <section id="j-cours" class="section"><h2>📘 Le cours</h2><div class="pages">${coursePages.map(p => fig(p, "Cours")).join("")}</div></section>
   ${c.retiens.length ? `<section id="j-retiens" class="section"><div class="retiens"><h2>📌 Je retiens</h2><ul>${c.retiens.map(r => `<li>${esc(r)}</li>`).join("")}</ul>${c.astucePlume ? `<div class="bubble plume"><b>L'astuce de Plume :</b> ${esc(c.astucePlume)}</div>` : ""}</div></section>` : ""}
   ${hasEx ? `<section id="j-ex" class="section"><h2>✏️ Je m'entraîne</h2>
-    <div class="card c-red highlight" style="margin-bottom:14px"><div style="font-size:3rem">🎯</div><div><h3 style="margin:0">Le mode quiz : le plus pratique !</h3><p>Les activités arrivent une par une, avec des cases pour écrire tes réponses, puis la correction expliquée.</p><a class="btn r" href="#/qchap/${c.id}">▶️ Commencer le quiz du chapitre</a></div></div>
+    <div class="card c-red highlight" style="margin-bottom:14px"><div style="font-size:3rem">🎯</div><div><h3 style="margin:0">Le plus pratique : question par question !</h3><p>Une seule question à la fois, avec l'activité à côté, une grande case pour écrire ta réponse, puis sa correction tout de suite.</p><div class="row"><a class="btn r" href="#/pas/${c.id}">🪜 Question par question</a><a class="btn p" href="#/qchap/${c.id}">🎯 Activité par activité</a></div></div></div>
     <p>✍️ <b>Écris directement dans les cases de la fiche</b>, puis clique sur <b>Vérifier mes réponses</b>. Si tu avais juste, gagne ta ⭐ !</p>
     ${c.corrige.map(e => `<div class="ex ${st[e.n] || ""}" id="ex-${c.id}-${e.n}"><h3><span class="n">${e.n}</span>${esc(e.titre)}${st[e.n] === "ok" ? ` <span class="pill g">⭐ Réussi</span>` : st[e.n] === "revoir" ? ` <span class="pill o">🔁 À revoir</span>` : ""}</h3>${ficheHTML(c, e)}</div>`).join("")}
     <div class="row mt"><button class="btn w" data-allcorr="1">📑 Voir les pages du corrigé (avec les figures)</button><button class="btn w" data-allex="1">📄 Voir les pages d'activités entières</button></div>
@@ -377,21 +377,22 @@ const GEN = {
 };
 
 /* Grand Prix des tables */
-function runRace(root, table, speed) {
+function runRace(root, table, speed, myCar = "01", rvCar = "02") {
+  const CM = C.cars.find(x => x.id === myCar) || C.cars[0], CR = C.cars.find(x => x.id === rvCar) || C.cars[1];
   const goal = 10; let me = 0, rival = 0, done = false, cur;
   const ms = { lent: 3200, moyen: 2300, turbo: 1500 }[speed] || 2300;
   root.innerHTML = `<div class="quiz"><div class="qbox">
     <div class="qtop"><span>🏁 Grand Prix des tables ${table === "all" ? "(toutes)" : "de " + table}</span><span id="rscore">0/${goal}</span></div>
     <div class="track"><div class="finish"></div>
-      <div class="lane"><img class="car" id="c-me" src="img/garage/car01.jpg" style="width:70px;height:44px;object-fit:cover;border-radius:12px;border:3px solid #fff;transform:none"><span class="who">Ma Bugatti</span></div>
-      <div class="lane"><img class="car" id="c-rv" src="img/garage/car02.jpg" style="width:70px;height:44px;object-fit:cover;border-radius:12px;border:3px solid #fff;transform:none"><span class="who">Lamborghini</span></div>
+      <div class="lane"><img class="car" id="c-me" src="img/garage/car${CM.id}.jpg" style="width:70px;height:44px;object-fit:cover;border-radius:12px;border:3px solid #fff;transform:none"><span class="who">Moi : ${esc(CM.nom)}</span></div>
+      <div class="lane"><img class="car" id="c-rv" src="img/garage/car${CR.id}.jpg" style="width:70px;height:44px;object-fit:cover;border-radius:12px;border:3px solid #fff;transform:none"><span class="who">${esc(CR.nom)}</span></div>
     </div>
     <div class="big-calc" id="rq"></div>
     <form class="row" style="justify-content:center"><input class="numinput" inputmode="numeric" autocomplete="off" aria-label="Ta réponse"><button class="btn g">Vroum ! 🏎️</button></form>
     <div class="feedback" id="rfb"></div></div></div>`;
   const inp = root.querySelector("input"), q = root.querySelector("#rq"), fb = root.querySelector("#rfb");
   const pos = (el, v) => el.style.left = `calc(${v / goal} * (100% - 120px))`;
-  function next() { const a = table === "all" ? rnd(2, 9) : +table, b = rnd(2, 10); cur = { a, b, r: a * b }; q.textContent = `${a} × ${b} = ?`; inp.value = ""; inp.focus(); }
+  function next() { const a = table === "all" ? rnd(2, 10) : +table, b = rnd(1, 10); cur = { a, b, r: a * b }; q.textContent = `${a} × ${b} = ?`; inp.value = ""; inp.focus(); }
   const timer = setInterval(() => { if (done) return; rival++; pos(root.querySelector("#c-rv"), rival); if (rival >= goal) finish(false); }, ms);
   root.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (done || inp.value === "") return;
@@ -403,9 +404,9 @@ function runRace(root, table, speed) {
     done = true; clearInterval(timer);
     if (win) { confetti(40); saveQuiz("race-" + table, 1, 1); }
     fb.className = "feedback show " + (win ? "good" : "bad");
-    fb.innerHTML = win ? "🏆 VICTOIRE ! Ta Bugatti a gagné le Grand Prix !" : "La Lamborghini est arrivée la première… Revanche ? 💪";
+    fb.innerHTML = win ? `🏆 VICTOIRE ! Ta ${esc(CM.nom)} a gagné le Grand Prix !` : `La ${esc(CR.nom)} est arrivée la première… Revanche ? 💪`;
     fb.insertAdjacentHTML("beforeend", `<div class="row mt"><button class="btn g" id="rag">🔁 Revanche</button><a class="btn w" href="#/jeu/course">⬅️ Changer de table</a></div>`);
-    root.querySelector("#rag").onclick = () => runRace(root, table, speed);
+    root.querySelector("#rag").onclick = () => runRace(root, table, speed, myCar, rvCar);
   }
   window.__stopRace = () => { done = true; clearInterval(timer); };
   next();
@@ -437,7 +438,7 @@ function runMemory(root, theme) {
 
 /* Poésie : remettre dans l'ordre */
 function runOrder(root, pi) {
-  const p = C.poems[pi], V = p.vers.filter(v => v.trim()), start = rnd(0, Math.max(0, V.length - 6)), part = V.slice(start, start + 6);
+  const p = typeof pi === "object" ? pi : C.poems[pi], V = p.vers.filter(v => v.trim()), start = rnd(0, Math.max(0, V.length - 6)), part = V.slice(start, start + 6);
   let built = [];
   function draw() {
     const mix = root._mix || (root._mix = shuffle(part.map((v, i) => i)));
@@ -448,7 +449,7 @@ function runOrder(root, pi) {
       <div class="feedback" id="ofb"></div></div></div>`;
     root.querySelectorAll(".order-list button").forEach(b => b.onclick = () => {
       const i = +b.dataset.i;
-      if (i === built.length) { built.push(i); if (built.length === part.length) { draw(); confetti(); saveQuiz("poeme-" + pi, 1, 1); const fb = root.querySelector("#ofb"); fb.className = "feedback show good"; fb.innerHTML = `Bravo ! Tu connais ta poésie ! 🎉<div class="row mt"><button class="btn g" id="oag">🔁 Un autre passage</button><a class="btn w" href="#/poesie">⬅️ Retour</a></div>`; root.querySelector("#oag").onclick = () => { root._mix = null; runOrder(root, pi); }; } else draw(); }
+      if (i === built.length) { built.push(i); if (built.length === part.length) { draw(); confetti(); saveQuiz("poeme-" + (p.id || pi), 1, 1); const fb = root.querySelector("#ofb"); fb.className = "feedback show good"; fb.innerHTML = `Bravo ! Tu connais ta poésie ! 🎉<div class="row mt"><button class="btn g" id="oag">🔁 Un autre passage</button><a class="btn w" href="#/poesie">⬅️ Retour</a></div>`; root.querySelector("#oag").onclick = () => { root._mix = null; runOrder(root, pi); }; } else draw(); }
       else { b.classList.add("bad"); b.style.borderColor = "var(--red)"; toast("Ce n'est pas encore ce vers-là ! 🤔"); setTimeout(() => b.style.borderColor = "", 600); }
     });
   }
@@ -466,6 +467,12 @@ const GAMES = {
   homophones: { t: "🔤 a/à, et/est, son/sont, on/ont", d: "Choisis le bon mot pour compléter la phrase.", c: "c-pink", cat: "Français" },
   conjugaison: { t: "⏰ Conjugaison", d: "Présent, futur, imparfait, passé composé.", c: "c-purple", cat: "Français" },
   grammaire: { t: "🧱 Grammaire et vocabulaire", d: "Verbe, sujet, nom, adjectif, synonymes…", c: "c-teal", cat: "Français" },
+  "tkd-devinettes": { t: "🧩 Devinettes du taekwondo", d: "Qui suis-je ? Le dobok, le kihap, dollyeo chagi…", c: "c-red", cat: "Taekwondo" },
+  "tkd-ecoute": { t: "🎧 Écoute le coréen", d: "Entends un mot coréen et trouve ce qu'il veut dire.", c: "c-red", cat: "Taekwondo" },
+  "tkd-compte": { t: "🔢 Compte en coréen", d: "Hana, dul, set… compte jusqu'à 10 !", c: "c-red", cat: "Taekwondo" },
+  "tkd-memory": { t: "🧠 Memory coréen", d: "Associe les images et les mots coréens.", c: "c-red", cat: "Taekwondo" },
+  "tkd-ceintures": { t: "🎗️ Range les ceintures", d: "Remets les ceintures des enfants dans l'ordre.", c: "c-red", cat: "Taekwondo" },
+  "tkd-vf": { t: "✅ Vrai ou faux ?", d: "Teste ce que tu sais sur le taekwondo.", c: "c-red", cat: "Taekwondo" },
   taekwondo: { t: "🥋 Quiz du taekwondo", d: "Le vocabulaire coréen, les techniques et les ceintures.", c: "c-red", cat: "Taekwondo" },
   "devine-langue": { t: "🌍 Devine la langue !", d: "Écoute une voix : est-ce de l'anglais, de l'espagnol, du chinois… ?", c: "c-teal", cat: "Langues" },
   drapeaux: { t: "🚩 Quiz des drapeaux", d: "À quel pays est ce drapeau ?", c: "c-red", cat: "Géographie" },
@@ -506,13 +513,18 @@ function startGame(k, root) {
   };
   switch (k) {
     case "course":
-      root.innerHTML = `<div class="quiz"><div class="qbox center"><h2>🏁 Grand Prix des tables</h2><p>Ta Bugatti contre la Lamborghini ! Chaque bonne réponse fait avancer ta voiture. Arrive la première au drapeau à damier !</p>
-        <h3>1. Choisis ta table</h3><div class="row" style="justify-content:center" id="tb">${[2, 3, 4, 5, 6, 7, 8, 9].map(t => `<button class="btn w" data-t="${t}">${t}</button>`).join("")}<button class="btn w" data-t="all">Toutes</button></div>
-        <h3 class="mt">2. Choisis la vitesse</h3><div class="row" style="justify-content:center" id="sp"><button class="btn g" data-s="lent">🐢 Tranquille</button><button class="btn o" data-s="moyen">🚗 Rapide</button><button class="btn r" data-s="turbo">🚀 Turbo</button></div>
-        <p class="muted mt" id="sel">Table : — · Vitesse : —</p></div></div>`;
-      { let t = null, s = null; const go = () => { root.querySelector("#sel").textContent = `Table : ${t || "—"} · Vitesse : ${s || "—"}`; if (t && s) runRace(root, t, s); };
-        root.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { t = b.dataset.t; go(); });
-        root.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { s = b.dataset.s; go(); }); }
+      root.innerHTML = `<div class="quiz" style="max-width:980px"><div class="qbox center"><h2>🏁 Grand Prix des tables</h2><p>Choisis ta voiture 1:18 et celle de ton adversaire ! Chaque bonne réponse fait avancer ta voiture. Arrive la première au drapeau à damier !</p>
+        <h3>1. Ma voiture</h3><div class="carpick" id="mine">${C.cars.map(c => `<button data-me="${c.id}" class="${c.id === "01" ? "on" : ""}"><img src="img/garage/car${c.id}.jpg" alt=""><span>${esc(c.nom)}</span></button>`).join("")}</div>
+        <h3 class="mt">2. La voiture de mon adversaire</h3><div class="carpick" id="rival">${C.cars.map(c => `<button data-rv="${c.id}" class="${c.id === "02" ? "on" : ""}"><img src="img/garage/car${c.id}.jpg" alt=""><span>${esc(c.nom)}</span></button>`).join("")}</div>
+        <h3 class="mt">3. Ma table</h3><div class="row" style="justify-content:center">${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => `<button class="btn w" data-t="${t}">${t}</button>`).join("")}<button class="btn w" data-t="all">Toutes</button></div>
+        <h3 class="mt">4. La vitesse de l'adversaire</h3><div class="row" style="justify-content:center"><button class="btn g" data-s="lent">🐢 Tranquille</button><button class="btn o" data-s="moyen">🚗 Rapide</button><button class="btn r" data-s="turbo">🚀 Turbo</button></div>
+        <p class="muted mt" id="sel"></p><button class="btn y" id="go" style="font-size:1.2rem">🏁 C'est parti !</button></div></div>`;
+      { let t = null, s = null, me = "01", rv = "02"; const upd = () => { root.querySelector("#sel").textContent = `${C.cars.find(c => c.id === me).nom} contre ${C.cars.find(c => c.id === rv).nom} · Table : ${t ? (t === "all" ? "toutes" : t) : "à choisir"} · Vitesse : ${s ? { lent: "tranquille", moyen: "rapide", turbo: "turbo" }[s] : "à choisir"}`; };
+        root.querySelectorAll("[data-me]").forEach(b => b.onclick = () => { me = b.dataset.me; root.querySelectorAll("[data-me]").forEach(x => x.classList.toggle("on", x === b)); upd(); });
+        root.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => { rv = b.dataset.rv; root.querySelectorAll("[data-rv]").forEach(x => x.classList.toggle("on", x === b)); upd(); });
+        root.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { t = b.dataset.t; root.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("y", x === b)); upd(); });
+        root.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { s = b.dataset.s; root.querySelectorAll("[data-s]").forEach(x => x.style.outline = x === b ? "4px solid var(--night)" : ""); upd(); });
+        root.querySelector("#go").onclick = () => { if (!t || !s) { toast("Choisis une table et une vitesse !"); return; } runRace(root, t, s, me, rv); }; upd(); }
       break;
     case "calcul-CE2": case "calcul-CM1": case "calcul-CM2": { const lv = k.split("-")[1]; runCalc(root, { key: k, title: "Calcul mental " + lv, gen: GEN[lv], n: 10, back }); break; }
     case "problemes": runQuiz(root, { key: k, title: GAMES[k].t, questions: C.problemes, n: 10, back }); break;
@@ -522,6 +534,7 @@ function startGame(k, root) {
     case "grammaire": runQuiz(root, { key: k, title: GAMES[k].t, questions: C.grammaire, back }); break;
     case "devine-langue": guessLanguage(root); break;
     case "taekwondo": runQuiz(root, { key: k, title: GAMES[k].t, questions: TKD.quiz, back: "#/taekwondo" }); break;
+    case "tkd-devinettes": case "tkd-ecoute": case "tkd-compte": case "tkd-memory": case "tkd-ceintures": case "tkd-vf": tkGame(root, k); break;
     case "drapeaux": pickZone("🚩 Quiz des drapeaux", (l, z) => runQuiz(root, { key: k, title: "Drapeaux · " + z, questions: flagQ(l, "flag"), n: 10, back })); break;
     case "capitales": pickZone("🏙️ Quiz des capitales", (l, z) => runQuiz(root, { key: k, title: "Capitales · " + z, questions: flagQ(l, "cap"), n: 10, back })); break;
     case "continents": runQuiz(root, { key: k, title: GAMES[k].t, questions: C.continents, n: 12, back }); break;
@@ -537,10 +550,10 @@ function startGame(k, root) {
       runQuiz(root, { key: k, title: GAMES[k].t, back: "#/poesie", questions: fs.map(p => ({ q: `Quelle est la morale de « ${p.titre} » ?`, c: [p.morale, ...shuffle(fs.filter(x => x !== p)).slice(0, 2).map(x => x.morale)], a: 0, e: `Dans cette fable de ${p.auteur}, la leçon est : ${p.morale}` })) }); break; }
     case "poesie-fable":
       runQuiz(root, { key: k, title: GAMES[k].t, back: "#/poesie", questions: C.poems.map(p => ({ q: `« ${p.titre} » (${p.auteur}), c'est…`, c: ["📜 une poésie", "🦊 une fable"], a: p.type === "fable" ? 1 : 0, e: p.type === "fable" ? "C'est une FABLE : une petite histoire où des animaux parlent, avec une morale (une leçon) à retenir." : "C'est une POÉSIE : un texte en vers qui joue avec les mots, les sons et les images, sans morale à la fin." })) }); break;
-    default: root.innerHTML = notFound();
+    default: { const m = k && k.match(/^marques-(embleme|pays|anecdote)-([123])$/); if (m) carQuiz(root, m[1], +m[2]); else root.innerHTML = notFound(); }
   }
 }
-function viewJeu(k) { const g = GAMES[k]; return `<div class="crumbs"><a href="#/jeux">🎮 Jeux &amp; quiz</a> › <b>${g ? g.t : "?"}</b></div><div id="game"></div>`; }
+function viewJeu(k) { const g = GAMES[k]; return `<div class="crumbs"><a href="#/jeux">🎮 Jeux &amp; quiz</a> › <b>${g ? g.t : k && k.startsWith("marques") ? "🚗 Les marques de voitures" : "?"}</b></div><div id="game"></div>`; }
 
 /* ---------------- LUNE ---------------- */
 const SYN = 29.530588853;
@@ -656,11 +669,12 @@ function bindGeo() {
 function viewGarage() {
   return `<section class="hero" style="grid-template-columns:1fr;background:linear-gradient(140deg,#111827,#1e3a8a)"><div style="position:relative">
     <h1>🏎️ Mon garage</h1><p>Je collectionne les voitures miniatures à l'échelle <b>1:18</b> : chaque miniature est 18 fois plus petite que la vraie voiture ! Voici les 12 voitures de ma collection (les photos montrent les vraies voitures).</p>
-    <div class="row mt"><a class="btn y" href="#/jeu/garage-quiz">🚗 Quiz : d'où vient cette voiture ?</a><a class="btn w" href="#/jeu/garage-maths">🔢 Les maths de mon garage</a><a class="btn o" href="#/jeu/course">🏁 Grand Prix des tables</a></div></div></section>
+    <div class="row mt"><a class="btn y" href="#/jeu/garage-quiz">🚗 Quiz : d'où vient cette voiture ?</a><a class="btn w" href="#/jeu/garage-maths">🔢 Les maths de mon garage</a><a class="btn o" href="#/jeu/course">🏁 Grand Prix des tables</a><a class="btn r" href="javascript:void(0)" onclick="document.getElementById('marques').scrollIntoView({behavior:'smooth'})">🌍 Toutes les marques du monde</a></div></div></section>
   <div class="cars mt">${C.cars.map(c => `<article class="carcard"><div class="ph"><img loading="lazy" src="img/garage/car${c.id}.jpg" data-zoom="img/garage/car${c.id}.jpg" alt="${esc(c.nom)}"><span class="num">n° ${+c.id}</span><img class="flag" src="img/flags/${c.flag}.png" alt="Drapeau : ${esc(c.pays)}"></div>
     <div class="body"><h3>${esc(c.nom)}</h3><div class="row"><span class="pill b">${esc(c.type)}</span><span class="pill o">${esc(c.pays)}</span></div>
     <ul>${c.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="muted" style="margin:0">🎨 Ma miniature : ${esc(c.miniature)}</p>
     <div class="credit">Photo : <a href="${c.url}" target="_blank" rel="noopener">${esc(c.credit)}</a>, Wikimedia Commons</div></div></article>`).join("")}</div>
+  ${marquesHTML()}
   <section class="section"><div class="card c-yellow"><h2>🌍 Mon garage autour du monde</h2><p>Mes voitures viennent de <b>7 pays</b> : la France, l'Italie, le Japon, l'Allemagne, le Royaume-Uni, la Tchéquie et la Chine. L'Allemagne gagne avec 4 voitures, puis le Japon avec 3 !</p>
     <div class="row">${["france", "italie", "japon", "allemagne", "royaume-uni", "tchequie", "chine"].map(f => `<img src="img/flags/${f}.png" alt="" style="height:38px">`).join("")}</div></div></section>`;
 }
@@ -689,10 +703,33 @@ function viewPoesie(f) {
     </div>
     <p class="mt">💡 <b>Le savais-tu ?</b> Une fable écrite en vers est aussi un poème ! Et La Fontaine s'est inspiré des fables d'Ésope : compare « Le Lion et la Souris » d'Ésope avec « Le Lion et le Rat » de La Fontaine.</p></div>
   <section class="section"><h2>🎮 Je joue</h2><div class="grid">${["poesie", "auteurs", "morales", "poesie-fable"].map(gameCard).join("")}</div></section>
+  <section class="section"><div class="card c-green" id="mapoesie"><h2>✍️ Ma poésie de classe</h2>
+    <p>Tu apprends une poésie à l'école, comme <b>« Le Destin d'une feuille »</b> de Pascal Genneret ? Ce poème récent est protégé par le droit d'auteur : on ne peut pas le publier sur un site. Mais tu peux le recopier ici depuis ton cahier : il reste <b>seulement sur ton appareil</b>, et tu peux ensuite l'écouter, l'apprendre avec le mode « par cœur » et remettre les vers dans l'ordre.</p>
+    ${mem.mypoem && mem.mypoem.vers ? "" : ""}
+    <div class="mp-form"><input id="mp-t" placeholder="Titre (ex. : Le Destin d'une feuille)" value="${esc((mem.mypoem || {}).titre || "")}"><input id="mp-a" placeholder="Auteur (ex. : Pascal Genneret)" value="${esc((mem.mypoem || {}).auteur || "")}">
+    <textarea id="mp-v" placeholder="Recopie ta poésie ici, un vers par ligne (laisse une ligne vide entre les strophes).">${esc(((mem.mypoem || {}).vers || []).join("\n"))}</textarea>
+    <div class="row"><button class="btn g" id="mp-save">💾 Enregistrer sur cet appareil</button><button class="btn w sm" id="mp-del">🗑️ Effacer</button></div></div>
+    <div id="mp-view"></div></div></section>
   <div class="subj-tabs mt">${tabs.map(t => `<button class="${t[0] === cur ? "on" : ""}" onclick="location.hash='#/poesie/${t[0]}'">${t[1]}</button>`).join("")}</div>
   <div class="poems">${list.map(([p, i]) => poemCard(p, i)).join("")}</div>`;
 }
+function bindMyPoem() {
+  const view = document.getElementById("mp-view"); if (!view) return;
+  const render = () => { const p = mem.mypoem; if (!p || !p.vers || !p.vers.some(v => v.trim())) { view.innerHTML = ""; return; }
+    const obj = { id: "ma-poesie", type: "poesie", niveau: "Ma classe", titre: p.titre || "Ma poésie", auteur: p.auteur || "", dates: "recopiée par moi", img: "✍️📒✨", vers: p.vers, mots: {} };
+    view.innerHTML = poemCard(obj, -1).replace(/<details[\s\S]*?<\/details>/, "").replace(/<a class="btn p sm"[^>]*>[^<]*<\/a>/, `<button class="btn p sm" id="mp-order">🧩 Remettre dans l'ordre</button>`);
+    const art = view.querySelector(".poem");
+    art.querySelector("[data-listen]").onclick = () => speakFallback(p.vers.join(". "), "fr");
+    art.querySelector("[data-hide]").onclick = e => { const on = art.classList.toggle("parcoeur"); e.target.textContent = on ? "👀 Tout afficher" : "🙈 Mode « par cœur »";
+      art.querySelectorAll(".v:not(.gap)").forEach(v => { if (on) { v.dataset.txt = v.textContent; const w = v.textContent.split(" "); const last = w.pop(); v.innerHTML = esc(w.join(" ")) + ` <span class="cache">${"_".repeat(Math.max(3, Math.min(10, last.length)))}</span>`; v.querySelector(".cache").onclick = ev => { ev.target.textContent = last; ev.target.classList.add("vu"); }; } else v.textContent = v.dataset.txt; }); };
+    art.querySelector("#mp-order").onclick = () => { const g = document.createElement("div"); view.appendChild(g); runOrder(g, obj); g.scrollIntoView({ behavior: "smooth" }); };
+  };
+  document.getElementById("mp-save").onclick = () => { mem.mypoem = { titre: document.getElementById("mp-t").value.trim(), auteur: document.getElementById("mp-a").value.trim(), vers: document.getElementById("mp-v").value.split("\n").map(x => x.trimEnd()) }; store.save(); toast("Ta poésie est enregistrée sur cet appareil ✍️"); render(); };
+  document.getElementById("mp-del").onclick = () => { if (confirm("Effacer ta poésie de cet appareil ?")) { mem.mypoem = null; store.save(); ["mp-t", "mp-a", "mp-v"].forEach(i => document.getElementById(i).value = ""); render(); } };
+  render();
+}
 function bindPoesie() {
+  bindMyPoem();
   document.querySelectorAll("[data-listen]").forEach(b => b.onclick = () => { const p = C.poems[+b.dataset.listen]; if (b.dataset.on) { stopAudio(); b.textContent = "🔊 Écouter"; delete b.dataset.on; return; } document.querySelectorAll("[data-listen]").forEach(x => { x.textContent = "🔊 Écouter"; delete x.dataset.on; }); b.textContent = "⏹️ Arrêter"; b.dataset.on = 1; playAudio(`audio/fr/poem-${p.id}.mp3`, p.vers.join(" "), "fr", () => { b.textContent = "🔊 Écouter"; delete b.dataset.on; }); });
   document.querySelectorAll("[data-hide]").forEach(b => b.onclick = () => {
     const art = b.closest(".poem"); const on = art.classList.toggle("parcoeur"); b.textContent = on ? "👀 Tout afficher" : "🙈 Mode « par cœur »";
@@ -720,13 +757,14 @@ function viewCredits() {
   <div class="card mt"><h2>🔭 Photos d'astronomie</h2><p>Photos publiées sur Wikimedia Commons :</p><ul>${Object.entries(ASTRO_CREDITS).map(([k, v]) => `<li>${k} : ${esc(v)}</li>`).join("")}</ul>
   <p>Licences : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr" target="_blank" rel="noopener">CC0</a></p></div>
   <div class="card mt"><h2>📜 Poésies et fables</h2><p>Les textes de Jean de La Fontaine, Florian, Victor Hugo, Paul Verlaine et Charles Baudelaire, ainsi que la chanson « Au clair de la lune », sont dans le domaine public. « Le Lion et la Souris » est raconté d'après Ésope.</p></div>
-  <div class="card mt"><h2>🔊 Les voix</h2><p>Les mots, les phrases et les poésies ont été enregistrés avec les voix de synthèse naturelles du modèle libre Kokoro (licence Apache 2.0).</p></div>`;
+  <div class="card mt"><h2>🔊 Les voix</h2><p>Les mots, les phrases et les poésies ont été enregistrés avec les voix de synthèse naturelles du modèle libre Kokoro (licence Apache 2.0). L'arabe et le suédois : voix Piper (licence MIT) ; le coréen : voix Mimic 3 « KSS ». Chaque mot a été réécouté par un logiciel de reconnaissance vocale pour repérer les erreurs.</p></div>
+  <div class="card mt"><h2>🎹 Le piano</h2><p>Les notes de piano viennent de la banque de sons libre FluidR3_GM (Frank Wen, licence CC BY 3.0), via le projet « midi-js-soundfonts ».</p></div>`;
 }
 function notFound() { return `<div class="card center"><div style="font-size:4rem">🛸</div><h2>Oups, cette page s'est perdue dans l'espace !</h2><a class="btn" href="#/">🏠 Retour à l'accueil</a></div>`; }
 
 /* ---------------- AUDIO (voix naturelles enregistrées + secours) ---------------- */
 let curAudio = null;
-const LANG_TAG = { ko: "ko-KR", en: "en-GB", es: "es-ES", it: "it-IT", ar: "ar-SA", dz: "ar-DZ", zh: "zh-CN", fr: "fr-FR" };
+const LANG_TAG = { ko: "ko-KR", sv: "sv-SE", en: "en-GB", es: "es-ES", it: "it-IT", ar: "ar-SA", dz: "ar-DZ", zh: "zh-CN", fr: "fr-FR" };
 function bestVoice(tag) {
   try {
     const vs = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").toLowerCase().startsWith(tag.slice(0, 2).toLowerCase()));
@@ -751,7 +789,7 @@ function playAudio(src, text, lang, onend) {
 function playList(list, i = 0) { if (i >= list.length) return; const it = list[i]; playAudio(it.src, it.text, it.lang, () => setTimeout(() => playList(list, i + 1), 350)); }
 
 /* ---------------- LANGUES ---------------- */
-const LI = ["en", "es", "it", "ar", "dz", "zh"];
+const LI = ["en", "es", "it", "ar", "dz", "zh", "ko", "sv"];
 const flagSrc = f => "img/flags/" + (f.includes(".") ? f : f + ".png");
 const isRtl = c => c === "ar" || c === "dz";
 const langOf = c => LANGS.find(l => l.code === c);
@@ -764,12 +802,12 @@ function itemsOf(code, scope) {
   return out;
 }
 function scopeStars(code, scope) { return Math.max(0, ...["repete", "ecoute", "mot", "memory", "phrase"].map(k => quizStars(`lang-${code}-${k}-${scope}`))); }
-const NIV = { 1: ["🌱", "Niveau 1 · Découverte", "Mes premiers mots"], 2: ["🚀", "Niveau 2 · Explorateur", "Plein de nouveaux mots"], 3: ["💬", "Niveau 3 · Bavard", "Je fais mes premières phrases"], 4: ["🧳", "Niveau 4 · Voyageur", "Le corps, les vêtements, la maison, la météo"], 5: ["🏆", "Niveau 5 · Champion", "Les verbes, ma journée, au marché et au restaurant"] };
+const NIV = { 1: ["🌱", "Niveau 1 · Découverte", "Mes premiers mots"], 2: ["🚀", "Niveau 2 · Explorateur", "Plein de nouveaux mots"], 3: ["💬", "Niveau 3 · Bavard", "Je fais mes premières phrases"], 4: ["🧳", "Niveau 4 · Voyageur", "Le corps, les vêtements, la maison, la météo"], 5: ["🏆", "Niveau 5 · Champion", "Les verbes, ma journée, au marché et au restaurant"], 6: ["🧭", "Niveau 6 · Aventurier", "L'école, les sports, la nature"], 7: ["📖", "Niveau 7 · Conteur", "Mes loisirs, questions et réponses"], 8: ["👑", "Niveau 8 · Maître", "Le passé, le futur et mes rêves"] };
 
 function viewLangues() {
   return `<section class="hero" style="grid-template-columns:1fr;background:linear-gradient(140deg,#0f766e,#1e3a8a)"><div style="position:relative">
     <h1>🗣️ Les langues du monde</h1>
-    <p>Ma maîtresse parle <b>5 langues</b> ! Moi aussi, je veux apprendre l'anglais, l'espagnol, l'arabe et même le chinois. Viens apprendre avec moi : écoute les mots avec une vraie voix, répète-les, puis joue pour les retenir.</p>
+    <p>Ma maîtresse parle <b>5 langues</b> ! Moi aussi, je veux apprendre l'anglais, l'espagnol, l'arabe, le coréen du taekwondo, le suédois et même le chinois. Viens apprendre avec moi : écoute les mots avec une vraie voix, répète-les, puis joue pour les retenir.</p>
     <div class="row mt"><a class="btn y" href="#/jeu/devine-langue">🌍 Défi : devine la langue !</a></div></div></section>
   <div class="langs mt">${LANGS.map(l => `<a class="card langcard" href="#/langue/${l.code}"><img src="${flagSrc(l.flag)}" alt=""><div><h2>${l.nom}</h2><p class="natif">${esc(l.natif)}</p><p>« ${esc(l.bonjour)} »</p>
     <span class="pill y">${"⭐".repeat(Math.min(3, Object.keys(mem.quiz).filter(k => k.startsWith("lang-" + l.code)).length)) || "▶️ Commencer"}</span></div></a>`).join("")}</div>
@@ -777,7 +815,7 @@ function viewLangues() {
     <div class="card c-green"><h3>🎧 1. J'écoute</h3><p>Chaque mot et chaque phrase a été enregistré avec une voix naturelle. Clique sur une carte pour l'entendre.</p></div>
     <div class="card c-yellow"><h3>🗣️ 2. Je répète</h3><p>Répète à voix haute, comme un perroquet. Plus tu répètes, plus ton accent sera beau !</p></div>
     <div class="card c-purple"><h3>🎮 3. Je joue</h3><p>Je répète au micro, écoute et trouve, quel est le mot, memory, construis la phrase… et gagne des étoiles.</p></div>
-    <div class="card c-blue"><h3>🏆 4. Je progresse</h3><p>5 niveaux : Découverte, Explorateur, Bavard, Voyageur et Champion. Du premier « bonjour » jusqu'à commander au restaurant !</p></div>
+    <div class="card c-blue"><h3>🏆 4. Je progresse</h3><p>8 niveaux : Découverte, Explorateur, Bavard, Voyageur, Champion, Aventurier, Conteur et Maître. Du premier « bonjour » jusqu'à raconter sa journée et ses rêves !</p></div>
   </div></section>`;
 }
 function viewLangue(code) {
@@ -788,7 +826,7 @@ function viewLangue(code) {
   <div class="card highlight"><img src="${flagSrc(L.flag)}" alt="" style="width:110px">
     <div><h1 style="margin:0">${L.nom} <span class="muted" style="font-size:.6em">${esc(L.natif)}</span></h1><p>${esc(L.info)}</p><div class="bubble plume"><b>L'astuce de Plume :</b> ${esc(L.astuce)}</div>
     <button class="btn y sm" id="hello">🔊 Écouter « ${esc(L.bonjour)} »</button></div></div>
-  ${[1, 2, 3, 4, 5].map(n => { const th = THEMES.filter(T => T.niveau === n), ph = PHRASES.filter(P => P.niveau === n);
+  ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => { const th = THEMES.filter(T => T.niveau === n), ph = PHRASES.filter(P => P.niveau === n);
     return `<section class="section"><h2>${NIV[n][0]} ${NIV[n][1]} <span class="muted" style="font-size:.6em">· ${NIV[n][2]}</span></h2>
     <div class="grid">${th.map(T => themeCard(T)).join("")}${ph.map(P => themeCard(P, true)).join("")}</div>
     <div class="row mt"><a class="btn r" href="#/ljeu/${code}/repete/niv${n}">🎤 Je répète</a><a class="btn g" href="#/ljeu/${code}/ecoute/niv${n}">🎧 Écoute et trouve</a>
@@ -875,7 +913,7 @@ function langGame(root, code, kind, scope) {
 function guessLanguage(root) {
   const qs = [];
   const GL = LI.filter(c => c !== "dz");
-  for (let n = 0; n < 10; n++) { const code = pick(GL), it = pick(itemsOf(code, pick(["niv1", "niv2", "niv3"]))); qs.push({ q: "Écoute bien… Dans quelle langue parle cette voix ?", audio: { src: it.src, text: it.t, lang: code }, c: [langOf(code).nom, ...shuffle(LANGS.filter(l => l.code !== code && l.code !== "dz")).slice(0, 3).map(l => l.nom)], a: 0, e: `C'était du ${langOf(code).nom.toLowerCase()} : « ${it.t} »${it.py ? ` (${it.py})` : ""}, qui veut dire « ${it.fr} ».` }); }
+  for (let n = 0; n < 10; n++) { const code = pick(GL), it = pick(itemsOf(code, pick(["niv1", "niv2", "niv3", "niv4"]))); qs.push({ q: "Écoute bien… Dans quelle langue parle cette voix ?", audio: { src: it.src, text: it.t, lang: code }, c: [langOf(code).nom, ...shuffle(LANGS.filter(l => l.code !== code && l.code !== "dz")).slice(0, 3).map(l => l.nom)], a: 0, e: `C'était du ${langOf(code).nom.toLowerCase()} : « ${it.t} »${it.py ? ` (${it.py})` : ""}, qui veut dire « ${it.fr} ».` }); }
   runQuiz(root, { key: "devine-langue", title: "🌍 Devine la langue !", questions: qs, back: "#/langues" });
 }
 
@@ -922,7 +960,7 @@ function runChapQuiz(root, id) {
 
 /* ---------------- JE RÉPÈTE (reconnaissance vocale) ---------------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const SR_TAG = { en: "en-GB", es: "es-ES", it: "it-IT", ar: "ar-SA", dz: "ar-DZ", zh: "zh-CN", fr: "fr-FR" };
+const SR_TAG = { ko: "ko-KR", sv: "sv-SE", en: "en-GB", es: "es-ES", it: "it-IT", ar: "ar-SA", dz: "ar-DZ", zh: "zh-CN", fr: "fr-FR" };
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9一-鿿 ]/g, " ").replace(/\s+/g, " ").trim();
 function similar(a, b) {
   a = norm(a); b = norm(b); if (!a || !b) return 0; if (a === b || a.includes(b) || b.includes(a)) return 1;
@@ -1026,7 +1064,7 @@ function viewTaekwondo() {
   return `<section class="hero tk-hero"><div style="position:relative"><span class="pill">🥋 Je suis débutant · ceinture blanche</span>
     <h1>Le monde du taekwondo</h1>
     <p>Cette année, je découvre le <b>taekwondo</b>, un art martial qui vient de <b>Corée</b>. On y apprend des coups de pied spectaculaires, mais surtout le <b>respect</b>, la <b>concentration</b> et la <b>maîtrise de soi</b>. En tant que débutant, je découvre le vocabulaire essentiel en <b>coréen</b> : viens l'apprendre avec moi !</p>
-    <div class="row mt"><a class="btn y" href="#/jeu/taekwondo">🥋 Quiz du taekwondo</a><a class="btn w" href="javascript:void(0)" data-jump="tk-vocab">🇰🇷 Le vocabulaire coréen</a><a class="btn w" href="javascript:void(0)" data-jump="tk-belts">🎗️ Les ceintures</a></div></div>
+    <div class="row mt"><a class="btn y" href="javascript:void(0)" data-jump="tk-jeux">🎮 Les jeux du taekwondo</a><a class="btn w" href="javascript:void(0)" data-jump="tk-vocab">🇰🇷 Le vocabulaire coréen</a><a class="btn w" href="javascript:void(0)" data-jump="tk-belts">🎗️ Les ceintures</a></div></div>
     <div style="position:relative">${tkPhoto("hero")}</div></section>
 
   <section class="section"><div class="grid">
@@ -1042,10 +1080,12 @@ function viewTaekwondo() {
     <div class="card">${tkPhoto("entrainement")}<h3>À l'entraînement</h3><p>Échauffement, souplesse, techniques, poomsae… On apprend en répétant les mouvements avec le maître (sabeom-nim).</p></div>
   </div></section>
 
+  <section class="section" id="tk-jeux"><h2>🎮 Les jeux du taekwondo</h2><div class="grid">${["taekwondo", "tkd-devinettes", "tkd-ecoute", "tkd-compte", "tkd-memory", "tkd-ceintures", "tkd-vf"].map(gameCard).join("")}</div></section>
+
   <section class="section" id="tk-techniques"><h2>🦶 Les techniques en images</h2><div class="grid big">${TKD.techniques.map(t => `<div class="card">${tkPhoto(t.photo)}<span class="pill r">${esc(t.nom)}</span><h3>${esc(t.fr)}</h3><p>${esc(t.txt)}</p></div>`).join("")}</div></section>
 
-  <section class="section" id="tk-vocab"><h2>🇰🇷 Mon vocabulaire de débutant en coréen</h2><p class="muted">Clique sur une carte pour entendre le mot (voix de ton appareil), puis répète-le comme au dojang !</p>
-    ${Object.entries(V).map(([th, ws]) => `<h3 class="mt">${th}</h3><div class="wordgrid">${ws.map((w, i) => `<button class="word" data-ko="${esc(w[0])}"><span class="e">${w[3]}</span><b class="tw">${esc(w[0])}</b><span class="py">« ${esc(w[1])} »</span><span class="muted">${esc(w[2])}</span><span class="spk">🔊</span></button>`).join("")}</div>`).join("")}
+  <section class="section" id="tk-vocab"><h2>🇰🇷 Mon vocabulaire de débutant en coréen</h2><p class="muted">Clique sur une carte pour entendre le mot en coréen, puis répète-le comme au dojang !</p>
+    ${Object.entries(V).map(([th, ws]) => `<h3 class="mt">${th}</h3><div class="wordgrid">${ws.map((w, i) => `<button class="word" data-ko="${esc(w[0])}" data-kosrc="audio/tkd/${Object.values(V).flat().indexOf(w)}.mp3"><span class="e">${w[3]}</span><b class="tw">${esc(w[0])}</b><span class="py">« ${esc(w[1])} »</span><span class="muted">${esc(w[2])}</span><span class="spk">🔊</span></button>`).join("")}</div>`).join("")}
   </section>
 
   <section class="section" id="tk-belts"><h2>🎗️ Les ceintures, de la blanche à la noire</h2>
@@ -1074,7 +1114,7 @@ function viewTaekwondo() {
   </div></div></section>`;
 }
 function bindTaekwondo() {
-  app.querySelectorAll("[data-ko]").forEach(b => b.onclick = () => { stopAudio(); speakFallback(b.dataset.ko, "ko"); b.classList.add("playing"); setTimeout(() => b.classList.remove("playing"), 1200); });
+  app.querySelectorAll("[data-ko]").forEach(b => b.onclick = () => { b.classList.add("playing"); playAudio(b.dataset.kosrc, b.dataset.ko, "ko", () => b.classList.remove("playing")); });
   app.querySelectorAll("[data-jump]").forEach(a => a.onclick = () => { const t = document.getElementById(a.dataset.jump); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 120, behavior: "smooth" }); });
 }
 
@@ -1106,9 +1146,227 @@ function liveHTML() {
   const time = now.toLocaleTimeString("fr-FR", { ...PARIS, hour: "2-digit", minute: "2-digit", second: "2-digit" });
   return `<span>📅 <b>${date}</b></span><span>🕒 <b>${time}</b></span>
     <a href="#/astro/lune"><span class="mini-moon">${moonSVG(a, 9)}</span> <b>${ph.nom}</b> (${pct} %)</a>
-    <span>🌅 Lever : <b>${fmtT(s.rise)}</b></span><span>🌇 Coucher du Soleil : <b>${fmtT(s.set)}</b> <small>à Marseille</small></span>`;
+    <span class="sunlive">${sunSky(now)} ${sunText(now)}</span>
+    <span>🌅 Lever : <b>${fmtT(s.rise)}</b></span><span>🌇 Coucher : <b>${fmtT(s.set)}</b></span><small>(Marseille)</small>`;
 }
 function startLive() { const el = document.getElementById("live"); if (!el) return; const tick = () => { el.innerHTML = liveHTML(); }; tick(); setInterval(tick, 1000); }
+
+/* ---------------- POSITION DU SOLEIL EN DIRECT ---------------- */
+function sunPos(date, lat, lon) {
+  const rad = Math.PI / 180, dayMs = 864e5, J1970 = 2440588, J2000 = 2451545, e = rad * 23.4397;
+  const d = date.valueOf() / dayMs - 0.5 + J1970 - J2000;
+  const M = rad * (357.5291 + 0.98560028 * d), C = rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M));
+  const L = M + C + rad * 102.9372 + Math.PI, dec = Math.asin(Math.sin(e) * Math.sin(L)), ra = Math.atan2(Math.sin(L) * Math.cos(e), Math.cos(L));
+  const lw = rad * -lon, phi = rad * lat, th = rad * (280.16 + 360.9856235 * d) - lw, H = th - ra;
+  const alt = Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H));
+  const az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(phi) - Math.tan(dec) * Math.cos(phi));
+  return { alt: alt / rad, az: az / rad + 180 };
+}
+function sunSky(now) {
+  const s = sunTimes(now, MRS.lat, MRS.lon), p = sunPos(now, MRS.lat, MRS.lon);
+  const noon = new Date((s.rise.getTime() + s.set.getTime()) / 2), maxAlt = sunPos(noon, MRS.lat, MRS.lon).alt;
+  const f = (now - s.rise) / (s.set - s.rise), day = f >= 0 && f <= 1;
+  const W = 130, H = 34, x = 6 + Math.max(0, Math.min(1, f)) * (W - 12), y = H - 4 - Math.max(0, p.alt) / Math.max(maxAlt, 1) * (H - 10);
+  const arc = `M6 ${H - 4} Q ${W / 2} ${-(H - 14)} ${W - 6} ${H - 4}`;
+  return `<svg class="sunsky" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><rect width="${W}" height="${H}" rx="8" fill="${day ? "#7dd3fc" : "#0b1035"}"/><path d="${arc}" fill="none" stroke="${day ? "#fff" : "#475569"}" stroke-dasharray="3 3"/><line x1="0" y1="${H - 4}" x2="${W}" y2="${H - 4}" stroke="#16a34a" stroke-width="3"/>${day ? `<circle cx="${x}" cy="${y}" r="6" fill="#facc15" stroke="#f97316"/>` : `<circle cx="${W / 2}" cy="10" r="4" fill="#e2e8f0"/>`}</svg>`;
+}
+function sunText(now) {
+  const p = sunPos(now, MRS.lat, MRS.lon), dir = ["au nord", "au nord-est", "à l'est", "au sud-est", "au sud", "au sud-ouest", "à l'ouest", "au nord-ouest"][Math.round(p.az / 45) % 8];
+  return p.alt > 0 ? `Soleil à <b>${Math.round(p.alt)}°</b> de haut, ${dir}` : `Soleil couché (${Math.round(-p.alt)}° sous l'horizon)`;
+}
+
+/* ---------------- PIANO ---------------- */
+const NOTE_FR = { C: "Do", D: "Ré", E: "Mi", F: "Fa", G: "Sol", A: "La", B: "Si" };
+const NOTE_COL = { C: "#ef4444", D: "#f97316", E: "#eab308", F: "#22c55e", G: "#06b6d4", A: "#3b82f6", B: "#a855f7" };
+const SHARP2FLAT = { "C#": "Db", "D#": "Eb", "F#": "Gb", "G#": "Ab", "A#": "Bb" };
+const PKEYS = []; ["4", "5"].forEach(o => ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"].forEach(n => PKEYS.push(n + o))); PKEYS.push("C6");
+const KBD = { a: "C4", w: "C#4", s: "D4", e: "D#4", d: "E4", f: "F4", t: "F#4", g: "G4", y: "G#4", h: "A4", u: "A#4", j: "B4", k: "C5", o: "C#5", l: "D5", p: "D#5", m: "E5" };
+const MELODIES = [
+  { id: "gamme", t: "La gamme de Do", lv: "⭐", n: "C4 D4 E4 F4 G4 A4 B4 C5 C5 B4 A4 G4 F4 E4 D4 C4", r: "1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 2", txt: "Do ré mi fa sol la si do… et on redescend !" },
+  { id: "twinkle", t: "Ah ! vous dirai-je, maman", lv: "⭐", n: "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4", r: "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2", txt: "Une mélodie très ancienne (XVIIIe siècle), que Mozart a utilisée pour ses variations." },
+  { id: "lune", t: "Au clair de la lune", lv: "⭐⭐", n: "G4 G4 G4 A4 B4 A4 G4 B4 A4 A4 G4 G4 G4 G4 A4 B4 A4 G4 B4 A4 A4 G4 A4 A4 A4 A4 E4 E4 A4 G4 F#4 E4 D4 G4 G4 G4 A4 B4 A4 G4 B4 A4 A4 G4", r: "1 1 1 1 2 2 1 1 1 1 4 1 1 1 1 2 2 1 1 1 1 4 1 1 1 1 2 2 1 1 1 1 4 1 1 1 1 2 2 1 1 1 1 4", txt: "La chanson de Pierrot et de sa chandelle. Attention à la touche noire Fa dièse (Fa#) !" },
+  { id: "jacques", t: "Frère Jacques", lv: "⭐⭐", n: "C5 D5 E5 C5 C5 D5 E5 C5 E5 F5 G5 E5 F5 G5 G5 A5 G5 F5 E5 C5 G5 A5 G5 F5 E5 C5 C5 G4 C5 C5 G4 C5", r: "1 1 1 1 1 1 1 1 1 1 2 1 1 2 0.5 0.5 0.5 0.5 1 1 0.5 0.5 0.5 0.5 1 1 1 1 2 1 1 2", txt: "Dormez-vous ? Sonnez les matines ! Ding, daing, dong !" },
+  { id: "joie", t: "L'Hymne à la joie", lv: "⭐⭐", n: "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4", r: "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2 1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2", txt: "La musique de Beethoven (1824), devenue l'hymne de l'Europe." },
+  { id: "anniv", t: "Joyeux anniversaire", lv: "⭐⭐⭐", n: "G4 G4 A4 G4 C5 B4 G4 G4 A4 G4 D5 C5 G4 G4 G5 E5 C5 B4 A4 F5 F5 E5 C5 D5 C5", r: "0.75 0.25 1 1 1 2 0.75 0.25 1 1 1 2 0.75 0.25 1 1 1 1 2 0.75 0.25 1 1 1 2", txt: "Pour fêter les anniversaires de la famille et des copains !" },
+  { id: "jingle", t: "Vive le vent (Jingle Bells)", lv: "⭐⭐⭐", n: "E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 E4 D4 D4 E4 D4 G4 E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 G4 G4 F4 D4 C4", r: "1 1 2 1 1 2 1 1 1.5 0.5 4 1 1 1.5 0.5 1 1 1 0.5 0.5 1 1 1 1 2 2 1 1 2 1 1 2 1 1 1.5 0.5 4 1 1 1.5 0.5 1 1 1 0.5 0.5 1 1 1 1 4", txt: "La chanson de l'hiver et de Noël !" }
+];
+let pctx = null; const pbuf = {};
+async function pianoInit() {
+  if (!pctx) { pctx = new (window.AudioContext || window.webkitAudioContext)(); }
+  if (pctx.state === "suspended") await pctx.resume();
+  await Promise.all(PKEYS.map(async k => {
+    if (pbuf[k]) return; const n = k.slice(0, -1), o = k.slice(-1), f = (SHARP2FLAT[n] || n) + o;
+    try { const r = await fetch(`audio/piano/${f}.mp3`); pbuf[k] = await pctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { }
+  }));
+}
+function pianoPlay(k, dur = 1.6) {
+  if (!pctx || !pbuf[k]) return;
+  const s = pctx.createBufferSource(), g = pctx.createGain(); s.buffer = pbuf[k]; s.connect(g); g.connect(pctx.destination);
+  const t = pctx.currentTime; g.gain.setValueAtTime(1, t); g.gain.setTargetAtTime(0, t + dur, 0.25); s.start(t); s.stop(t + dur + 1.5);
+  const el = document.querySelector(`[data-pk="${k}"]`); if (el) { el.classList.add("down"); setTimeout(() => el.classList.remove("down"), 220); }
+}
+const noteName = k => { const n = k.replace(/\d/, ""), base = n[0]; return NOTE_FR[base] + (n.includes("#") ? "#" : ""); };
+function keyboardHTML() {
+  const whites = PKEYS.filter(k => !k.includes("#"));
+  return `<div class="piano" id="piano">${whites.map(k => { const b = k[0], o = k.slice(-1), sharp = b + "#" + o, has = PKEYS.includes(sharp) && !["E", "B"].includes(b);
+    return `<div class="wk-wrap"><button class="wk" data-pk="${k}" style="--nc:${NOTE_COL[b]}"><span class="nl">${NOTE_FR[b]}</span><span class="ln">${b}${o}</span></button>${has ? `<button class="bk" data-pk="${sharp}"><span>${NOTE_FR[b]}#</span></button>` : ""}</div>`; }).join("")}</div>`;
+}
+function viewPiano() {
+  return `<section class="hero" style="grid-template-columns:1fr;background:linear-gradient(140deg,#111827,#4c1d95)"><div style="position:relative">
+    <h1>🎹 Initiation au piano</h1><p>Clique sur les touches (ou utilise le clavier de l'ordinateur) pour jouer de vraies notes de piano. Chaque note a sa couleur : <b>Do</b> rouge, <b>Ré</b> orange, <b>Mi</b> jaune, <b>Fa</b> vert, <b>Sol</b> turquoise, <b>La</b> bleu, <b>Si</b> violet.</p>
+    <div class="row mt"><button class="btn y" data-pm="libre">🎶 Jeu libre</button><button class="btn g" data-pm="guide">🎯 Joue une mélodie (guidé)</button><button class="btn p" data-pm="echo">🧠 Répète après moi</button><button class="btn o" data-pm="oreille">👂 Quelle note ?</button></div></div></section>
+  <div class="card mt" id="pmode"></div>
+  <div class="card mt">${keyboardHTML()}<p class="muted center small">Sur un ordinateur : touches A S D F G H J K (blanches) et W E T Y U (noires). Sur tablette ou téléphone, tourne l'écran pour un clavier plus grand.</p></div>
+  <section class="section"><div class="grid">
+    <div class="card c-yellow"><h3>🎼 Les 7 notes</h3><p>Do, ré, mi, fa, sol, la, si… puis on recommence au Do suivant, plus aigu. Les Anglais disent C, D, E, F, G, A, B.</p></div>
+    <div class="card c-purple"><h3>⚫ Les touches noires</h3><p>Elles sont rangées par 2 et par 3. Le Do est toujours juste à gauche du groupe de 2 touches noires !</p></div>
+    <div class="card c-green"><h3>🖐️ Mes doigts</h3><p>Pouce = 1, index = 2, majeur = 3, annulaire = 4, auriculaire = 5. Pour la gamme : pouce sur le Do !</p></div>
+  </div></section>`;
+}
+function bindPiano() {
+  let mode = "libre", onKey = null;
+  const start = async () => { await pianoInit(); };
+  const press = k => { start().then(() => pianoPlay(k)); if (onKey) onKey(k); };
+  app.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); press(b.dataset.pk); }));
+  const kd = e => { if (!document.getElementById("piano")) { window.removeEventListener("keydown", kd); return; } const k = KBD[e.key.toLowerCase()]; if (k && !e.repeat && !/input|textarea/i.test(e.target.tagName)) press(k); };
+  window.addEventListener("keydown", kd);
+  const box = document.getElementById("pmode");
+  const glow = k => { app.querySelectorAll(".glow").forEach(x => x.classList.remove("glow")); if (k) { const el = app.querySelector(`[data-pk="${k}"]`); if (el) el.classList.add("glow"); } };
+  const playSeq = async (notes, rhythm, tempo = 0.45, light = true) => { await start(); for (let i = 0; i < notes.length; i++) { if (!document.getElementById("piano")) return; if (light) glow(notes[i]); pianoPlay(notes[i], (rhythm[i] || 1) * tempo + 0.3); await new Promise(r => setTimeout(r, (rhythm[i] || 1) * tempo * 1000)); } glow(null); };
+  const modes = {
+    libre() { onKey = k => { box.innerHTML = `<div class="center"><div class="bignote" style="color:${NOTE_COL[k[0]]}">${noteName(k)}</div><p class="muted">${k}</p></div>`; }; box.innerHTML = `<h2>🎶 Jeu libre</h2><p>Joue ce que tu veux ! Le nom de la note s'affiche ici.</p>`; glow(null); },
+    guide() {
+      onKey = null; glow(null);
+      box.innerHTML = `<h2>🎯 Joue une mélodie</h2><p>Choisis une mélodie. La touche à jouer <b>brille</b> : appuie dessus pour avancer. Tu peux d'abord l'écouter !</p>
+        <div class="row">${MELODIES.map((m, i) => `<button class="btn w sm" data-mel="${i}">${m.lv} ${esc(m.t)}</button>`).join("")}</div><div id="melzone"></div>`;
+      box.querySelectorAll("[data-mel]").forEach(b => b.onclick = () => {
+        const m = MELODIES[+b.dataset.mel], notes = m.n.split(" "), rh = m.r.split(" ").map(Number); let i = 0, errs = 0;
+        const z = box.querySelector("#melzone");
+        const draw = () => { z.innerHTML = `<h3>${esc(m.t)}</h3><p class="muted">${esc(m.txt)}</p><div class="row"><button class="btn y sm" id="ecm">🔊 Écouter la mélodie</button><button class="btn w sm" id="rem">🔁 Recommencer</button></div>
+          <div class="notes">${notes.map((n, j) => `<span class="nchip ${j < i ? "ok" : j === i ? "cur" : ""}" style="--nc:${NOTE_COL[n[0]]}">${noteName(n)}</span>`).join("")}</div>
+          <div class="bar"><i style="width:${i / notes.length * 100}%"></i></div>`;
+          z.querySelector("#ecm").onclick = () => { onKey = null; playSeq(notes, rh).then(() => { onKey = guideKey; glow(notes[i]); }); };
+          z.querySelector("#rem").onclick = () => { i = 0; errs = 0; draw(); glow(notes[0]); };
+          const cur = z.querySelector(".nchip.cur"); if (cur) cur.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); };
+        const guideKey = k => {
+          if (i >= notes.length) return;
+          if (k === notes[i]) { i++; draw(); if (i >= notes.length) { glow(null); confetti(30); saveQuiz("piano-" + m.id, errs <= 2 ? 1 : errs <= 6 ? .7 : .4, 1); z.insertAdjacentHTML("beforeend", `<div class="feedback show good"><div class="fb-title">🎉 Bravo, tu as joué « ${esc(m.t)} » !</div>${errs ? `Seulement ${errs} fausse${errs > 1 ? "s" : ""} note${errs > 1 ? "s" : ""}.` : "Sans aucune fausse note !"}</div>`); } else glow(notes[i]); }
+          else { errs++; const el = app.querySelector(`[data-pk="${notes[i]}"]`); if (el) { el.classList.remove("hint"); void el.offsetWidth; el.classList.add("hint"); } }
+        };
+        onKey = guideKey; draw(); glow(notes[0]);
+      });
+    },
+    echo() {
+      glow(null); let len = 2, score = 0, seq = [], pos = 0;
+      const pool = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
+      const round = () => { seq = Array.from({ length: len }, () => pick(pool)); pos = 0; onKey = null;
+        box.innerHTML = `<h2>🧠 Répète après moi</h2><p>Écoute bien les notes qui s'allument, puis rejoue-les dans le même ordre. Niveau : <b>${len} notes</b> · Score : <b>${score}</b></p><div class="row"><button class="btn y sm" id="re">🔊 Réécouter</button></div><div class="feedback" id="efb"></div>`;
+        const go = () => playSeq(seq, seq.map(() => 1), 0.6).then(() => { onKey = echoKey; }); box.querySelector("#re").onclick = () => { onKey = null; go(); }; setTimeout(go, 400); };
+      const echoKey = k => { if (k === seq[pos]) { pos++; if (pos === seq.length) { score++; onKey = null; const fb = box.querySelector("#efb"); fb.className = "feedback show good"; fb.innerHTML = "✅ Bravo ! Niveau suivant…"; if (score > 0 && score % 2 === 0) len = Math.min(8, len + 1); saveQuiz("piano-echo", Math.min(1, score / 8), 1); setTimeout(round, 1300); } }
+        else { onKey = null; const fb = box.querySelector("#efb"); fb.className = "feedback show bad"; fb.innerHTML = `Oups ! C'était : <b>${seq.map(noteName).join(" – ")}</b>. On réessaie !`; setTimeout(round, 2200); } };
+      round();
+    },
+    oreille() {
+      glow(null); let score = 0, tries = 0, target = null;
+      const pool = ["C4", "D4", "E4", "F4", "G4", "A4", "B4"];
+      const ask = () => { target = pick(pool); box.innerHTML = `<h2>👂 Quelle note ?</h2><p>Écoute d'abord le <b>Do</b> de référence, puis la note mystère. Trouve-la sur le clavier ! Score : <b>${score}/${tries}</b></p><div class="row"><button class="btn w sm" id="ref">🔊 Le Do</button><button class="btn y sm" id="mys">❓ La note mystère</button></div><div class="feedback" id="ofb"></div>`;
+        box.querySelector("#ref").onclick = () => start().then(() => pianoPlay("C4")); box.querySelector("#mys").onclick = () => start().then(() => pianoPlay(target));
+        setTimeout(() => start().then(() => { pianoPlay("C4"); setTimeout(() => pianoPlay(target), 900); }), 300);
+        onKey = k => { if (pool.indexOf(k) < 0) return; tries++; const fb = box.querySelector("#ofb"); onKey = null;
+          if (k === target) { score++; fb.className = "feedback show good"; fb.innerHTML = `✅ Oui, c'était <b>${noteName(target)}</b> !`; } else { fb.className = "feedback show bad"; fb.innerHTML = `C'était <b>${noteName(target)}</b> (tu as joué ${noteName(k)}).`; glow(target); }
+          saveQuiz("piano-oreille", score, Math.max(tries, 1)); setTimeout(() => { glow(null); ask(); }, 1800); }; };
+      ask();
+    }
+  };
+  app.querySelectorAll("[data-pm]").forEach(b => b.onclick = () => { start(); mode = b.dataset.pm; modes[mode](); box.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  modes.libre();
+}
+
+/* ---------------- TAEKWONDO : jeux ---------------- */
+const TKV = () => Object.values(TKD.vocab).flat().map((w, i) => ({ ko: w[0], pr: w[1], fr: w[2], emo: w[3], src: `audio/tkd/${i}.mp3` }));
+function tkGame(root, k) {
+  const back = "#/taekwondo";
+  if (k === "tkd-devinettes") return runQuiz(root, { key: k, title: "🧩 Devinettes du taekwondo", questions: TKD.devinettes, back });
+  if (k === "tkd-vf") return runQuiz(root, { key: k, title: "✅ Vrai ou faux ?", back, questions: TKD.vraiFaux.map(x => ({ q: x.q, c: ["✅ Vrai", "❌ Faux"], a: x.v ? 0 : 1, e: x.e })) });
+  if (k === "tkd-ecoute") { const V = TKV(); return runQuiz(root, { key: k, title: "🎧 Écoute le coréen", back, n: 10, questions: V.map(w => ({ q: "Écoute le mot coréen : que veut-il dire ?", audio: { src: w.src, text: w.ko, lang: "ko" }, c: [w.emo + " " + w.fr.split(" : ")[0], ...shuffle(V.filter(x => x !== w)).slice(0, 2).map(x => x.emo + " " + x.fr.split(" : ")[0])], a: 0, e: `C'était « ${w.ko} » (${w.pr}) : ${w.fr}.` })) }); }
+  if (k === "tkd-compte") { const N = TKD.vocab["Compter jusqu'à 10"].map((w, i) => ({ n: i + 1, ko: w[0], pr: w[1], src: `audio/tkd/${12 + i}.mp3` }));
+    return runQuiz(root, { key: k, title: "🔢 Compte en coréen", back, questions: N.map(x => ({ big: "🥋".repeat(x.n), q: `Combien de ceintures ? Dis-le en coréen !`, c: [x.pr, ...shuffle(N.filter(y => y !== x)).slice(0, 2).map(y => y.pr)], a: 0, e: `${x.n} = ${x.ko} (« ${x.pr} »).`, after: () => playAudio(x.src, x.ko, "ko") })) }); }
+  if (k === "tkd-memory") {
+    const ws = shuffle(TKV()).slice(0, 6); let cards = shuffle(ws.flatMap((w, i) => [{ i, face: `<span class="e">${w.emo}</span>` }, { i, face: `<span class="e" style="font-size:1.3rem">${esc(w.ko)}</span>` }])); let open = [], found = 0, tries = 0;
+    root.innerHTML = `<div class="quiz"><div class="qbox"><div class="qtop"><span>🧠 Memory coréen</span><span id="mt">Essais : 0</span></div><p>Associe chaque image à son mot coréen. À chaque paire, tu entends le mot !</p><div class="memory">${cards.map((c, j) => `<button class="mcard" data-k="${j}">${c.face}</button>`).join("")}</div><div class="feedback" id="mfb"></div></div></div>`;
+    root.querySelectorAll(".mcard").forEach(b => b.onclick = () => { const j = +b.dataset.k; if (open.length === 2 || b.classList.contains("open") || b.classList.contains("done")) return; b.classList.add("open"); open.push(j);
+      if (open.length === 2) { tries++; root.querySelector("#mt").textContent = "Essais : " + tries; const [a, c] = open, A = root.querySelector(`[data-k="${a}"]`), B = root.querySelector(`[data-k="${c}"]`);
+        if (cards[a].i === cards[c].i) { A.classList.add("done"); B.classList.add("done"); open = []; found++; const w = ws[cards[a].i]; playAudio(w.src, w.ko, "ko"); toast(`${w.ko} = ${w.fr.split(" : ")[0]}`); if (found === ws.length) { confetti(); saveQuiz(k, tries <= 9 ? 1 : .7, 1); const fb = root.querySelector("#mfb"); fb.className = "feedback show good"; fb.innerHTML = `🎉 Bravo, trouvé en ${tries} essais ! <a class="btn w sm" href="${back}">⬅️ Retour</a>`; } }
+        else setTimeout(() => { A.classList.remove("open"); B.classList.remove("open"); open = []; }, 1000); } }); return;
+  }
+  if (k === "tkd-ceintures") {
+    const order = TKD.ceinturesEnfants.filter(b => !b.bars.length); let built = []; const mix = shuffle(order.map((b, i) => i));
+    const draw = () => { root.innerHTML = `<div class="quiz"><div class="qbox"><div class="qtop"><span>🎗️ Range les ceintures</span><span>${built.length}/${order.length}</span></div><p>Clique sur les ceintures des enfants <b>dans l'ordre</b>, de la débutante à la plus haute (sans les barrettes).</p>
+      <div class="built">${built.map(i => `<div>${beltRow(order[i], false)}</div>`).join("") || '<span class="muted">La première ceinture est…</span>'}</div>
+      <div class="belt-pick">${mix.map(i => `<button class="bp ${built.includes(i) ? "used" : ""}" data-b="${i}">${beltRow(order[i], false)}</button>`).join("")}</div><div class="feedback" id="cfb"></div></div></div>`;
+      root.querySelectorAll(".bp").forEach(b => b.onclick = () => { const i = +b.dataset.b; if (i === built.length) { built.push(i); draw(); if (built.length === order.length) { confetti(); saveQuiz(k, 1, 1); const fb = root.querySelector("#cfb"); fb.className = "feedback show good"; fb.innerHTML = `🥋 Parfait, tu connais toutes les ceintures ! <a class="btn w sm" href="${back}">⬅️ Retour</a>`; } } else { b.classList.add("shake"); toast("Pas encore celle-là ! 🤔"); setTimeout(() => b.classList.remove("shake"), 400); } }); };
+    return draw();
+  }
+}
+
+/* ---------------- MARQUES DE VOITURES ---------------- */
+function carQuiz(root, kind, lvl) {
+  const L = MARQUES.filter(m => m.lv <= lvl), key = `marques-${kind}-${lvl}`, back = "#/garage", titre = { 1: "facile", 2: "moyen", 3: "expert" }[lvl];
+  const flag = m => m.f ? `img/flags/${m.f}.png` : null;
+  if (kind === "embleme") return runQuiz(root, { key, back, n: 12, title: `🔍 Devine la marque (${titre})`, questions: L.filter(m => m.e).map(m => ({ q: `Quelle marque a pour emblème ${m.e} ?`, c: [m.n, ...shuffle(L.filter(x => x !== m)).slice(0, 3).map(x => x.n)], a: 0, e: `C'est ${m.n} (${m.p}). ${m.a}` })) });
+  if (kind === "pays") { const P = [...new Set(MARQUES.map(m => m.p))];
+    return runQuiz(root, { key, back, n: 12, title: `🌍 De quel pays ? (${titre})`, questions: L.map(m => ({ q: `De quel pays vient la marque ${m.n} ?`, img: undefined, c: [m.p, ...shuffle(P.filter(p => p !== m.p)).slice(0, 3)], a: 0, e: `${m.n} vient de ce pays : ${m.p}. ${m.a}` })) }); }
+  if (kind === "anecdote") return runQuiz(root, { key, back, n: 10, title: `💡 Le savais-tu ? (${titre})`, questions: L.map(m => ({ q: `De quelle marque parle-t-on ? « ${m.a} »`, c: [m.n, ...shuffle(L.filter(x => x !== m && x.p === m.p).concat(shuffle(L.filter(x => x.p !== m.p)))).slice(0, 2).map(x => x.n)], a: 0, e: `C'est ${m.n}, une marque ${m.p === "États-Unis" ? "américaine" : "de " + m.p}.` })) });
+}
+function marquesHTML() {
+  const byP = {}; MARQUES.forEach(m => (byP[m.p] = byP[m.p] || []).push(m));
+  return `<section class="section" id="marques"><h2>🌍 Les marques de voitures du monde</h2><p>${MARQUES.length} marques, des plus connues aux plus rares. Devine-les grâce à leur emblème, leur pays ou une anecdote !</p>
+    <div class="grid">${[["embleme", "🔍 Devine la marque d'après son emblème"], ["pays", "🌍 De quel pays vient la marque ?"], ["anecdote", "💡 Le savais-tu ? Quelle marque ?"]].map(([k, t]) => `<div class="card c-orange"><h3>${t}</h3><div class="row">${[1, 2, 3].map(l => `<a class="btn sm ${l === 1 ? "g" : l === 2 ? "o" : "r"}" href="#/jeu/marques-${k}-${l}">${["", "🟢 Facile", "🟠 Moyen", "🔴 Expert (rares)"][l]}${quizStars(`marques-${k}-${l}`) ? " " + "⭐".repeat(quizStars(`marques-${k}-${l}`)) : ""}</a>`).join("")}</div></div>`).join("")}</div>
+    <details class="card mt"><summary><b>📚 Voir toutes les marques par pays</b></summary><div class="brands">${Object.entries(byP).map(([p, ms]) => `<div class="brandp"><h4>${ms[0].f ? `<img src="img/flags/${ms[0].f}.png" alt="" style="height:20px;vertical-align:-3px"> ` : ""}${esc(p)}</h4>${ms.map(m => `<p><b>${esc(m.n)}</b>${m.lv === 3 ? ` <span class="pill r" style="font-size:.7rem">rare</span>` : ""}${m.e ? `<br><small>Emblème : ${esc(m.e)}</small>` : ""}</p>`).join("")}</div>`).join("")}</div></details></section>`;
+}
+
+/* ---------------- ACTIVITÉS PAS À PAS : une question, une correction ---------------- */
+function runSteps(root, id) {
+  const c = byId[id]; if (!c || !c.corrige.length) { root.innerHTML = notFound(); return; }
+  const steps = [];
+  c.corrige.forEach(e => {
+    const items = parseEnonce(e.enonce).items, bl = e.blanks || [], auto = bl.length && bl.length === e.reponses.length && bl.every(b => b.k === 0);
+    if (items.length >= 2) items.forEach((it, j) => steps.push({ e, it, rep: auto ? e.reponses[bl.findIndex(b => b.l === it.l)] : (items.length === e.reponses.length ? e.reponses[j] : null), j, last: j === items.length - 1, nb: items.length }));
+    else steps.push({ e, it: null, rep: null, last: true, nb: 1 });
+  });
+  let i = 0, ok = 0;
+  const show = () => {
+    if (i >= steps.length) { const p = ok / steps.length; if (p >= .7) confetti(); saveQuiz("pas-" + id, ok, steps.length);
+      root.innerHTML = `<div class="quiz" style="max-width:1000px"><div class="qbox result"><div class="medal">${p === 1 ? "🏆" : p >= .7 ? "🥇" : "💪"}</div><h2>${ok} réponse${ok > 1 ? "s" : ""} juste${ok > 1 ? "s" : ""} sur ${steps.length}</h2><div class="row" style="justify-content:center"><button class="btn g" id="again">🔁 Recommencer</button><a class="btn w" href="#/chap/${id}">📘 Revoir le cours</a></div></div></div>`;
+      root.querySelector("#again").onclick = () => runSteps(root, id); return; }
+    const s = steps[i], e = s.e, k = `${c.id}-${e.n}-s${s.it ? s.it.l : "x"}`;
+    root.innerHTML = `<div class="quiz" style="max-width:1000px"><div class="qbox">
+      <div class="qtop"><span>🪜 ${esc(c.title)}</span><span>Question ${i + 1} sur ${steps.length} · ⭐ ${ok}</span></div>
+      <div class="bar"><i style="width:${i / steps.length * 100}%"></i></div>
+      <h3><span class="n-badge">${e.n}</span> ${esc(e.titre)}${s.it ? ` <span class="pill p">question ${s.it.l}) · ${s.j + 1}/${s.nb}</span>` : ""}</h3>
+      <div class="step-layout">
+        <div class="sheet small-sheet"><img src="pages/${c.id}/ex${e.n}.jpg" alt="Activité ${e.n}" data-zoom="pages/${c.id}/ex${e.n}.jpg">${s.it && e.blanks ? e.blanks.filter(b => b.l === s.it.l).map(b => `<span class="spot" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"></span>`).join("") : ""}</div>
+        <div class="step-q">
+          ${s.it ? `<div class="consigne-box"><p>${esc(e.consigne)}</p></div><div class="question-big"><b>${s.it.l})</b> ${esc(s.it.t.replace(/\s{2,}/g, " … "))}</div>` : `<div class="consigne-box"><p>${esc(e.consigne || e.titre)}</p></div>`}
+          <textarea class="bigans" placeholder="✏️ J'écris ma réponse ici…">${esc(mem.essai[k] || "")}</textarea>
+          <div class="row"><button class="btn g" id="chk">✔️ Voir la correction</button></div>
+          <div class="feedback" id="sfb"></div>
+        </div></div></div></div>`;
+    const ta = root.querySelector(".bigans"); ta.focus(); ta.oninput = () => { mem.essai[k] = ta.value; store.save(); };
+    root.querySelector("#chk").onclick = () => {
+      root.querySelector("#chk").remove(); const fb = root.querySelector("#sfb");
+      let auto = null;
+      if (s.rep && s.it) { const base = tokA(s.it.t), exp = minusTok(tokA(s.rep), base).join(" "), raw = tokA(ta.value); auto = raw.length > 0 && [raw.join(" "), minusTok(raw, base).join(" ")].some(g => g && (g === exp || (exp.split(" ").length > 1 && exp.startsWith(g) && g.length >= 3))); }
+      const corr = s.rep ? `<p class="fb-answer">✅ Correction : <b>${esc(s.rep)}</b></p>` : (s.last ? (e.reponses.length ? `<ul class="reps">${e.reponses.map(r => `<li>✔️ ${esc(r)}</li>`).join("")}</ul>` : e.tableau ? `<pre>${esc(e.tableau)}</pre>` : `<p>👀 La correction est un dessin : regarde les pages du corrigé du chapitre.</p>`) : `<p class="muted">La correction de cette activité s'affichera à la dernière question.</p>`);
+      fb.className = "feedback show " + (auto === false ? "bad" : "good");
+      fb.innerHTML = `<div class="fb-title">${auto === true ? "🎉 C'est juste !" : auto === false ? "🔎 Compare avec la correction" : "✅ La correction"}</div>${corr}${s.last && e.astuce ? `<div class="pourquoi"><b>📖 Comment faire ?</b><br>${esc(e.astuce)}</div>` : ""}
+        <div class="row mt"><b>Alors ?</b><button class="btn g" data-v="1">✅ J'avais juste</button><button class="btn o" data-v="0">🔁 Je me suis trompé</button></div>`;
+      fb.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { if (b.dataset.v === "1") { ok++; toast("Bravo ! ⭐"); } if (s.last) { mem.ex[c.id] = mem.ex[c.id] || {}; if (b.dataset.v === "1" && !mem.ex[c.id][e.n]) mem.ex[c.id][e.n] = "ok"; store.save(); } i++; show(); });
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+  };
+  show();
+}
 
 /* ---------------- routeur ---------------- */
 function route() {
@@ -1121,7 +1379,7 @@ function route() {
   else if (a === "cours") app.innerHTML = viewCours(b, c);
   else if (a === "chap") { app.innerHTML = viewChapter(b); bindChapter(b); const ch = byId[b]; nav = ch && ch.level === "astro" ? "astro" : ch && ch.level === "atlas" ? "geo" : "cours"; }
   else if (a === "jeux") app.innerHTML = viewJeux();
-  else if (a === "jeu") { app.innerHTML = viewJeu(b); startGame(b, document.getElementById("game")); nav = b && b.startsWith("astro") ? "astro" : b && b.startsWith("garage") ? "garage" : b === "devine-langue" ? "langues" : b === "taekwondo" ? "taekwondo" : ["poesie", "auteurs", "morales", "poesie-fable"].includes(b) ? "poesie" : "jeux"; }
+  else if (a === "jeu") { app.innerHTML = viewJeu(b); startGame(b, document.getElementById("game")); nav = b && b.startsWith("astro") ? "astro" : b && b.startsWith("garage") ? "garage" : b === "devine-langue" ? "langues" : b === "taekwondo" || (b && b.startsWith("tkd-")) ? "taekwondo" : b && b.startsWith("marques") ? "garage" : b && b.startsWith("piano") ? "piano" : ["poesie", "auteurs", "morales", "poesie-fable"].includes(b) ? "poesie" : "jeux"; }
   else if (a === "astro" && b === "lune") { app.innerHTML = viewMoon(); bindMoon(); nav = "astro"; }
   else if (a === "astro") { app.innerHTML = viewAstro(); bindAstro(); }
   else if (a === "geo") { app.innerHTML = viewGeo(); bindGeo(); }
@@ -1129,6 +1387,8 @@ function route() {
   else if (a === "poesie") { app.innerHTML = viewPoesie(b); bindPoesie(); }
   else if (a === "langues") app.innerHTML = viewLangues();
   else if (a === "taekwondo") { app.innerHTML = viewTaekwondo(); bindTaekwondo(); }
+  else if (a === "piano") { app.innerHTML = viewPiano(); bindPiano(); }
+  else if (a === "pas") { const ch = byId[b]; app.innerHTML = `<div class="crumbs"><a href="#/chap/${b}">⬅️ ${ch ? esc(ch.title) : ""}</a></div><div id="game"></div>`; runSteps(document.getElementById("game"), b); nav = ch && ch.level === "astro" ? "astro" : "cours"; }
   else if (a === "qchap") { const ch = byId[b]; app.innerHTML = `<div class="crumbs"><a href="#/chap/${b}">⬅️ ${ch ? esc(ch.title) : ""}</a></div><div id="game"></div>`; runChapQuiz(document.getElementById("game"), b); nav = ch && ch.level === "astro" ? "astro" : "cours"; }
   else if (a === "langue" && c === "fiche") { app.innerHTML = viewFiche(b, parts[3]); bindFiche(b, parts[3]); nav = "langues"; }
   else if (a === "langue") { app.innerHTML = viewLangue(b); const h = document.getElementById("hello"); if (h) h.onclick = () => playAudio(`audio/${b}/salut-0.mp3`, langOf(b).bonjour, b); nav = "langues"; }

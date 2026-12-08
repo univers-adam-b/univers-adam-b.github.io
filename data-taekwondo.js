@@ -91,6 +91,32 @@ window.TKD = {
     { nom: "Rouge (2e barrette)", base: "#dc2229", bars: ["#111111","#111111"], keup: "1er keup" },
     { nom: "Noire (16 ans min.)", base: "#111111", bars: [], keup: "1er dan" }
   ],
+  devinettes: [
+    { q: "Je suis blanc, on me met pour s'entraîner, et on me ferme avec une ceinture. Qui suis-je ?", c: ["le dobok", "le dojang", "le kihap"], a: 0, e: "C'est le DOBOK, la tenue du taekwondo." },
+    { q: "Je suis une grande salle avec des tapis. On me salue en entrant. Qui suis-je ?", c: ["le dojang", "le dobok", "le poomsae"], a: 0, e: "C'est le DOJANG, la salle d'entraînement." },
+    { q: "On me crie très fort en frappant pour se donner de l'énergie. Qui suis-je ?", c: ["le kihap", "le charyeot", "le ti"], a: 0, e: "C'est le KIHAP !" },
+    { q: "Je suis une suite de mouvements qu'on apprend par cœur, comme une danse de combat. Qui suis-je ?", c: ["le poomsae", "le kyorugi", "le kyeokpa"], a: 0, e: "C'est le POOMSAE." },
+    { q: "Ma jambe tourne en arc de cercle et je frappe avec le dessus du pied. Qui suis-je ?", c: ["dollyeo chagi", "ap chagi", "yeop chagi"], a: 0, e: "C'est DOLLYEO CHAGI, le coup de pied circulaire." },
+    { q: "Je monte tout droit et je redescends comme un marteau. Qui suis-je ?", c: ["naeryeo chagi", "dollyeo chagi", "ap chagi"], a: 0, e: "C'est NAERYEO CHAGI, le coup de pied marteau." },
+    { q: "Je suis le premier coup de pied qu'on apprend : je frappe droit devant. Qui suis-je ?", c: ["ap chagi", "yeop chagi", "naeryeo chagi"], a: 0, e: "C'est AP CHAGI, le coup de pied de face." },
+    { q: "Quand le maître me dit, tout le monde se met au garde-à-vous. Qui suis-je ?", c: ["charyeot", "sijak", "geuman"], a: 0, e: "C'est CHARYEOT : garde-à-vous !" },
+    { q: "Quand le maître me dit, le combat s'arrête tout de suite. Qui suis-je ?", c: ["geuman", "sijak", "junbi"], a: 0, e: "C'est GEUMAN : stop !" },
+    { q: "Je suis la première ceinture, celle du débutant. Qui suis-je ?", c: ["la ceinture blanche", "la ceinture jaune", "la ceinture noire"], a: 0, e: "C'est la ceinture BLANCHE, comme celle d'Adam !" },
+    { q: "Je suis une petite bande de couleur cousue au bout de la ceinture. Qui suis-je ?", c: ["une barrette", "un dan", "un dobok"], a: 0, e: "C'est une BARRETTE : un keup de plus !" },
+    { q: "Je suis le combat entre deux taekwondoïstes protégés par un casque et un plastron. Qui suis-je ?", c: ["le kyorugi", "le poomsae", "le kyeokpa"], a: 0, e: "C'est le KYORUGI, le combat." }
+  ],
+  vraiFaux: [
+    { q: "Le taekwondo vient du Japon.", v: false, e: "Faux : il vient de CORÉE. Le karaté, lui, vient du Japon." },
+    { q: "On salue en entrant dans le dojang.", v: true, e: "Vrai : le salut montre le respect." },
+    { q: "Le taekwondo est un sport olympique.", v: true, e: "Vrai : depuis les Jeux de Sydney en 2000." },
+    { q: "On s'entraîne avec des chaussures de sport.", v: false, e: "Faux : on s'entraîne pieds nus sur les tapis." },
+    { q: "« Hana, dul, set » veut dire « un, deux, trois ».", v: true, e: "Vrai ! Puis net (4) et daseot (5)." },
+    { q: "Chez les enfants, la ceinture orange vient juste après la blanche.", v: false, e: "Faux : après la blanche, il y a la JAUNE, puis la jaune avec une barrette orange, puis l'orange." },
+    { q: "On peut avoir la ceinture noire 1er dan à 8 ans.", v: false, e: "Faux : la ceinture noire 1er dan, c'est à partir de 16 ans." },
+    { q: "Le kihap est un cri qui donne de l'énergie.", v: true, e: "Vrai !" },
+    { q: "La maîtrise de soi est une valeur importante du taekwondo.", v: true, e: "Vrai : on contrôle ses gestes et sa colère." },
+    { q: "« Sijak » veut dire « stop ».", v: false, e: "Faux : sijak veut dire COMMENCEZ. Stop, c'est geuman." }
+  ],
   quiz: [
     { q: "De quel pays vient le taekwondo ?", c: ["la Corée", "le Japon", "la Chine"], a: 0, e: "Le taekwondo est un art martial CORÉEN. Le karaté, lui, vient du Japon, et le kung-fu de la Chine." },
     { q: "Que veut dire « taekwondo » ?", c: ["la voie du pied et du poing", "le combat des tigres", "la danse des ceintures"], a: 0, e: "Tae = le pied, kwon = le poing, do = la voie (le chemin pour progresser)." },

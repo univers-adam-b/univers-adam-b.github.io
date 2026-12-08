@@ -267,6 +267,12 @@ CONTENT.poems = [
     "Tout suffocant", "Et blême, quand", "Sonne l'heure,", "Je me souviens", "Des jours anciens", "Et je pleure ;", "",
     "Et je m'en vais", "Au vent mauvais", "Qui m'emporte", "Deçà, delà,", "Pareil à la", "Feuille morte."],
     mots: { "sanglots": "les pleurs", "langueur": "une tristesse qui rend tout mou", "monotone": "toujours pareil", "blême": "tout pâle", "deçà, delà": "de-ci, de-là, dans tous les sens" } },
+  { id: "feuille", type: "poesie", niveau: "CM1", titre: "La Feuille", auteur: "Antoine-Vincent Arnault", dates: "1766-1834", img: "🍂🌬️🌳", vers: [
+    "De la tige détachée,", "Pauvre feuille desséchée,", "Où vas-tu ? — Je n'en sais rien.", "L'orage a brisé le chêne", "Qui seul était mon soutien.",
+    "De son inconstante haleine", "Le zéphyr ou l'aquilon", "Depuis ce jour me promène", "De la forêt à la plaine,", "De la montagne au vallon.",
+    "Je vais où le vent me mène,", "Sans me plaindre ou m'effrayer :", "Je vais où va toute chose,", "Où va la feuille de rose", "Et la feuille de laurier."],
+    mots: { "la tige": "la petite branche qui tient la feuille", "desséchée": "toute sèche", "son inconstante haleine": "son souffle qui change tout le temps", "le zéphyr": "un vent doux", "l'aquilon": "un vent froid du nord", "le vallon": "une petite vallée", "le laurier": "un arbuste aux feuilles toujours vertes" },
+    note: "Le destin d'une feuille emportée par le vent : c'est le thème de ce poème de 1815. Le poète parle aussi de lui-même, obligé de quitter la France." },
   { id: "coccinelle", type: "poesie", niveau: "CM1", titre: "La Coccinelle", auteur: "Victor Hugo", dates: "1802-1885", img: "🐞🌹🐦", vers: [
     "Elle me dit : « Quelque chose", "Me tourmente. » Et j'aperçus", "Son cou de neige, et, dessus,", "Un petit insecte rose.", "",
     "J'aurais dû — mais, sage ou fou,", "À seize ans on est farouche, —", "Voir le baiser sur sa bouche", "Plus que l'insecte à son cou.", "",
