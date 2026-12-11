@@ -88,23 +88,53 @@ const QUICK = [
   ["🦊", "Fables", "#/poesie/fables", "#65a30d"], ["🎹", "Piano", "#/piano", "#4c1d95"], ["🌍", "Marques de voitures", "#/garage", "#ea580c"], ["🇰🇷", "Coréen", "#/langue/ko", "#1d4ed8"], ["🇸🇪", "Suédois", "#/langue/sv", "#0369a1"], ["🥋", "Taekwondo", "#/taekwondo", "#b91c1c"], ["🏎️", "Mon garage", "#/garage", "#0f172a"], ["⭐", "Mes étoiles", "#/etoiles", "#ca8a04"]
 ];
 
+
+/* ---------------- GRANDES RUBRIQUES ---------------- */
+const GROUPS = [
+  { id: "ecole", emo: "🎒", t: "À l'école", c: "#16a34a", d: "Mes cours de CE2, CM1 et CM2, les jeux pour s'entraîner et les poésies.",
+    subs: [["cours", "📚", "Mes cours", "#/cours", "CE2, CM1 et CM2 : toutes les matières, avec corrigés"], ["jeux", "🎮", "Jeux & quiz", "#/jeux", "Tables, calcul mental, homophones, conjugaison…"], ["poesie", "📜", "Poésies & fables", "#/poesie", "Des poésies à apprendre et les fables de La Fontaine"]],
+    quick: [["🎒", "Cours CE2", "#/cours/CE2"], ["🚀", "Cours CM1", "#/cours/CM1"], ["🏆", "Cours CM2", "#/cours/CM2"], ["🏁", "Grand Prix des tables", "#/jeu/course"], ["⚡", "Calcul mental", "#/jeu/calcul-CE2"], ["🔤", "a / à, et / est…", "#/jeu/homophones"], ["⏰", "Conjugaison", "#/jeu/conjugaison"], ["🦊", "Fables", "#/poesie/fables"]] },
+  { id: "monde", emo: "🌍", t: "Je découvre le monde", c: "#2563eb", d: "La Terre et ses pays, le ciel et les planètes, et les langues du monde.",
+    subs: [["geo", "🗺️", "Géographie", "#/geo", "Cartes, drapeaux, capitales, régions de France"], ["astro", "🔭", "Astronomie", "#/astro", "La Lune, les planètes, les étoiles, en 3 niveaux"], ["langues", "🗣️", "Langues", "#/langues", "Anglais, espagnol, arabe, chinois… avec de vraies voix"]],
+    quick: [["🚩", "Drapeaux", "#/jeu/drapeaux"], ["🏙️", "Capitales", "#/jeu/capitales"], ["🌙", "La Lune ce soir", "#/astro/lune"], ["🌌", "Quiz astronomie", "#/jeu/astro-1"], ["🇬🇧", "Anglais", "#/langue/en"], ["🇪🇸", "Espagnol", "#/langue/es"], ["🌍", "Devine la langue", "#/jeu/devine-langue"]] },
+  { id: "passions", emo: "🌟", t: "Mes passions", c: "#ea580c", d: "Ce que j'aime en dehors de l'école : la musique, le sport et les voitures.",
+    subs: [["piano", "🎹", "Piano", "#/piano", "Je joue mes premiers morceaux"], ["taekwondo", "🥋", "Taekwondo", "#/taekwondo", "L'art martial coréen : coups de pied, vocabulaire, respect"], ["garage", "🏎️", "Mon garage", "#/garage", "Mes voitures miniatures et les marques du monde"]],
+    quick: [["🚗", "Quiz des marques", "#/jeu/marques-embleme-1"], ["🔢", "Les maths de mon garage", "#/jeu/garage-maths"], ["🥋", "Quiz taekwondo", "#/jeu/taekwondo"]] }
+];
+const GROUP_OF = {}; GROUPS.forEach(g => g.subs.forEach(s => GROUP_OF[s[0]] = g.id));
+function renderNav() {
+  document.getElementById("nav").innerHTML = `<a href="#/" data-nav="accueil" class="nav-top"><span>🏠</span>Accueil</a>` +
+    GROUPS.map(g => `<div class="nav-group" data-group="${g.id}"><a href="#/${g.id}" class="nav-top" data-nav="${g.id}"><span>${g.emo}</span>${g.t}<i class="caret">▾</i></a>
+      <div class="nav-drop">${g.subs.map(s => `<a href="${s[3]}" data-nav="${s[0]}"><span>${s[1]}</span>${esc(s[2])}</a>`).join("")}</div></div>`).join("") +
+    `<a href="#/etoiles" data-nav="etoiles" class="nav-top stars-link"><span>⭐</span><b id="star-count">0</b></a>`;
+}
+function viewGroup(id) {
+  const g = GROUPS.find(x => x.id === id);
+  return `<div class="group-head" style="--c:${g.c}"><div class="big-emo">${g.emo}</div><div><h1>${g.t}</h1><p>${g.d}</p></div></div>
+  <div class="grid">${g.subs.map(s => `<a class="card sub-card" href="${s[3]}" style="--c:${g.c}"><div class="big-emo">${s[1]}</div><h3>${esc(s[2])}</h3><p>${s[4]}</p></a>`).join("")}</div>
+  <section class="section"><div class="section-title"><span class="emo">🚀</span><h2>Je clique et j'y vais !</h2></div>
+  <div class="tiles">${g.quick.map(q => `<a class="tile" href="${q[2]}" style="--c:${g.c}"><span>${q[0]}</span><b>${q[1]}</b></a>`).join("")}</div></section>`;
+}
+
 /* ---------------- ACCUEIL ---------------- */
 function viewHome() {
   const moon = moonAge(new Date());
   return `
-  <section class="hero"><div class="starfield"></div>
-    <div style="position:relative">
-      <h1>Bonjour, je m'appelle <span class="hi">Adam</span> ! 👋</h1>
-      <p>J'ai 8 ans et je suis en <b>CE2</b> à l'école <b>Notre-Dame de Saint-Théodore</b>, à Marseille. Bienvenue dans mon monde : mon école, ce que j'aime, ce que j'apprends… et plein de jeux pour apprendre avec moi !</p>
-      <div class="tags"><span class="pill y">📐 les maths</span><span class="pill b">📜 les poésies</span><span class="pill p">🔭 l'astronomie</span><span class="pill g">🌍 la géographie</span><span class="pill o">🏎️ les voitures</span></div>
-      <div class="row mt"><a class="btn y" href="#/cours">📚 Voir les cours</a><a class="btn w" href="#/jeux">🎮 Jouer</a></div>
+  <section class="hero hero-photo">
+    <div class="hero-txt">
+      <span class="hero-kicker">Élève de CE2 · Marseille</span>
+      <h1>Bonjour, je m'appelle <span class="hi">Adam</span>.</h1>
+      <p>Je suis en <b>CE2</b> à l'école <b>Notre-Dame de Saint-Théodore</b>, à Marseille. Bienvenue dans mon monde : mon école, ce que j'aime, ce que j'apprends… et des jeux pour apprendre avec moi.</p>
+      <div class="row mt"><a class="btn y" href="#/cours">📚 Voir les cours</a><a class="btn w" href="#/jeux">🎮 S'entraîner</a></div>
     </div>
-    <div style="position:relative">${HERO_SVG}</div>
+    <a class="hero-credit" href="https://commons.wikimedia.org/wiki/File:Empty_classroom_2020.jpg" target="_blank" rel="noopener">Photo : Dobrislava, Wikimedia Commons, CC BY-SA 4.0</a>
   </section>
 
   <section class="section">
-    <div class="section-title"><span class="emo">🚀</span><h2>Accès rapide : je clique et je joue !</h2></div>
-    <div class="tiles">${QUICK.map(q => `<a class="tile" href="${q[2]}" style="--c:${q[3]}"><span>${q[0]}</span><b>${q[1]}</b></a>`).join("")}</div>
+    <div class="section-title"><span class="emo">🧭</span><h2>Mon site en 3 grandes rubriques</h2></div>
+    <div class="groups">${GROUPS.map(g => `<div class="group-card" style="--c:${g.c}"><a class="group-title" href="#/${g.id}"><span>${g.emo}</span><h3>${g.t}</h3></a><p>${g.d}</p>
+      <div class="group-subs">${g.subs.map(s => `<a href="${s[3]}"><span>${s[1]}</span>${esc(s[2])}</a>`).join("")}</div>
+      <div class="group-quick">${g.quick.slice(0, 4).map(q => `<a href="${q[2]}">${q[0]} ${q[1]}</a>`).join("")}</div></div>`).join("")}</div>
   </section>
 
   <section class="section">
@@ -754,6 +784,7 @@ function viewCredits() {
   <div class="card"><h2>📚 Les cours</h2><p>Les fiches de cours, les activités et les corrigés (CE2, CM1, CM2, astronomie et atlas) ont été préparés spécialement pour ce site. Les mascottes et les schémas ont été dessinés pour les fiches.</p>
   <p>Les drapeaux viennent des emojis <b>Noto Color Emoji</b> (Google, licence libre Apache 2.0 / SIL OFL).</p></div>
   <div class="card mt"><h2>🏎️ Photos de mon garage</h2><p>Ce sont des photos de vraies voitures (pas des miniatures), publiées sur Wikimedia Commons :</p><ul>${C.cars.map(c => `<li><b>${esc(c.nom)}</b> — <a href="${c.url}" target="_blank" rel="noopener">${esc(c.credit)}</a></li>`).join("")}</ul></div>
+  <div class="card mt"><h2>🏫 Photo de la page d'accueil</h2><p>Salle de classe de l'école primaire Djura Jakšić (Kikinda, Serbie) — <a href="https://commons.wikimedia.org/wiki/File:Empty_classroom_2020.jpg" target="_blank" rel="noopener">Dobrislava, Wikimedia Commons</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></div>
   <div class="card mt"><h2>🔭 Photos d'astronomie</h2><p>Photos publiées sur Wikimedia Commons :</p><ul>${Object.entries(ASTRO_CREDITS).map(([k, v]) => `<li>${k} : ${esc(v)}</li>`).join("")}</ul>
   <p>Licences : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr" target="_blank" rel="noopener">CC0</a></p></div>
   <div class="card mt"><h2>📜 Poésies et fables</h2><p>Les textes de Jean de La Fontaine, Florian, Victor Hugo, Paul Verlaine et Charles Baudelaire, ainsi que la chanson « Au clair de la lune », sont dans le domaine public. « Le Lion et la Souris » est raconté d'après Ésope.</p></div>
@@ -1378,8 +1409,9 @@ function route() {
   if (!a) app.innerHTML = viewHome();
   else if (a === "cours") app.innerHTML = viewCours(b, c);
   else if (a === "chap") { app.innerHTML = viewChapter(b); bindChapter(b); const ch = byId[b]; nav = ch && ch.level === "astro" ? "astro" : ch && ch.level === "atlas" ? "geo" : "cours"; }
+  else if (GROUP_OF[a] === undefined && GROUPS.some(g => g.id === a)) app.innerHTML = viewGroup(a);
   else if (a === "jeux") app.innerHTML = viewJeux();
-  else if (a === "jeu") { app.innerHTML = viewJeu(b); startGame(b, document.getElementById("game")); nav = b && b.startsWith("astro") ? "astro" : b && b.startsWith("garage") ? "garage" : b === "devine-langue" ? "langues" : b === "taekwondo" || (b && b.startsWith("tkd-")) ? "taekwondo" : b && b.startsWith("marques") ? "garage" : b && b.startsWith("piano") ? "piano" : ["poesie", "auteurs", "morales", "poesie-fable"].includes(b) ? "poesie" : "jeux"; }
+  else if (a === "jeu") { app.innerHTML = viewJeu(b); startGame(b, document.getElementById("game")); nav = b && b.startsWith("astro") ? "astro" : b && b.startsWith("garage") ? "garage" : b === "devine-langue" ? "langues" : b === "taekwondo" || (b && b.startsWith("tkd-")) ? "taekwondo" : b && b.startsWith("marques") ? "garage" : b && b.startsWith("piano") ? "piano" : ["drapeaux", "capitales", "continents", "regions"].includes(b) ? "geo" : ["poesie", "auteurs", "morales", "poesie-fable"].includes(b) ? "poesie" : "jeux"; }
   else if (a === "astro" && b === "lune") { app.innerHTML = viewMoon(); bindMoon(); nav = "astro"; }
   else if (a === "astro") { app.innerHTML = viewAstro(); bindAstro(); }
   else if (a === "geo") { app.innerHTML = viewGeo(); bindGeo(); }
@@ -1396,10 +1428,15 @@ function route() {
   else if (a === "etoiles") { app.innerHTML = viewEtoiles(); const r = document.getElementById("reset"); if (r) r.onclick = () => { if (confirm("Effacer toutes les étoiles et les essais de cet appareil ?")) { mem = { ex: {}, essai: {}, quiz: {} }; store.save(); route(); } }; }
   else if (a === "credits") app.innerHTML = viewCredits();
   else app.innerHTML = notFound();
-  document.querySelectorAll(".nav a").forEach(x => x.classList.toggle("on", x.dataset.nav === nav));
+  const grp = GROUPS.find(g => g.id === nav) ? nav : GROUP_OF[nav];
+  document.querySelectorAll(".nav a").forEach(x => x.classList.toggle("on", x.dataset.nav === nav || x.dataset.nav === grp));
+  const G = GROUPS.find(g => g.id === grp), sb = document.getElementById("subbar");
+  sb.innerHTML = G ? `<a href="#/${G.id}" class="sb-group">${G.emo} ${G.t}</a>` + G.subs.map(s => `<a href="${s[3]}" class="${s[0] === nav ? "on" : ""}">${s[1]} ${esc(s[2])}</a>`).join("") : "";
+  sb.style.display = G ? "" : "none";
   window.scrollTo(0, 0);
   updateStars();
 }
+renderNav();
 window.addEventListener("hashchange", route);
 route();
 startLive();
