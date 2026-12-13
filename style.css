@@ -437,3 +437,59 @@ h1{font-weight:900}h2,h3{font-weight:700}
 .livebar{background:#1f3c6d!important}
 .group-head .big-emo{font-size:3rem}
 @media (max-width:980px){.nav{align-items:stretch}.nav>a.nav-top{align-self:flex-start}}
+
+/* ===== Langue des signes ===== */
+.inp{border:2px solid #cbd5e1;border-radius:12px;padding:10px 14px;font:inherit;font-size:1.1rem;font-weight:700;background:#fff;color:var(--ink)}
+.inp:focus{outline:3px solid var(--yellow);border-color:var(--night)}
+.spell{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.spell figure{margin:0;text-align:center;background:#fff;border-radius:12px;padding:4px;box-shadow:var(--shadow)}
+.spell img{height:80px;width:auto;display:block;border-radius:8px}
+.spell.big img{height:120px}
+.spell figcaption{font-weight:900;color:var(--night)}
+.spell .gap{width:24px}
+.alpha{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.alpha-card{border:0;background:#fff;border-radius:14px;padding:6px;box-shadow:var(--shadow);cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center}
+.alpha-card img{height:100px;max-width:100%;object-fit:contain;border-radius:8px}
+.alpha-card b{font-size:1.4rem;color:var(--night)}
+.alpha-card.on{outline:4px solid var(--purple)}
+.signgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.signgrid.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:640px){.signgrid.three{grid-template-columns:1fr}}
+.signcard{margin:0;background:#fff;border:0;border-radius:16px;padding:8px;box-shadow:var(--shadow);cursor:pointer;font:inherit;text-align:center}
+.signcard video,.lsfvid{width:100%;max-width:420px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#e2e8f0;display:block;margin:0 auto}
+.signcard figcaption{font-weight:800;font-size:1.1rem;padding:6px 0 2px}
+.signcard figcaption span{font-size:1.4rem}
+.signcard.playing{outline:4px solid var(--yellow)}
+.signcard.good{outline:4px solid var(--green)} .signcard.bad{outline:4px solid var(--red)}
+.qq .lsfvid{max-width:360px;margin-bottom:10px}
+
+/* ===== Le petit journal ===== */
+.arts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.art-card{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;text-decoration:none;color:inherit;border-left:6px solid var(--c)}
+.art-card img{width:92px;height:92px;object-fit:cover;border-radius:12px}
+.art-card h3{margin:2px 0 4px;font-size:1.05rem}
+.art-emo{width:92px;height:92px;border-radius:12px;display:grid;place-items:center;font-size:3rem;background:color-mix(in srgb,var(--c) 15%,#fff)}
+.art-rub{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--c)}
+.article{background:var(--paper,#fff);border-radius:16px;padding:22px;box-shadow:var(--shadow);border-top:8px solid var(--c)}
+.art-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.art-head img{width:140px;height:140px;object-fit:cover;border-radius:14px}
+.art-head h1{font-family:Merriweather,Georgia,serif;margin:4px 0;font-size:1.7rem;line-height:1.25}
+@media (max-width:640px){.art-head{grid-template-columns:1fr}.art-head img{width:100%;height:180px}}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;padding:10px;background:#f1f5f9;border-radius:14px;position:sticky;top:110px;z-index:5}
+.player .sp.on{background:var(--night);color:#fff}
+.hidebox{font-weight:700;display:flex;gap:6px;align-items:center;margin-left:auto}
+.art-body{font-size:1.28rem;line-height:1.8;font-family:Merriweather,Georgia,serif}
+.art-body p{margin:0 0 14px}
+.sent{cursor:pointer;border-radius:6px;transition:background .2s}
+.sent:hover{background:#fef9c3}
+.sent.now{background:#fde047;box-shadow:0 0 0 3px #fde047}
+.hidetext .art-body{filter:blur(9px);user-select:none;pointer-events:none}
+.hidetext .art-head h1{filter:blur(6px)}
+table.conj{border-collapse:collapse;margin-top:10px;font-size:1.1rem}
+table.conj td{padding:6px 14px;border-bottom:1px solid #e2e8f0}
+.dictee-corr{font-size:1.3rem;line-height:1.9}
+.dw-ok{background:#dcfce7;border-radius:6px;padding:1px 4px}
+.dw-bad{background:#fee2e2;border-radius:6px;padding:1px 4px;text-decoration:underline wavy #ef4444}
+.art-fig{margin:0}.art-fig img{width:220px;height:150px;object-fit:cover;border-radius:14px;cursor:zoom-in;display:block}
+.art-fig .credit{font-size:.7rem;max-width:220px}
+@media (max-width:640px){.art-fig img{width:100%;height:190px}.art-fig .credit{max-width:none}}

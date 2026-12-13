@@ -84,7 +84,7 @@ const QUICK = [
   ["🚩", "Quiz drapeaux", "#/jeu/drapeaux", "#ef4444"], ["🏙️", "Capitales", "#/jeu/capitales", "#eab308"], ["🗺️", "Mon atlas", "#/geo", "#16a34a"],
   ["🇬🇧", "Anglais", "#/langue/en", "#2563eb"], ["🇪🇸", "Espagnol", "#/langue/es", "#dc2626"], ["🇮🇹", "Italien", "#/langue/it", "#15803d"],
   ["ع", "Arabe littéraire", "#/langue/ar", "#0f766e"], ["🇩🇿", "Arabe algérien", "#/langue/dz", "#047857"], ["🇨🇳", "Chinois", "#/langue/zh", "#b91c1c"],
-  ["🎤", "Je répète en anglais", "#/ljeu/en/repete/niv1", "#0891b2"], ["🌍", "Devine la langue", "#/jeu/devine-langue", "#0d9488"], ["📜", "Poésies", "#/poesie", "#c026d3"],
+  ["📰", "Le petit journal", "#/journal", "#334155"], ["🇬🇧", "Anglais +", "#/anglais", "#1e40af"], ["🤟", "Langue des signes", "#/signes", "#6d28d9"], ["✍️", "Dictée d'anglais", "#/dictee/A1", "#b91c1c"], ["🎤", "Je répète en anglais", "#/ljeu/en/repete/niv1", "#0891b2"], ["🌍", "Devine la langue", "#/jeu/devine-langue", "#0d9488"], ["📜", "Poésies", "#/poesie", "#c026d3"],
   ["🦊", "Fables", "#/poesie/fables", "#65a30d"], ["🎹", "Piano", "#/piano", "#4c1d95"], ["🌍", "Marques de voitures", "#/garage", "#ea580c"], ["🇰🇷", "Coréen", "#/langue/ko", "#1d4ed8"], ["🇸🇪", "Suédois", "#/langue/sv", "#0369a1"], ["🥋", "Taekwondo", "#/taekwondo", "#b91c1c"], ["🏎️", "Mon garage", "#/garage", "#0f172a"], ["⭐", "Mes étoiles", "#/etoiles", "#ca8a04"]
 ];
 
@@ -92,11 +92,11 @@ const QUICK = [
 /* ---------------- GRANDES RUBRIQUES ---------------- */
 const GROUPS = [
   { id: "ecole", emo: "🎒", t: "À l'école", c: "#16a34a", d: "Mes cours de CE2, CM1 et CM2, les jeux pour s'entraîner et les poésies.",
-    subs: [["cours", "📚", "Mes cours", "#/cours", "CE2, CM1 et CM2 : toutes les matières, avec corrigés"], ["jeux", "🎮", "Jeux & quiz", "#/jeux", "Tables, calcul mental, homophones, conjugaison…"], ["poesie", "📜", "Poésies & fables", "#/poesie", "Des poésies à apprendre et les fables de La Fontaine"]],
-    quick: [["🎒", "Cours CE2", "#/cours/CE2"], ["🚀", "Cours CM1", "#/cours/CM1"], ["🏆", "Cours CM2", "#/cours/CM2"], ["🏁", "Grand Prix des tables", "#/jeu/course"], ["⚡", "Calcul mental", "#/jeu/calcul-CE2"], ["🔤", "a / à, et / est…", "#/jeu/homophones"], ["⏰", "Conjugaison", "#/jeu/conjugaison"], ["🦊", "Fables", "#/poesie/fables"]] },
+    subs: [["cours", "📚", "Mes cours", "#/cours", "CE2, CM1 et CM2 : toutes les matières, avec corrigés"], ["jeux", "🎮", "Jeux & quiz", "#/jeux", "Tables, calcul mental, homophones, conjugaison…"], ["poesie", "📜", "Poésies & fables", "#/poesie", "Des poésies à apprendre et les fables de La Fontaine"], ["journal", "📰", "Le petit journal", "#/journal", "Des articles à lire et à écouter, avec un contrôle"]],
+    quick: [["📰", "Le petit journal", "#/journal"], ["🎒", "Cours CE2", "#/cours/CE2"], ["🚀", "Cours CM1", "#/cours/CM1"], ["🏆", "Cours CM2", "#/cours/CM2"], ["🏁", "Grand Prix des tables", "#/jeu/course"], ["⚡", "Calcul mental", "#/jeu/calcul-CE2"], ["🔤", "a / à, et / est…", "#/jeu/homophones"], ["⏰", "Conjugaison", "#/jeu/conjugaison"], ["🦊", "Fables", "#/poesie/fables"]] },
   { id: "monde", emo: "🌍", t: "Je découvre le monde", c: "#2563eb", d: "La Terre et ses pays, le ciel et les planètes, et les langues du monde.",
-    subs: [["geo", "🗺️", "Géographie", "#/geo", "Cartes, drapeaux, capitales, régions de France"], ["astro", "🔭", "Astronomie", "#/astro", "La Lune, les planètes, les étoiles, en 3 niveaux"], ["langues", "🗣️", "Langues", "#/langues", "Anglais, espagnol, arabe, chinois… avec de vraies voix"]],
-    quick: [["🚩", "Drapeaux", "#/jeu/drapeaux"], ["🏙️", "Capitales", "#/jeu/capitales"], ["🌙", "La Lune ce soir", "#/astro/lune"], ["🌌", "Quiz astronomie", "#/jeu/astro-1"], ["🇬🇧", "Anglais", "#/langue/en"], ["🇪🇸", "Espagnol", "#/langue/es"], ["🌍", "Devine la langue", "#/jeu/devine-langue"]] },
+    subs: [["geo", "🗺️", "Géographie", "#/geo", "Cartes, drapeaux, capitales, régions de France"], ["astro", "🔭", "Astronomie", "#/astro", "La Lune, les planètes, les étoiles, en 3 niveaux"], ["langues", "🗣️", "Langues", "#/langues", "Anglais, espagnol, arabe, chinois… avec de vraies voix"], ["anglais", "🇬🇧", "Anglais +", "#/anglais", "Grammaire, dictées et articles en anglais (A1-A2)"], ["signes", "🤟", "Langue des signes", "#/signes", "L'alphabet des doigts et plus de 100 signes en vidéo"]],
+    quick: [["🚩", "Drapeaux", "#/jeu/drapeaux"], ["🏙️", "Capitales", "#/jeu/capitales"], ["🌙", "La Lune ce soir", "#/astro/lune"], ["🌌", "Quiz astronomie", "#/jeu/astro-1"], ["🇬🇧", "Anglais", "#/langue/en"], ["🇪🇸", "Espagnol", "#/langue/es"], ["🇬🇧", "Anglais +", "#/anglais"], ["🤟", "Langue des signes", "#/signes"], ["✋", "Alphabet des doigts", "#/signes/alphabet"], ["✍️", "Dictée d'anglais", "#/dictee/A1"], ["🌍", "Devine la langue", "#/jeu/devine-langue"]] },
   { id: "passions", emo: "🌟", t: "Mes passions", c: "#ea580c", d: "Ce que j'aime en dehors de l'école : la musique, le sport et les voitures.",
     subs: [["piano", "🎹", "Piano", "#/piano", "Je joue mes premiers morceaux"], ["taekwondo", "🥋", "Taekwondo", "#/taekwondo", "L'art martial coréen : coups de pied, vocabulaire, respect"], ["garage", "🏎️", "Mon garage", "#/garage", "Mes voitures miniatures et les marques du monde"]],
     quick: [["🚗", "Quiz des marques", "#/jeu/marques-embleme-1"], ["🔢", "Les maths de mon garage", "#/jeu/garage-maths"], ["🥋", "Quiz taekwondo", "#/jeu/taekwondo"]] }
@@ -171,6 +171,8 @@ function viewHome() {
       <a class="card c-purple" href="#/astro"><div class="big-emo">🔭</div><h3>L'astronomie</h3><p>La Lune, les planètes, les étoiles… avec des quiz par niveau.</p></a>
       <a class="card c-green" href="#/geo"><div class="big-emo">🌍</div><h3>La géographie</h3><p>Cartes, drapeaux, capitales, régions de France.</p></a>
       <a class="card c-orange" href="#/garage"><div class="big-emo">🏎️</div><h3>Les voitures</h3><p>Ma collection de voitures miniatures au 1:18.</p></a>
+      <a class="card c-purple" href="#/signes"><div class="big-emo">🤟</div><h3>La langue des signes</h3><p>L'alphabet des doigts et plus de 100 signes en vidéo, pour parler avec les mains.</p></a>
+      <a class="card c-yellow" href="#/journal"><div class="big-emo">📰</div><h3>Le petit journal</h3><p>Des articles sur l'espace, la mer, le sport… à lire, à écouter, avec un contrôle.</p></a>
       <a class="card c-teal" href="#/langues"><div class="big-emo">🗣️</div><h3>Les langues</h3><p>Anglais, espagnol, italien, arabe littéraire, arabe algérien et chinois, avec de vraies voix.</p></a>
     </div>
   </section>
@@ -789,6 +791,8 @@ function viewCredits() {
   <p>Licences : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr" target="_blank" rel="noopener">CC0</a></p></div>
   <div class="card mt"><h2>📜 Poésies et fables</h2><p>Les textes de Jean de La Fontaine, Florian, Victor Hugo, Paul Verlaine et Charles Baudelaire, ainsi que la chanson « Au clair de la lune », sont dans le domaine public. « Le Lion et la Souris » est raconté d'après Ésope.</p></div>
   <div class="card mt"><h2>🔊 Les voix</h2><p>Les mots, les phrases et les poésies ont été enregistrés avec les voix de synthèse naturelles du modèle libre Kokoro (licence Apache 2.0). L'arabe et le suédois : voix Piper (licence MIT) ; le coréen : voix Mimic 3 « KSS ». Chaque mot a été réécouté par un logiciel de reconnaissance vocale pour repérer les erreurs.</p></div>
+  <div class="card mt"><h2>🤟 La langue des signes</h2><p>Les vidéos de signes ont été enregistrées par <b>Laura Jauvert</b> pour le projet <a href="https://lingualibre.org" target="_blank" rel="noopener">Lingua Libre</a> et publiées sur Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by/3.0/deed.fr" target="_blank" rel="noopener">CC BY 3.0</a>. Les images de l'alphabet dactylologique (« LSF Lettre A » à « Z ») ont été publiées sur Wikimedia Commons par Beao, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p></div>
+  <div class="card mt"><h2>📰 Le petit journal et l'anglais +</h2><p>Les articles, les leçons et les exercices ont été écrits pour ce site. Ils sont lus par les voix libres du modèle Kokoro (licence Apache 2.0). Photos des articles publiées sur Wikimedia Commons :</p><ul>${JOURNAL.filter(a => a.cr).map(a => `<li>${esc(a.titre)} : <a href="${a.cr[2]}" target="_blank" rel="noopener">${esc(a.cr[0])}</a>, ${esc(a.cr[1])}</li>`).join("")}</ul></div>
   <div class="card mt"><h2>🎹 Le piano</h2><p>Les notes de piano viennent de la banque de sons libre FluidR3_GM (Frank Wen, licence CC BY 3.0), via le projet « midi-js-soundfonts ».</p></div>`;
 }
 function notFound() { return `<div class="card center"><div style="font-size:4rem">🛸</div><h2>Oups, cette page s'est perdue dans l'espace !</h2><a class="btn" href="#/">🏠 Retour à l'accueil</a></div>`; }
@@ -839,7 +843,7 @@ function viewLangues() {
   return `<section class="hero" style="grid-template-columns:1fr;background:linear-gradient(140deg,#0f766e,#1e3a8a)"><div style="position:relative">
     <h1>🗣️ Les langues du monde</h1>
     <p>Ma maîtresse parle <b>5 langues</b> ! Moi aussi, je veux apprendre l'anglais, l'espagnol, l'arabe, le coréen du taekwondo, le suédois et même le chinois. Viens apprendre avec moi : écoute les mots avec une vraie voix, répète-les, puis joue pour les retenir.</p>
-    <div class="row mt"><a class="btn y" href="#/jeu/devine-langue">🌍 Défi : devine la langue !</a></div></div></section>
+    <div class="row mt"><a class="btn y" href="#/jeu/devine-langue">🌍 Défi : devine la langue !</a><a class="btn w" href="#/anglais">🇬🇧 Anglais + (grammaire, dictées)</a><a class="btn w" href="#/signes">🤟 La langue des signes</a></div></div></section>
   <div class="langs mt">${LANGS.map(l => `<a class="card langcard" href="#/langue/${l.code}"><img src="${flagSrc(l.flag)}" alt=""><div><h2>${l.nom}</h2><p class="natif">${esc(l.natif)}</p><p>« ${esc(l.bonjour)} »</p>
     <span class="pill y">${"⭐".repeat(Math.min(3, Object.keys(mem.quiz).filter(k => k.startsWith("lang-" + l.code)).length)) || "▶️ Commencer"}</span></div></a>`).join("")}</div>
   <section class="section"><div class="grid">
@@ -857,6 +861,7 @@ function viewLangue(code) {
   <div class="card highlight"><img src="${flagSrc(L.flag)}" alt="" style="width:110px">
     <div><h1 style="margin:0">${L.nom} <span class="muted" style="font-size:.6em">${esc(L.natif)}</span></h1><p>${esc(L.info)}</p><div class="bubble plume"><b>L'astuce de Plume :</b> ${esc(L.astuce)}</div>
     <button class="btn y sm" id="hello">🔊 Écouter « ${esc(L.bonjour)} »</button></div></div>
+  ${code === "en" ? `<a class="card c-red highlight mt" href="#/anglais" style="text-decoration:none;color:inherit"><div class="big-emo">🚀</div><div><h2 style="margin:0">Anglais + : passe au niveau supérieur !</h2><p>Tu connais déjà plein de mots ? Découvre la grammaire (A1 et A2), les dictées en anglais et des articles de presse à écouter.</p></div></a>` : ""}
   ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => { const th = THEMES.filter(T => T.niveau === n), ph = PHRASES.filter(P => P.niveau === n);
     return `<section class="section"><h2>${NIV[n][0]} ${NIV[n][1]} <span class="muted" style="font-size:.6em">· ${NIV[n][2]}</span></h2>
     <div class="grid">${th.map(T => themeCard(T)).join("")}${ph.map(P => themeCard(P, true)).join("")}</div>
@@ -1399,6 +1404,222 @@ function runSteps(root, id) {
   show();
 }
 
+/* ================= LANGUE DES SIGNES (LSF) ================= */
+const LSF_URL = (h, name) => { const f = encodeURIComponent("LL-Q33302_(fsl)-Laura_Jauvert-" + name.replace(/ /g, "_") + ".webm").replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/'/g, "%27"); return { webm: `https://upload.wikimedia.org/wikipedia/commons/${h}/${f}`, mov: `https://upload.wikimedia.org/wikipedia/commons/transcoded/${h}/${f}/${f}.360p.mpeg4.mov` }; };
+const lsfLetterImg = L => `https://upload.wikimedia.org/wikipedia/commons/${LSF.alpha[L]}/LSF_Lettre${L}.jpg`;
+function lsfVideo(s, opt = {}) { const u = LSF_URL(s[3], s[2]); return `<video class="lsfvid" ${opt.auto ? "autoplay" : ""} loop muted playsinline preload="${opt.auto ? "auto" : "metadata"}" ${opt.ctrl ? "controls" : ""}><source src="${u.webm}#t=0.1" type="video/webm">${s[4] ? `<source src="${u.mov}" type="video/mp4">` : ""}</video>`; }
+function lsfItems(scope) { const out = []; LSF.themes.forEach(T => { if (scope === "all" || scope === T.id || scope === "niv" + T.niveau) T.s.forEach(s => out.push(s)); }); return out; }
+const lsfClean = w => w.toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/Œ/g, "OE").replace(/Æ/g, "AE");
+function spellHTML(word, big) { return `<div class="spell ${big ? "big" : ""}">${[...lsfClean(word)].map(ch => LSF.alpha[ch] ? `<figure><img src="${lsfLetterImg(ch)}" alt="lettre ${ch}" loading="lazy"><figcaption>${ch}</figcaption></figure>` : ch === " " || ch === "-" ? `<span class="gap"></span>` : "").join("")}</div>`; }
+function viewSignes() {
+  const lv = [1, 2, 3, 4];
+  return `<section class="hero" style="grid-template-columns:1fr;background:linear-gradient(140deg,#6d28d9,#1e3a8a)"><div style="position:relative">
+    <h1>🤟 La langue des signes</h1>
+    <p>Avec la <b>langue des signes française (LSF)</b>, on parle avec les mains, le visage et le corps. Les personnes sourdes l'utilisent tous les jours. Viens apprendre l'alphabet des doigts et plus de 100 signes, montrés en vidéo par une vraie signeuse !</p>
+    <div class="row mt"><a class="btn y" href="#/signes/alphabet">🔤 L'alphabet des doigts</a><a class="btn w" href="#/sjeu/video/niv1">🎬 Jeu : quel est ce signe ?</a></div></div></section>
+  <section class="section"><div class="section-title"><span class="emo">💡</span><h2>Ce qu'il faut savoir</h2></div>
+    <div class="grid">${LSF.infos.map((x, k) => `<div class="card ${["c-purple", "c-blue", "c-teal", "c-yellow", "c-green", "c-pink"][k % 6]}"><div class="big-emo">${x[0]}</div><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p></div>`).join("")}</div></section>
+  <section class="section"><div class="section-title"><span class="emo">✋</span><h2>Épelle ton prénom</h2></div>
+    <div class="card"><p>Tape un prénom ou un mot : le site te montre comment l'épeler avec l'alphabet des doigts. Essaie <b>ADAM</b> !</p>
+    <div class="row"><input id="spellin" class="inp" value="ADAM" maxlength="16" aria-label="Mot à épeler" style="max-width:260px"><button class="btn p" id="spellgo">✋ Épeler</button></div><div id="spellout" class="mt">${spellHTML("ADAM", true)}</div></div></section>
+  ${lv.map(n => { const th = LSF.themes.filter(T => T.niveau === n);
+    return `<section class="section"><h2>${LSF.niveaux[n][0]} ${LSF.niveaux[n][1]}</h2><div class="grid">${th.map(T => { const s = quizStars("lsf-video-" + T.id); return `<a class="card theme" href="#/signes/theme/${T.id}"><div class="big-emo">${T.emo}</div><h3>${esc(T.titre)}</h3><p>${T.s.slice(0, 3).map(x => esc(x[1])).join(", ")}…</p>${s ? `<span class="pill y">${"⭐".repeat(s)}</span>` : `<span class="pill">${T.s.length} signes</span>`}</a>`; }).join("")}</div>
+    <div class="row mt"><a class="btn p" href="#/sjeu/video/niv${n}">🎬 Quel est ce signe ?</a><a class="btn o" href="#/sjeu/trouve/niv${n}">🔍 Trouve la bonne vidéo</a></div></section>`; }).join("")}
+  <section class="section"><div class="section-title"><span class="emo">🎮</span><h2>Les défis de l'alphabet</h2></div><div class="grid">
+    <a class="card c-purple" href="#/sjeu/lettre/all"><div class="big-emo">🔤</div><h3>Quelle est cette lettre ?</h3><p>Regarde la main et trouve la lettre.</p>${quizStars("lsf-lettre-all") ? `<span class="pill y">${"⭐".repeat(quizStars("lsf-lettre-all"))}</span>` : ""}</a>
+    <a class="card c-blue" href="#/sjeu/epelle/all"><div class="big-emo">🧩</div><h3>Devine le mot épelé</h3><p>Des lettres en signes forment un mot : lequel ?</p>${quizStars("lsf-epelle-all") ? `<span class="pill y">${"⭐".repeat(quizStars("lsf-epelle-all"))}</span>` : ""}</a>
+    <a class="card c-green" href="#/sjeu/video/all"><div class="big-emo">🏆</div><h3>Le grand défi des signes</h3><p>Tous les signes mélangés : es-tu un champion ?</p>${quizStars("lsf-video-all") ? `<span class="pill y">${"⭐".repeat(quizStars("lsf-video-all"))}</span>` : ""}</a></div></section>
+  <p class="muted credit">Vidéos : Laura Jauvert, projet Lingua Libre (Wikimedia Commons, CC BY 3.0). Pour aller plus loin, le dictionnaire en ligne Elix montre des milliers de signes.</p>`;
+}
+function bindSignes() {
+  const go = () => { document.getElementById("spellout").innerHTML = spellHTML(document.getElementById("spellin").value || "", true); };
+  const b = document.getElementById("spellgo"); if (b) { b.onclick = go; document.getElementById("spellin").onkeydown = e => { if (e.key === "Enter") go(); }; }
+}
+function viewAlphabet() {
+  return `<div class="crumbs"><a href="#/signes">🤟 Langue des signes</a> › <b>L'alphabet des doigts</b></div>
+  <h1>🔤 L'alphabet des doigts (dactylologie)</h1>
+  <p>En LSF, chaque lettre a sa forme de main. On l'utilise pour épeler un prénom, une ville ou un mot qui n'a pas encore de signe. On signe avec <b>une seule main</b> (la main droite si on est droitier), devant soi, à hauteur de l'épaule.</p>
+  <div class="bubble plume"><b>L'astuce de Plume :</b> clique sur une lettre pour voir comment placer tes doigts. Mets-toi devant un miroir et entraîne-toi : A… D… A… M !</div>
+  <div class="alpha mt">${Object.keys(LSF.alpha).map(L => `<button class="alpha-card" data-l="${L}"><img src="${lsfLetterImg(L)}" alt="lettre ${L} en LSF" loading="lazy"><b>${L}</b></button>`).join("")}</div>
+  <div class="card mt" id="alphatip" style="display:none"></div>
+  <div class="row mt"><a class="btn p" href="#/sjeu/lettre/all">🔤 Jeu : quelle est cette lettre ?</a><a class="btn" href="#/sjeu/epelle/all">🧩 Devine le mot épelé</a></div>
+  <p class="muted credit">Images « LSF Lettre » : Beao, Wikimedia Commons, licence CC BY-SA 3.0.</p>`;
+}
+function bindAlphabet() {
+  document.querySelectorAll(".alpha-card").forEach(b => b.onclick = () => {
+    const L = b.dataset.l, t = document.getElementById("alphatip");
+    document.querySelectorAll(".alpha-card").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    t.style.display = ""; t.innerHTML = `<div class="highlight"><img src="${lsfLetterImg(L)}" alt="" style="width:170px;border-radius:12px"><div><h2 style="margin:0">La lettre ${L}</h2><p>${esc(LSF.alphaTip[L])}</p></div></div>`;
+    t.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}
+function viewSigneTheme(id) {
+  const T = LSF.themes.find(t => t.id === id); if (!T) return notFound();
+  return `<div class="crumbs"><a href="#/signes">🤟 Langue des signes</a> › <b>${esc(T.titre)}</b></div>
+  <h1>${T.emo} ${esc(T.titre)}</h1>
+  <p class="muted">👆 Clique sur une vidéo pour la lancer. Regarde bien les mains <b>et</b> le visage, puis refais le signe toi aussi !</p>
+  <div class="signgrid">${T.s.map(s => `<figure class="signcard">${lsfVideo(s)}<figcaption><span>${s[0]}</span> ${esc(s[1])}</figcaption></figure>`).join("")}</div>
+  <section class="section"><h2>🎮 Je joue avec ces signes</h2><div class="row"><a class="btn p" href="#/sjeu/video/${T.id}">🎬 Quel est ce signe ?</a><a class="btn o" href="#/sjeu/trouve/${T.id}">🔍 Trouve la bonne vidéo</a></div></section>
+  <p class="muted credit">Vidéos : Laura Jauvert, projet Lingua Libre, Wikimedia Commons, CC BY 3.0.</p>`;
+}
+function bindSigneTheme() {
+  document.querySelectorAll(".signcard").forEach(f => { const v = f.querySelector("video"); f.onclick = () => { document.querySelectorAll(".signcard video").forEach(x => { if (x !== v) { x.pause(); x.parentNode.classList.remove("playing"); } }); if (v.paused) { v.currentTime = 0; v.play().catch(() => { }); f.classList.add("playing"); } else { v.pause(); f.classList.remove("playing"); } }; });
+}
+const LSF_MOTS = ["ADAM", "LUNE", "MARS", "CHAT", "AMI", "SOLEIL", "VELO", "PIANO", "ROBOT", "TAXI", "ZOO", "KAYAK", "JUPITER", "MAMAN", "PAPA", "ECOLE", "LIVRE", "ETOILE", "PLANETE", "VOITURE", "BUS", "MER", "QUIZ", "WIFI", "YOYO", "HIBOU", "FUSEE", "COMETE"];
+function lsfGame(root, kind, scope) {
+  const back = "#/signes", key = `lsf-${kind}-${scope}`;
+  if (kind === "video" || kind === "trouve") {
+    const items = lsfItems(scope); if (!items.length) { root.innerHTML = notFound(); return; }
+    const pool = lsfItems("all");
+    const others = s => shuffle((items.length >= 4 ? items : pool).filter(x => x !== s && x[1] !== s[1])).slice(0, 3);
+    if (kind === "video") runQuiz(root, { key, back, n: Math.min(10, items.length), title: "🤟 Quel est ce signe ?", questions: items.map(s => ({ html: `<div class="center">${lsfVideo(s, { auto: true, ctrl: true })}</div><div>Que veut dire ce signe ?</div>`, q: `Le signe « ${s[1]} »`, c: [`${s[0]} ${s[1]}`, ...others(s).map(o => `${o[0]} ${o[1]}`)], a: 0, e: `C'était le signe « ${s[1]} ». Refais-le devant un miroir !` })) });
+    else {
+      const list = shuffle(items).slice(0, Math.min(8, items.length)); let i = 0, score = 0;
+      const show = () => {
+        if (i >= list.length) { saveQuiz(key, score, list.length); if (score / list.length >= .7) confetti(); root.innerHTML = `<div class="quiz"><div class="qbox result"><div class="medal">${score === list.length ? "🏆" : score / list.length >= .7 ? "🥇" : score / list.length >= .4 ? "🥈" : "💪"}</div><h2>${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${list.length}</h2><div class="row" style="justify-content:center"><button class="btn g" id="again">🔁 Rejouer</button><a class="btn w" href="${back}">⬅️ Retour</a></div></div></div>`; root.querySelector("#again").onclick = () => lsfGame(root, kind, scope); return; }
+        const s = list[i], ch = shuffle([s, ...others(s).slice(0, 2)]);
+        root.innerHTML = `<div class="quiz"><div class="qbox"><div class="qtop"><span>🔍 Trouve la bonne vidéo</span><span>${i + 1} sur ${list.length} · ⭐ ${score}</span></div><div class="bar"><i style="width:${i / list.length * 100}%"></i></div>
+          <div class="qq center">Quelle vidéo veut dire <b>« ${s[0]} ${esc(s[1])} »</b> ?</div><div class="signgrid three">${ch.map((x, k) => `<button class="signcard pick" data-k="${k}">${lsfVideo(x, { auto: true })}<figcaption>Vidéo ${"ABC"[k]}</figcaption></button>`).join("")}</div><div class="feedback" id="tfb"></div></div></div>`;
+        root.querySelectorAll(".pick").forEach(b => b.onclick = () => {
+          const ok = ch[+b.dataset.k] === s; root.querySelectorAll(".pick").forEach(x => x.disabled = true);
+          root.querySelectorAll(".pick").forEach((x, k) => { if (ch[k] === s) x.classList.add("good"); x.querySelector("figcaption").textContent = `${ch[k][0]} ${ch[k][1]}`; });
+          if (ok) score++; else b.classList.add("bad");
+          const fb = root.querySelector("#tfb"); fb.className = "feedback show " + (ok ? "good" : "bad"); fb.innerHTML = `<div class="fb-title">${ok ? "✅ Bravo, c'est la bonne vidéo !" : "❌ Ce n'est pas celle-là… Regarde la vidéo entourée en vert."}</div><div class="row mt"><button class="btn" id="nx">${i + 1 < list.length ? "Suivant ➡️" : "Voir mon score 🏁"}</button></div>`; fb.querySelector("#nx").onclick = () => { i++; show(); };
+        });
+      };
+      show();
+    }
+  } else if (kind === "lettre") {
+    const L = Object.keys(LSF.alpha);
+    runQuiz(root, { key, back: "#/signes/alphabet", n: 12, title: "🔤 Quelle est cette lettre ?", questions: L.map(x => ({ img: lsfLetterImg(x), q: "Quelle lettre cette main forme-t-elle ?", c: [x, ...shuffle(L.filter(y => y !== x)).slice(0, 3)], a: 0, e: LSF.alphaTip[x] })) });
+  } else if (kind === "epelle") {
+    runQuiz(root, { key, back: "#/signes/alphabet", n: 8, title: "🧩 Devine le mot épelé", questions: LSF_MOTS.map(m => ({ html: `${spellHTML(m)}<div>Quel mot est épelé avec les doigts ?</div>`, q: "Mot épelé : " + m, c: [m, ...shuffle(LSF_MOTS.filter(y => y !== m && y.length === m.length).concat(shuffle(LSF_MOTS.filter(y => y !== m)))).filter((v, k, a) => a.indexOf(v) === k).slice(0, 3)], a: 0, e: `Les lettres étaient : ${m.split("").join(" - ")}.` })) });
+  } else root.innerHTML = notFound();
+}
+
+/* ================= LE PETIT JOURNAL (articles + lecture audio + contrôle) ================= */
+const artOf = id => JOURNAL.find(a => a.id === id);
+const artSent = a => a.p.filter(x => x);
+const artAudio = (a, k) => `audio/journal/${a.id}-${k}.mp3`;
+const JNIV = { CE2: ["🎒", "#16a34a", "Articles faciles"], CM1: ["🚀", "#ea580c", "Articles moyens"], CM2: ["🏆", "#7c3aed", "Articles plus longs"], A1: ["🇬🇧", "#2563eb", "English · niveau A1"], A2: ["🇬🇧", "#1e40af", "English · niveau A2"] };
+function artCard(a) { const s = Math.max(quizStars("journal-" + a.id), quizStars("journal-" + a.id + "-audio")); return `<a class="card art-card" href="#/article/${a.id}" style="--c:${a.c}">${a.img ? `<img src="${a.img}" alt="" loading="lazy">` : `<div class="art-emo">${a.emo}</div>`}<div><span class="art-rub">${esc(a.rub)} · ${a.niveau}</span><h3>${esc(a.titre)}</h3><p class="muted">${artSent(a).length} phrases · 🎧 audio · 📝 contrôle</p>${s ? `<span class="pill y">${"⭐".repeat(s)}</span>` : ""}</div></a>`; }
+function viewJournal() {
+  const fr = ["CE2", "CM1", "CM2"];
+  return `<section class="hero" style="grid-template-columns:1fr;background:linear-gradient(140deg,#0f172a,#334155)"><div style="position:relative">
+    <span class="hero-kicker">Le petit journal d'Adam</span><h1>📰 Je lis l'actualité… et je l'écoute !</h1>
+    <p>Des petits articles sur la nature, l'espace, le sport et le monde. Pour chaque article : <b>1.</b> je lis en écoutant la voix (la phrase lue s'allume), <b>2.</b> je regarde les mots difficiles, <b>3.</b> je passe le <b>contrôle</b> : de lecture, ou 100 % audio, texte caché !</p></div></section>
+  ${fr.map(n => `<section class="section"><div class="section-title"><span class="emo">${JNIV[n][0]}</span><h2>Niveau ${n} <span class="muted" style="font-size:.6em">· ${JNIV[n][2]}</span></h2></div><div class="arts">${JOURNAL.filter(a => a.lang === "fr" && a.niveau === n).map(artCard).join("")}</div></section>`).join("")}
+  <section class="section"><div class="section-title"><span class="emo">🇬🇧</span><h2>The news in English</h2></div><p>Des articles en anglais, avec une voix anglaise. Idéal après les leçons d'<a href="#/anglais">anglais +</a> !</p><div class="arts">${JOURNAL.filter(a => a.lang === "en").map(artCard).join("")}</div></section>`;
+}
+function viewArticle(id, mode) {
+  const a = artOf(id); if (!a) return notFound();
+  const en = a.lang === "en", audioMode = mode === "audio";
+  let k = 0; const body = a.p.map(x => x ? `<span class="sent" data-s="${++k}">${esc(x)}</span> ` : `</p><p>`).join("");
+  return `<div class="crumbs"><a href="${en ? "#/anglais" : "#/journal"}">${en ? "🇬🇧 Anglais +" : "📰 Le petit journal"}</a> › <b>${esc(a.titre)}</b></div>
+  <article class="article ${audioMode ? "hidetext" : ""}" style="--c:${a.c}" ${en ? 'lang="en"' : ""}>
+    <div class="art-head">${a.img ? `<figure class="art-fig"><img src="${a.img}" alt="" data-zoom="${a.img}">${a.cr ? `<figcaption class="credit">Photo : <a href="${a.cr[2]}" target="_blank" rel="noopener">${esc(a.cr[0])}</a>, ${esc(a.cr[1])}</figcaption>` : ""}</figure>` : `<div class="art-emo">${a.emo}</div>`}<div><span class="art-rub">${esc(a.rub)} · Niveau ${a.niveau}</span><h1 class="sent" data-s="0">${esc(a.titre)}</h1></div></div>
+    <div class="player" id="player">
+      <button class="btn y" id="pplay">▶️ ${en ? "Listen" : "Écouter l'article"}</button>
+      <button class="btn w sm" id="pstop">⏹️ Stop</button>
+      <span class="speeds">${[[.75, "🐢 Lent"], [1, "🚶 Normal"], [1.15, "🐇 Rapide"]].map(([r, t]) => `<button class="btn w sm sp ${r === 1 ? "on" : ""}" data-r="${r}">${t}</button>`).join("")}</span>
+      <label class="hidebox"><input type="checkbox" id="phide" ${audioMode ? "checked" : ""}> 🙈 Cacher le texte</label>
+    </div>
+    ${audioMode ? `<div class="card c-yellow"><b>🎧 Contrôle audio — étape 1 :</b> écoute l'article en entier, sans regarder le texte. Tu peux le réécouter autant de fois que tu veux. Quand tu es prêt, passe à l'étape 2 !</div>` : `<p class="muted">👆 Clique sur une phrase pour l'écouter toute seule.</p>`}
+    <div class="art-body"><p>${body}</p></div>
+  </article>
+  <section class="section"><h2>📖 ${en ? "Les mots à connaître (en français)" : "Les mots difficiles"}</h2><div class="grid">${a.mots.map(m => `<div class="card"><b>${esc(m[0])}</b> : ${esc(m[1])}</div>`).join("")}</div></section>
+  <section class="section"><h2>📝 Le contrôle</h2><div class="row">
+    <a class="btn g" href="#/controle/${a.id}">📝 Contrôle de lecture</a>
+    ${audioMode ? `<a class="btn r" href="#/controle/${a.id}/audio">🎧 Étape 2 : je réponds aux questions</a>` : `<a class="btn r" href="#/article/${a.id}/audio">🎧 Contrôle audio (texte caché)</a>`}</div>
+    <p class="muted">Dans le contrôle audio, chaque question te fait réécouter le passage de l'article qui contient la réponse.</p></section>`;
+}
+function bindArticle(id) {
+  const a = artOf(id); if (!a) return; const S = artSent(a), lang = a.lang;
+  let rate = 1, run = false;
+  const spans = [...document.querySelectorAll(".sent")];
+  const mark = k => { spans.forEach(x => x.classList.toggle("now", +x.dataset.s === k)); const el = spans.find(x => +x.dataset.s === k); if (el && !document.querySelector(".article").classList.contains("hidetext")) el.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  const say = (k, cont) => { const au = playAudio(artAudio(a, k), k ? S[k - 1] : a.titre, lang, () => { if (cont && run && k < S.length) setTimeout(() => say(k + 1, true), 250); else { run = false; mark(-1); setBtn(); } }); try { au.playbackRate = rate; } catch (e) { } mark(k); };
+  const btn = document.getElementById("pplay"), setBtn = () => btn.innerHTML = run ? "⏸️ Pause" : (lang === "en" ? "▶️ Listen" : "▶️ Écouter l'article");
+  let pausedAt = 0;
+  btn.onclick = () => { if (run) { run = false; pausedAt = +((spans.find(x => x.classList.contains("now")) || {}).dataset || {}).s || 0; stopAudio(); setBtn(); } else { run = true; setBtn(); say(pausedAt, true); pausedAt = 0; } };
+  document.getElementById("pstop").onclick = () => { run = false; pausedAt = 0; stopAudio(); mark(-1); setBtn(); };
+  document.querySelectorAll(".sp").forEach(b => b.onclick = () => { rate = +b.dataset.r; document.querySelectorAll(".sp").forEach(x => x.classList.toggle("on", x === b)); if (curAudio) try { curAudio.playbackRate = rate; } catch (e) { } });
+  document.getElementById("phide").onchange = e => document.querySelector(".article").classList.toggle("hidetext", e.target.checked);
+  spans.forEach(x => x.onclick = () => { run = false; setBtn(); say(+x.dataset.s, false); });
+}
+function articleQuiz(root, id, mode) {
+  const a = artOf(id); if (!a) { root.innerHTML = notFound(); return; }
+  const S = artSent(a), audio = mode === "audio";
+  runQuiz(root, { key: "journal-" + a.id + (audio ? "-audio" : ""), back: "#/article/" + a.id, title: (audio ? "🎧 Contrôle audio · " : "📝 Contrôle · ") + a.titre,
+    questions: a.q.map(q => Object.assign({}, q, { e: (q.e ? q.e + " " : "") + `${a.lang === "en" ? "In the article" : "Dans l'article"} : « ${S[q.s - 1]} »` }, audio ? { audio: { src: artAudio(a, q.s), text: S[q.s - 1], lang: a.lang } } : {})) });
+}
+
+/* ================= ANGLAIS + ================= */
+const angOf = id => ANGLAIS.lecons.find(l => l.id === id);
+function viewAnglais() {
+  const card = l => { const s = quizStars("ang-" + l.id); return `<a class="card theme" href="#/anglais/${l.id}"><div class="big-emo">${l.emo}</div><h3>${esc(l.titre)}</h3>${s ? `<span class="pill y">${"⭐".repeat(s)}</span>` : `<span class="pill">${l.ex.length} phrases · ${l.quiz.length} exercices</span>`}</a>`; };
+  return `<div class="crumbs"><a href="#/langues">🗣️ Langues</a> › <a href="#/langue/en">Anglais</a> › <b>Anglais +</b></div>
+  <section class="hero" style="grid-template-columns:1fr;background:linear-gradient(140deg,#1e40af,#b91c1c)"><div style="position:relative">
+    <h1>🇬🇧 Anglais + : je passe au niveau supérieur !</h1>
+    <p>Après les mots et les petites phrases, place à la <b>grammaire</b>, aux <b>dictées</b> et à la <b>lecture d'articles</b> en anglais. Deux niveaux : <b>A1</b> (fin du CM1-CM2) puis <b>A2</b> (niveau collège). Chaque phrase est lue par une voix anglaise.</p></div></section>
+  ${["A1", "A2"].map(n => `<section class="section"><div class="section-title"><span class="emo">${n === "A1" ? "🥈" : "🥇"}</span><h2>Niveau ${n} ${n === "A1" ? "· Je construis mes phrases" : "· Je raconte, je compare, je prévois"}</h2></div>
+    <div class="grid">${ANGLAIS.lecons.filter(l => l.niveau === n).map(card).join("")}</div>
+    <div class="row mt"><a class="btn r" href="#/dictee/${n}">✍️ Dictée ${n}</a><a class="btn p" href="#/ajeu/mix-${n}">🏆 Grand test ${n}</a></div></section>`).join("")}
+  <section class="section"><div class="section-title"><span class="emo">📰</span><h2>Je lis l'actualité en anglais</h2></div><div class="arts">${JOURNAL.filter(a => a.lang === "en").map(artCard).join("")}</div></section>`;
+}
+function viewLecon(id) {
+  const l = angOf(id); if (!l) return notFound();
+  return `<div class="crumbs"><a href="#/anglais">🇬🇧 Anglais +</a> › <b>${esc(l.titre)}</b></div>
+  <h1>${l.emo} ${esc(l.titre)} <span class="pill">${l.niveau}</span></h1>
+  <div class="card c-blue"><h2>📘 Je comprends</h2>${l.regle.map(r => `<p>${r}</p>`).join("")}
+    ${l.table ? `<table class="conj">${l.table.map(t => `<tr><td><b>${esc(t[0])}</b></td><td class="muted">${esc(t[1])}</td></tr>`).join("")}</table>` : ""}</div>
+  <section class="section"><div class="row" style="justify-content:space-between"><h2>🎧 J'écoute et je répète</h2><button class="btn y" id="playall">▶️ Tout écouter</button></div>
+    <div class="phrases">${l.ex.map((x, k) => `<button class="phrase" data-k="${k}"><span class="e">🔊</span><span><b class="tw" lang="en">${esc(x[0])}</b><br><span class="muted">${esc(x[1])}</span></span></button>`).join("")}</div></section>
+  <section class="section"><h2>🎮 Je m'entraîne</h2><div class="row"><a class="btn g" href="#/ajeu/${l.id}">✏️ Les exercices (${l.quiz.length})</a><a class="btn r" href="#/ajeu/${l.id}-repete">🎤 Je répète au micro</a></div></section>`;
+}
+function bindLecon(id) {
+  const l = angOf(id); if (!l) return; const src = k => `audio/anglais/${l.id}-${k}.mp3`;
+  document.querySelectorAll(".phrase[data-k]").forEach(b => b.onclick = () => { const k = +b.dataset.k; document.querySelectorAll(".phrase").forEach(x => x.classList.remove("playing")); b.classList.add("playing"); playAudio(src(k), l.ex[k][0], "en", () => b.classList.remove("playing")); });
+  document.getElementById("playall").onclick = () => playList(l.ex.map((x, k) => ({ src: src(k), text: x[0], lang: "en" })));
+}
+function anglaisGame(root, id) {
+  if (id.startsWith("mix-")) { const n = id.slice(4); runQuiz(root, { key: "ang-" + id, back: "#/anglais", n: 15, title: `🏆 Grand test d'anglais ${n}`, questions: ANGLAIS.lecons.filter(l => l.niveau === n).flatMap(l => l.quiz) }); return; }
+  if (id.endsWith("-repete")) { const l = angOf(id.replace(/-repete$/, "")); if (!l) { root.innerHTML = notFound(); return; } runRepeat(root, { key: "ang-" + id, back: "#/anglais/" + l.id, lang: "en", title: "🎤 Je répète · " + l.titre, items: l.ex.map((x, k) => ({ emo: l.emo, t: x[0], fr: x[1], py: "", src: `audio/anglais/${l.id}-${k}.mp3` })) }); return; }
+  const l = angOf(id); if (!l) { root.innerHTML = notFound(); return; }
+  runQuiz(root, { key: "ang-" + l.id, back: "#/anglais/" + l.id, title: "✏️ " + l.titre, questions: l.quiz });
+}
+const normEn = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+function runDictee(root, lvl) {
+  const all = (ANGLAIS.dictees[lvl] || []).map((x, k) => ({ en: x[0], fr: x[1], src: `audio/anglais/dictee-${lvl}-${k}.mp3` }));
+  if (!all.length) { root.innerHTML = notFound(); return; }
+  const list = shuffle(all).slice(0, 6); let i = 0, score = 0;
+  const show = () => {
+    if (i >= list.length) { saveQuiz("dictee-" + lvl, score, list.length); if (score / list.length >= .7) confetti(); root.innerHTML = `<div class="quiz"><div class="qbox result"><div class="medal">✍️</div><h2>${score} phrase${score > 1 ? "s" : ""} parfaite${score > 1 ? "s" : ""} sur ${list.length}</h2><p>Une phrase est parfaite quand tous les mots sont bien écrits.</p><div class="row" style="justify-content:center"><button class="btn g" id="again">🔁 Une autre dictée</button><a class="btn w" href="#/anglais">⬅️ Retour</a></div></div></div>`; root.querySelector("#again").onclick = () => runDictee(root, lvl); return; }
+    const it = list[i]; let slow = false;
+    root.innerHTML = `<div class="quiz"><div class="qbox"><div class="qtop"><span>✍️ Dictée d'anglais ${lvl}</span><span>${i + 1} sur ${list.length} · ⭐ ${score}</span></div><div class="bar"><i style="width:${i / list.length * 100}%"></i></div>
+      <p class="center"><b>Écoute la phrase et écris-la en anglais.</b> Tu peux l'écouter autant de fois que tu veux.</p>
+      <div class="row" style="justify-content:center"><button class="btn y" id="ec">🔊 Écouter</button><button class="btn w" id="ecs">🐢 Écouter lentement</button></div>
+      <input class="inp mt" id="din" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ici…" lang="en" style="width:100%;font-size:1.3rem">
+      <div class="row mt"><button class="btn g" id="dok">✅ Vérifier</button><button class="btn w sm" id="dhelp">💡 Voir la traduction</button></div>
+      <div class="hintbox" id="dh">💡 En français : « ${esc(it.fr)} »</div><div class="feedback" id="dfb"></div></div></div>`;
+    const play = r => { const au = playAudio(it.src, it.en, "en"); try { au.playbackRate = r; } catch (e) { } };
+    root.querySelector("#ec").onclick = () => play(1); root.querySelector("#ecs").onclick = () => play(.75); play(1);
+    root.querySelector("#dhelp").onclick = () => root.querySelector("#dh").classList.add("show");
+    const inp = root.querySelector("#din"); inp.focus(); inp.onkeydown = e => { if (e.key === "Enter") check(); };
+    const check = () => {
+      const got = normEn(inp.value).split(" "), want = normEn(it.en).split(" ");
+      const ok = got.join(" ") === want.join(" ");
+      if (ok) score++;
+      const words = it.en.split(" ").map((w, k) => `<span class="${normEn(w) === got[k] ? "dw-ok" : "dw-bad"}">${esc(w)}</span>`).join(" ");
+      const fb = root.querySelector("#dfb"); fb.className = "feedback show " + (ok ? "good" : "bad");
+      fb.innerHTML = `<div class="fb-title">${ok ? "✅ Parfait, tout est juste !" : "🙂 Presque ! Compare avec la correction :"}</div><div class="fb-answer dictee-corr">${words}</div><p class="muted">= ${esc(it.fr)}</p><div class="row mt"><button class="btn" id="nx">${i + 1 < list.length ? "Phrase suivante ➡️" : "Voir mon score 🏁"}</button></div>`;
+      root.querySelector("#dok").disabled = true; inp.disabled = true; fb.querySelector("#nx").onclick = () => { i++; show(); };
+    };
+    root.querySelector("#dok").onclick = check;
+  };
+  show();
+}
+
 /* ---------------- routeur ---------------- */
 function route() {
   if (window.__stopRace) { window.__stopRace(); window.__stopRace = null; }
@@ -1418,6 +1639,17 @@ function route() {
   else if (a === "garage") app.innerHTML = viewGarage();
   else if (a === "poesie") { app.innerHTML = viewPoesie(b); bindPoesie(); }
   else if (a === "langues") app.innerHTML = viewLangues();
+  else if (a === "signes" && b === "alphabet") { app.innerHTML = viewAlphabet(); bindAlphabet(); nav = "signes"; }
+  else if (a === "signes" && b === "theme") { app.innerHTML = viewSigneTheme(c); bindSigneTheme(); nav = "signes"; }
+  else if (a === "signes") { app.innerHTML = viewSignes(); bindSignes(); }
+  else if (a === "sjeu") { app.innerHTML = `<div class="crumbs"><a href="#/signes">🤟 Langue des signes</a></div><div id="game"></div>`; lsfGame(document.getElementById("game"), b, c); nav = "signes"; }
+  else if (a === "journal") app.innerHTML = viewJournal();
+  else if (a === "article") { const A = artOf(b); app.innerHTML = viewArticle(b, c); bindArticle(b); nav = A && A.lang === "en" ? "anglais" : "journal"; }
+  else if (a === "controle") { const A = artOf(b); app.innerHTML = `<div class="crumbs"><a href="#/article/${b}">⬅️ ${A ? esc(A.titre) : ""}</a></div><div id="game"></div>`; articleQuiz(document.getElementById("game"), b, c); nav = A && A.lang === "en" ? "anglais" : "journal"; }
+  else if (a === "anglais" && b) { app.innerHTML = viewLecon(b); bindLecon(b); nav = "anglais"; }
+  else if (a === "anglais") app.innerHTML = viewAnglais();
+  else if (a === "ajeu") { app.innerHTML = `<div class="crumbs"><a href="#/anglais">🇬🇧 Anglais +</a></div><div id="game"></div>`; anglaisGame(document.getElementById("game"), b); nav = "anglais"; }
+  else if (a === "dictee") { app.innerHTML = `<div class="crumbs"><a href="#/anglais">🇬🇧 Anglais +</a></div><div id="game"></div>`; runDictee(document.getElementById("game"), b); nav = "anglais"; }
   else if (a === "taekwondo") { app.innerHTML = viewTaekwondo(); bindTaekwondo(); }
   else if (a === "piano") { app.innerHTML = viewPiano(); bindPiano(); }
   else if (a === "pas") { const ch = byId[b]; app.innerHTML = `<div class="crumbs"><a href="#/chap/${b}">⬅️ ${ch ? esc(ch.title) : ""}</a></div><div id="game"></div>`; runSteps(document.getElementById("game"), b); nav = ch && ch.level === "astro" ? "astro" : "cours"; }
